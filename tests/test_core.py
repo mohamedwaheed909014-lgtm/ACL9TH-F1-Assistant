@@ -95,5 +95,21 @@ class RegressionTests(unittest.TestCase):
         self.assertNotIn("positionOrder",str(packet))
         self.assertEqual(set(packet["features"]),set(FEATURES.values()))
 
+    def test_grounding_guard_preserves_the_original_reply(self):
+        from f1.grounding import reviewed
+        packet={"intent":"driver_season","question":"Norris in 2020?","entities":{"driver":"Lando Norris"},
+                "scope":"Grand Prix points.","rows":[{"Driver":"Lando Norris","Points":97}]}
+        answer=reviewed({"answer":"Lando Norris scored 999 points.","error":None},packet,self.catalog)
+        self.assertEqual(answer["review"],"evidence wording")
+        self.assertNotIn("999",answer["answer"])
+        self.assertIn("999",answer["raw_answer"])
+
+    def test_unsupported_pit_stat_preserves_cache(self):
+        state={"intent":"race_podium","slots":{"year":2019}}
+        result=route("How many pit stops at Monza in 2021?",state,self.catalog)
+        self.assertEqual(result["kind"],"refusal")
+        self.assertNotIn("cypher",result)
+        self.assertEqual(state["slots"],{"year":2019})
+
 if __name__=="__main__":
     unittest.main()

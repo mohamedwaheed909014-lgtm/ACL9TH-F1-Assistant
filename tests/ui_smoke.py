@@ -1,12 +1,14 @@
 """Run after loading an isolated Neo4j graph. Ollama is deliberately offline."""
 import os
 import unittest
+from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 class InterfaceTest(unittest.TestCase):
     def test_chat_prediction_and_invalid_form(self):
         os.environ["OLLAMA_URL"]="http://127.0.0.1:1"
-        at=AppTest.from_file("app.py",default_timeout=120).run()
+        script=Path(__file__).resolve().parents[1]/"app.py"
+        at=AppTest.from_file(str(script),default_timeout=120).run()
         self.assertFalse(at.exception)
         at.chat_input[0].set_value("Who won the 2019 German Grand Prix?").run()
         self.assertFalse(at.exception)

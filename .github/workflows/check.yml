@@ -24,4 +24,4 @@ jobs:
       - run: |
           echo -e 'URI=bolt://localhost:7687\nUSERNAME=neo4j\nPASSWORD=local-only\nDATABASE=neo4j' > config.txt
           python graph/Create_kg.py
-      - run: python -m unittest tests.ui_smoke
+      - run: python -m unittest tests.live_routes tests.ui_smoke

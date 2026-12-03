@@ -10,6 +10,7 @@ from neo4j.exceptions import DriverError, Neo4jError
 from f1.assistant import route
 from f1.entities import Catalog
 from f1.features import FEATURES, feature_table
+from f1.grounding import reviewed
 from f1.llm import MODELS, generate, log_turn, pair
 from f1.podium import Podium
 from f1.prediction_flow import explanation_packet, explicit_features, historical_trace, prefill
@@ -39,6 +40,8 @@ def answers(columns, replies):
             st.markdown("**"+reply["model"]+"**")
             if reply.get("error"):
                 st.caption("API connection error")
+            elif reply.get("review")=="evidence wording":
+                st.caption("Evidence check used the direct reading.")
             st.write(reply["answer"])
 
 def venue_trace(row):
@@ -93,7 +96,8 @@ def chat_view(catalog,graph):
     turn["message"]=question
     if turn["kind"]=="qa":
         packet={k:turn[k] for k in ["intent","entities","rows","scope"]}
-        turn["answers"]=pair([first,second],{"question":question,**packet})
+        packet={"question":question,**packet}
+        turn["answers"]=[reviewed(r,packet,catalog) for r in pair([first,second],packet)]
     if turn["intent"]=="prediction":
         previous=STATE.get("pending_question","") if STATE.get("pending_prediction") else ""
         combined=(previous+" "+question).strip()
@@ -185,7 +189,7 @@ def prediction_view(catalog,model,graph):
             except (OSError,DriverError,Neo4jError):
                 packet=explanation_packet(q,slots,race,row,inputs,result,None)
                 contextual=False
-            reply=generate(choice,packet)
+            reply=reviewed(generate(choice,packet),packet,catalog)
             actual=int(row.positionOrder) if row is not None else None
             STATE.score=(result,packet,reply,actual,contextual)
             traces=historical_trace(slots,race,row,graph) if contextual else []

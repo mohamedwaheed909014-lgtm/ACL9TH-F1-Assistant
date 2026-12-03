@@ -37,7 +37,13 @@ def reading(packet):
         lines=[f"The model estimates a podium probability of {facts['probability']:.1%} ({facts['class']})."]
         for factor,value in packet["strongest_pp"].items():
             lines.append(f"{factor} moved the estimate {'up' if value>0 else 'down'} by {abs(value):g} percentage points.")
-        lines.append("These shifts describe how the model used the inputs.")
+        if packet.get("historical_rows"):
+            row=packet["historical_rows"][0]
+            if "Race_entries" in row:
+                lines.append(f"Before this race, {row['Driver']} had {row['Podiums']} podiums in {row['Race_entries']} entries at {row['Circuit']}.")
+            elif "Entries" in row:
+                lines.append(f"Before this race, {row['Constructor']} had {row['Classified']} classified finishes in {row['Entries']} entries.")
+        lines.append("These shifts describe how the model used the inputs. They do not establish what caused a finish.")
         return " ".join(lines)
     if not packet.get("rows"):
         return packet.get("decision","The knowledge graph has no data for that question.")
