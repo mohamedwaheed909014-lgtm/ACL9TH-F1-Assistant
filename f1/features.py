@@ -46,7 +46,8 @@ def history_features(entries):
         hits, starts = totals[key]
         return (hits + strength * prior) / (starts + strength)
     for _, day in entries.groupby("date", sort=True):
-        overall = rate(("all",), 0.15, 1) if not totals[("all",)][1] else totals[("all",)][0] / totals[("all",)][1]
+        podiums, entries_seen = totals[("all",)]
+        overall = podiums / entries_seen if entries_seen else 0.15
         hits, starts = totals[("front",)]
         front = hits / starts if starts else 0.70
         for row in day.itertuples():

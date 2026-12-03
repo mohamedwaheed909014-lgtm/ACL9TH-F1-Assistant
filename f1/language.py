@@ -18,6 +18,7 @@ EXAMPLES = {
 }
 
 def norm(text):
+    text = re.sub("[–—−‑]", " ", text)
     plain = unicodedata.normalize("NFKD",text.casefold()).encode("ascii","ignore").decode()
     return " ".join(re.findall(r"[a-z0-9]+",plain))
 
@@ -36,6 +37,10 @@ RULES = [
 
 def rules(text, slots):
     s=norm(text)
+    if re.search(r"\b(indycar|indy 500|nascar|formula e|motogp|lottery|fastest lap|sprint points|world cup)\b",s):
+        return "out_of_scope"
+    if re.search(r"\b(pit ?stops?|pits)\b",s) and re.search(r"\b(how many|number of|average|mean|longest|slowest|most stops)\b",s):
+        return "out_of_scope"
     for label, pattern in RULES:
         if re.search(pattern,s):
             return label

@@ -1,0 +1,99 @@
+import json
+import unittest
+from unittest.mock import patch
+from pathlib import Path
+
+import numpy as np
+from f1.assistant import route
+from f1.entities import Catalog
+from f1.features import FEATURES, feature_table
+from f1.language import rules
+from f1.podium import Podium
+from f1.prediction_flow import prefill,explicit_features,explanation_packet
+
+class RegressionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog=Catalog()
+        cls.table=feature_table()
+        cls.model=Podium()
+
+    def test_held_out_set_and_labels(self):
+        cases=json.loads(Path("evaluation/cases.json").read_text(encoding="utf8"))
+        self.assertEqual(len(cases),60)
+        self.assertEqual(len({c['question'] for c in cases}),60)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                slots,amb=self.catalog.extract(case["question"])
+                self.assertEqual(rules(case["question"],{**dict.fromkeys(amb,True),**slots}),case["intent"])
+
+    def test_m1_parity(self):
+        table=self.table
+        self.assertEqual(len(table),26668)
+        self.assertEqual(len(table[table.year.between(1980,2019)]),16693)
+        row=table[(table.driverId==844)&(table.name=="Bahrain Grand Prix")&(table.year==2022)][list(FEATURES)].to_numpy()
+        self.assertAlmostEqual(float(self.model.probabilities(row)[0]),.715,delta=.0005)
+        row[:,1:3]=np.nan
+        self.assertAlmostEqual(float(self.model.probabilities(row)[0]),.430,delta=.0005)
+
+    def test_chat_prefill_and_validation(self):
+        slots,_=self.catalog.extract("Predict Norris at Miami in 2024, grid 8")
+        inputs,sources,race,row=prefill(self.table,self.model,slots,self.catalog,explicit_features("grid 8"))
+        self.assertEqual((inputs["grid"],sources["grid"]),(8.0,"Entered in chat"))
+        self.assertEqual((race[4],int(row.positionOrder)),("2024-05-05",1))
+        for v in ("",None,-1,2.5,100,float("nan"),float("inf")):
+            with self.subTest(v=v),self.assertRaises(ValueError):
+                self.model.validate({**inputs,"grid":v})
+        self.model.validate({**inputs,"grid":0})
+        with self.assertRaises(ValueError):
+            self.model.validate({"grid":1})
+
+    def test_followups_and_clarification(self):
+        def query(graph,label,params):
+            return [] if params.get("race_id")==-1 or (label=="fastest_stop" and params.get("race_id",10000)<500) else [{"fact":1}]
+        with patch("f1.assistant.run_query",side_effect=query):
+            for dialogue in json.loads(Path("evaluation/dialogues.json").read_text()):
+                state={}
+                for step in dialogue:
+                    with self.subTest(message=step["q"]):
+                        result=route(step["q"],state,self.catalog)
+                        self.assertEqual(result["kind"],step["kind"])
+                        self.assertEqual(result["intent"],step["intent"])
+                        for key,v in step["slots"].items():
+                            self.assertEqual(state["slots"].get(key),v)
+
+    def test_explicit_metric_replaces_prior_track_record(self):
+        state={}
+        with patch("f1.assistant.run_query",return_value=[{"Wins":1}]):
+            route("wins for Lewis Hamilton at Silverstone before 2020",state,self.catalog)
+            result=route("How many points did he score in 2019?",state,self.catalog)
+        self.assertEqual(result["intent"],"driver_season")
+        self.assertEqual(result["params"],{"start":2019,"end":2019,"driver":1})
+
+    def test_period_names_and_ambiguous_opponent(self):
+        slots,ambiguities=self.catalog.extract("Compare Lewis Hamilton vs Schumacher between 2019–2020")
+        self.assertEqual((slots["start"],slots["end"]),(2019,2020))
+        self.assertEqual(slots["driver"],1)
+        self.assertIn(30,ambiguities["other"])
+        state={}
+        with patch("f1.assistant.run_query",return_value=[{"Shared_races":0}]):
+            result=route("Compare Lewis Hamilton vs Schumacher in 2012",state,self.catalog)
+            self.assertEqual(result["kind"],"clarify")
+            result=route("Michael Schumacher",state,self.catalog)
+        self.assertEqual((result["params"]["driver"],result["params"]["other"]),(1,30))
+
+    def test_graph_cutoff_and_postrace_isolation(self):
+        slots={"event":"Miami Grand Prix","year":2024,"driver":846}
+        inputs,_,race,row=prefill(self.table,self.model,slots,self.catalog,{})
+        result={"probability":.3,"class":"No podium","threshold":.37,"baseline":.2,
+                "contributions_pp":{"Grid position":12,"Qualifying position":-2}}
+        with patch("f1.prediction_flow.run_query",return_value=[]) as query:
+            packet=explanation_packet("Explain",slots,race,row,inputs,result,object())
+            self.assertEqual(query.call_count,2)
+            for call in query.call_args_list:
+                self.assertEqual(call.args[2]["before"],"2024-05-05")
+        self.assertNotIn("positionOrder",str(packet))
+        self.assertEqual(set(packet["features"]),set(FEATURES.values()))
+
+if __name__=="__main__":
+    unittest.main()

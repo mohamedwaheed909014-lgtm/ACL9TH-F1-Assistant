@@ -23,7 +23,14 @@ def route(question, state, catalog, graph=None, classifier=rules):
     recognized = classifier(question, {**dict.fromkeys(ambiguous,True), **fresh})
     # Pronouns carry the identity into an explicitly named new statistic.
     if re.search(r"\b(he|his|they|their|that team|that circuit)\b", s) and not re.search(OOS,s):
-        recognized = classifier(question, joined)
+        referenced = dict(fresh)
+        if re.search(r"\b(he|his)\b",s):
+            referenced["driver"]=old.get("driver")
+        if re.search(r"\b(they|their|that team)\b",s):
+            referenced["team"]=old.get("team")
+        if "that circuit" in s:
+            referenced["circuit"]=old.get("circuit")
+        recognized = classifier(question, referenced)
     if recognized == "out_of_scope":
         return {"kind":"refusal","intent":recognized,"entities":{},"answer":REFUSAL}
     # Follow-ups consist of entity mentions and connective words, not an arbitrary
@@ -43,6 +50,8 @@ def route(question, state, catalog, graph=None, classifier=rules):
         joined["driver"],joined["other"]=old.get("driver"),fresh["driver"]
     if recognized=="head_to_head" and recognized!=pending and "team" not in fresh:
         joined.pop("team",None)
+    if recognized=="head_to_head" and recognized!=pending and "other" not in fresh:
+        joined.pop("other",None)
     # Unknown or ambiguous entities never silently fall through to an older ID.
     relevant = set(TEMPLATES[recognized].slots) if recognized in TEMPLATES else {"driver","circuit","event","team"}
     if "event" in relevant:
@@ -52,7 +61,7 @@ def route(question, state, catalog, graph=None, classifier=rules):
             continue
         joined.pop(kind,None)
         state.update(slots=joined,intent=recognized,waiting=kind)
-        choices=", ".join(catalog.names[kind][i] for i in ids)
+        choices=", ".join(catalog.names["driver" if kind=="other" else kind][i] for i in ids)
         return {"kind":"clarify","intent":recognized,"entities":catalog.display(joined),
                 "answer":f"Which {kind} did you mean? {choices}."}
     state.update(slots=joined,intent=recognized,waiting=None)

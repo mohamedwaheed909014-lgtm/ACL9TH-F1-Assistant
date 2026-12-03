@@ -41,12 +41,8 @@ def prefill(table, model, slots, catalog, supplied):
 
 def explanation_packet(question, slots, race, row, inputs, result, graph):
     history=[]
-    if race:
-        params={"start":0,"end":9999,"before":race[4],"circuit":race[2],
-                "driver":slots.get("driver"),"team":int(row.constructorId) if row is not None else slots.get("team")}
-        for intent,key in [("driver_circuit","driver"),("reliability","team")]:
-            if params[key] is not None and graph is not None:
-                history.extend(run_query(graph,intent,params))
+    for trace in historical_trace(slots,race,row,graph):
+        history.extend(run_query(graph,trace["template"],trace["params"]))
     effects=result["contributions_pp"]
     strongest=sorted(((k,v) for k,v in effects.items() if v>0),key=lambda x:-x[1])[:2]
     strongest+=sorted(((k,v) for k,v in effects.items() if v<0),key=lambda x:x[1])[:2]
@@ -54,3 +50,18 @@ def explanation_packet(question, slots, race, row, inputs, result, graph):
     return {"intent":"prediction","question":question,"features":{FEATURES[k]:v for k,v in inputs.items()},
             "prediction":summary,"strongest_pp":dict(strongest),"MS1_global_mean_absolute_SHAP":GLOBAL,
             "historical_rows":history,"exclusive_history_cutoff":race[4] if race else None}
+
+
+def historical_trace(slots,race,row,graph):
+    """Trace the same bindings used by explanation_packet without issuing another query."""
+    from .queries import TEMPLATES
+    if not race or graph is None:
+        return []
+    common={"before":race[4],"start":0,"end":9999}
+    team=int(row.constructorId) if row is not None else slots.get("team")
+    records=[]
+    if slots.get("driver") is not None:
+        records.append(("driver_circuit",{**common,"driver":slots["driver"],"circuit":race[2]}))
+    if team is not None:
+        records.append(("reliability",{**common,"team":team}))
+    return [{"template":name,"cypher":TEMPLATES[name].query.strip(),"params":p} for name,p in records]

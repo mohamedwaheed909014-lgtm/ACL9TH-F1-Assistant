@@ -43,10 +43,15 @@ class Catalog:
         slots,ambiguous={},{}
         for kind,pattern in self.patterns.items():
             found=[]
+            driver_mentions=[]
             for m in pattern.finditer(s):
                 if kind=="driver" and m.group() in self.alias["team"]:
                     continue
                 ids=self.alias[kind][m.group()]
+                if kind=="driver":
+                    if ids not in driver_mentions:
+                        driver_mentions.append(ids)
+                    continue
                 # In ordinary text "and", "the", etc. never stand for driver initials.
                 if len(ids)>1:
                     ambiguous[kind]=ids
@@ -58,6 +63,12 @@ class Catalog:
                     slots["other"]=found[1]
                 if kind in ambiguous and found[0] in ambiguous[kind]:
                     del ambiguous[kind]
+            if kind=="driver":
+                for slot,ids in zip(("driver","other"),driver_mentions):
+                    if len(ids)==1:
+                        slots[slot]=ids[0]
+                    else:
+                        ambiguous[slot]=ids
         if slots.get("event"):
             ambiguous.pop("circuit",None)
         years=[int(y) for y in re.findall(r"\b(?:18|19|20|21)\d{2}\b",s)]

@@ -1,0 +1,27 @@
+name: Test the application
+on:
+  push:
+    branches: [Milestone3]
+    paths: ['app.py', 'f1/**', 'tests/**', '.github/workflows/check.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env: {NEO4J_AUTH: none}
+        ports: ['127.0.0.1:7687:7687']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q -r requirements.txt
+      - run: python -m scripts.prepare_data
+      - run: python -m unittest tests.test_core
+      - run: |
+          echo -e 'URI=bolt://localhost:7687\nUSERNAME=neo4j\nPASSWORD=local-only\nDATABASE=neo4j' > config.txt
+          python graph/Create_kg.py
+      - run: python -m unittest tests.ui_smoke
