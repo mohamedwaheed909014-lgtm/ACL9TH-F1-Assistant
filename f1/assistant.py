@@ -43,7 +43,7 @@ def route(question, state, catalog, graph=None, classifier=rules):
     if pending and ellipsis:
         recognized = pending
     if recognized=="clarify":
-        if not ellipsis and re.match(r"(who|when|what|how|where|why|which|does|can|is|tell)\b",s):
+        if classifier is rules and not ellipsis and re.match(r"(who|when|what|how|where|why|which|does|can|is|tell)\b",s):
             return {"kind":"refusal","intent":"out_of_scope","entities":{},"answer":REFUSAL}
         return {"kind":"clarify","intent":None,"entities":{},"answer":HELP}
     if recognized=="head_to_head" and state.get("waiting")=="other" and fresh.get("driver") and "other" not in fresh:

@@ -111,5 +111,13 @@ class RegressionTests(unittest.TestCase):
         self.assertNotIn("cypher",result)
         self.assertEqual(state["slots"],{"year":2019})
 
+    def test_embedding_abstention_asks_for_rephrasing(self):
+        state={}
+        def uncertain(question, slots):
+            return "clarify"
+        result=route("Who took the chequered flag?",state,self.catalog,classifier=uncertain)
+        self.assertEqual(result["kind"],"clarify")
+        self.assertNotIn("cypher",result)
+
 if __name__=="__main__":
     unittest.main()

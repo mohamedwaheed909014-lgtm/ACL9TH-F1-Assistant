@@ -82,7 +82,7 @@ python -m unittest tests.test_core
 python -m unittest tests.ui_smoke
 ```
 
-The report command prints each qualitative item and generates a fresh **unscored** CSV. Copy completed human ratings to a separate file before regenerating. The UI smoke test uses the real Neo4j graph and deliberately simulates an unavailable Ollama endpoint. Three GitHub Actions workflows capture model reproduction, application checks and the model comparison. Offline training is only needed to re-create weights, using `python -m scripts.reproduce` in the TensorFlow environment pinned in `.github/workflows/model.yml`.
+The report command prints each qualitative item and generates an unscored CSV. If the worksheet already contains human ratings or notes, it preserves them. The UI smoke test uses the real Neo4j graph and deliberately simulates an unavailable Ollama endpoint. Three GitHub Actions workflows capture model reproduction, application checks and the model comparison. Offline training is only needed to re-create weights, using `python -m scripts.reproduce` in the TensorFlow environment pinned in `.github/workflows/model.yml`.
 
 ## Project map
 

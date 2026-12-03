@@ -125,5 +125,5 @@ The complete-row metric above can reject a correct short answer. For example, a 
 | smollm2:360m | 44.0% | 58.0% | +14.0 percentage points |
 | gemma3:270m | 0.0% | 0.0% | +0.0 percentage points |
 
-The original routing run exposed a year-range parser bug in the Ferrari 2017–2018 question. The parser now preserves Unicode dash boundaries. The live integration test replays all 50 fact questions and 12 dialogue turns against the saved gold rows.
+The original routing run exposed a year-range parser bug in the Ferrari 2017–2018 question. All 50 independently annotated queries executed successfully. Preserving Unicode dash boundaries fixed the entity extraction error. A [live Neo4j regression run](https://github.com/Magdy2004/ACL9TH-F1-Assistant/actions/runs/47117978918) then passed all 50 fact questions and 12 dialogue turns. The same run exercised chat, both offline-model fallbacks, prediction prefill, the SHAP plot, historical finish and invalid-input handling through Streamlit.
 
