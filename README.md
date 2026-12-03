@@ -63,7 +63,7 @@ Each numerical field checks the observed MS1 snapshot range. Its help text gives
 
 Ten parameterized templates cover driver and constructor performance, teammate comparison, race podiums and venues, grid gains, pit stops, and season points leaders. Every result is bounded. The LLM receives the evidence and scope from the chosen template. The MS2 labels, properties and directed relationships are unchanged. The historical comparison of teammates uses races where both drove for the same constructor. Championship queries use GP points and can differ from the official title standings.
 
-The sidebar cache is per session. A follow-up can replace only the season or driver. An unsupported turn preserves the last in-domain context. Clarifications, empty results and messages are retained in the thread. Logs in `logs/turns.jsonl` record each turn, its evidence and query, plus per-model prompts, responses, latency and token counts when a call is made.
+The sidebar cache is per session. A follow-up can replace only the season or driver. An unsupported turn preserves the last in-domain context. Clarifications, empty results and messages are retained in the thread. An evidence check substitutes a direct reading if a response invents a detectable number or F1 name, omits an answer, or fails the prediction explanation checks. The original model wording is available in an expander when the check intervenes. Logs in `logs/turns.jsonl` record each turn, its evidence and query, plus per-model prompts, responses, latency and token counts when a call is made.
 
 ## Reproduce the experiments
 

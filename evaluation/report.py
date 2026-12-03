@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import mean
 from f1.llm import MODELS
 from f1.queries import TEMPLATES
+from .requested_facts import section as requested_fact_section
 
 ROOT=Path("evaluation/results")
 def get(path):
@@ -45,10 +46,12 @@ def report():
             "| Model | Prompt | Calls OK / total | Correctness | Faithfulness | Refusal | XAI fidelity | Mean s | Input tokens | Output tokens |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     ratings=[]
+    recordings={}
     improvements=[]
     errors=[]
     for model in MODELS:
         raw=get(ROOT/(model.replace(":","-")+".json"))
+        recordings[model]=raw
         for style in ["zero","few"]:
             batch=[r for r in raw if r["style"]==style]
             ok=[r for r in batch if not r["error"]]
@@ -102,6 +105,8 @@ def report():
             "## Two-rater qualitative review","",
             "The worksheet contains four different fact questions from each of ten families for each of three models (120 answers). Each reviewer assigns fluency independently: 1 unreadable, 2 hard to follow, 3 understandable with awkward phrasing, 4 clear with minor issues, 5 fluent and precise. Flag causal language if a response treats model reliance or an association as a real-world cause. Leave disputes visible in the notes. Human ratings are pending until the two reviewers enter them.","",
             "[Printable worksheet](evaluation/results/qualitative.csv) · [Full gold rows](evaluation/results/gold.json) · [Routing detail](evaluation/results/routing.json)"]
+    lines+=requested_fact_section(gold_map,recordings)
+    lines+=["","The original routing run exposed a year-range parser bug in the Ferrari 2017–2018 question. The parser now preserves Unicode dash boundaries. The live integration test replays all 50 fact questions and 12 dialogue turns against the saved gold rows.",""]
     random.Random(42).shuffle(ratings)
     with (ROOT/"qualitative.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         w=csv.DictWriter(stream,fieldnames=ratings[0].keys())

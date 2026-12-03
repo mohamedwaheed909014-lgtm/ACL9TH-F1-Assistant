@@ -48,9 +48,32 @@ def reviewed(reply, packet, catalog):
     if prediction:
         causal=bool(re.search(r"\b(caused|causes|guarantee[ds]?|resulted in|ensured|made .* finish)\b",reply["answer"],re.I))
         incomplete=metrics.get("explanation_fidelity",0)<1
-        rejected=causal or incomplete
+        mentioned=numbers(reply["answer"])
+        supported=numbers(json.dumps(packet,ensure_ascii=False))
+        # Natural explanations round signed contributions and display probabilities as percentages.
+        values=[abs(v) for v in packet["strongest_pp"].values()]
+        values.extend(100*packet["prediction"][k] for k in ("probability","threshold","baseline"))
+        for v in values:
+            for digits in range(5):
+                rounded=Decimal(str(round(v,digits)))
+                supported.update((rounded,-rounded))
+        rejected=causal or incomplete or bool(mentioned-supported)
     else:
-        rejected=metrics.get("faithfulness",1)<1
+        # A generic acknowledgement has no extra claims, yet does not answer.
+        text=" "+norm(reply["answer"])+" "
+        numeric=numbers(reply["answer"])
+        rows=packet["rows"]
+        label=packet["intent"]
+        if label in {"race_podium","season_leader","grid_gains"}:
+            if label=="race_podium" and re.search(r"won|winner|victor|took the win",packet["question"],re.I):
+                rows=[r for r in rows if r["Place"]==1]
+            grounded=any(" "+norm(r["Driver"]).split()[-1]+" " in text for r in rows)
+        elif label=="race_venue":
+            grounded=any(norm(r[k]) in text for r in rows for k in ("City","Country","Circuit"))
+        else:
+            relevant=[v for row in rows for k,v in row.items() if isinstance(v,(float,int)) and k!="Year"]
+            grounded=any(Decimal(str(v)) in numeric for v in relevant)
+        rejected=metrics.get("faithfulness",1)<1 or not grounded
     if rejected:
         return {**reply,"raw_answer":reply["answer"],"answer":reading(packet),"review":"evidence wording","metrics":metrics}
     return {**reply,"review":"model wording","metrics":metrics}

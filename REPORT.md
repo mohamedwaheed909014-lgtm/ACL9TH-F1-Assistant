@@ -114,3 +114,16 @@ The snapshot ends in 2024. GP points can differ from a championship total becaus
 The worksheet contains four different fact questions from each of ten families for each of three models (120 answers). Each reviewer assigns fluency independently: 1 unreadable, 2 hard to follow, 3 understandable with awkward phrasing, 4 clear with minor issues, 5 fluent and precise. Flag causal language if a response treats model reliance or an association as a real-world cause. Leave disputes visible in the notes. Human ratings are pending until the two reviewers enter them.
 
 [Printable worksheet](evaluation/results/qualitative.csv) · [Full gold rows](evaluation/results/gold.json) · [Routing detail](evaluation/results/routing.json)
+
+## Did the answer contain the fact the fan asked for?
+
+The complete-row metric above can reject a correct short answer. For example, a points question does not require the driver’s win count. We annotated the requested fields for each of the 50 graph questions, then rescored the original model responses against the same frozen graph rows. This field-coverage check accepts surname-only references, equivalent pit times in seconds, and reliability ratios converted to percentages. It checks presence, so read it alongside faithfulness and the individual answers.
+
+| Model | Zero-shot | Few-shot | Few-shot change |
+|---|---:|---:|---:|
+| qwen2.5:0.5b | 78.0% | 78.0% | +0.0 percentage points |
+| smollm2:360m | 44.0% | 58.0% | +14.0 percentage points |
+| gemma3:270m | 0.0% | 0.0% | +0.0 percentage points |
+
+The original routing run exposed a year-range parser bug in the Ferrari 2017–2018 question. The parser now preserves Unicode dash boundaries. The live integration test replays all 50 fact questions and 12 dialogue turns against the saved gold rows.
+

@@ -2,7 +2,7 @@ name: Test the application
 on:
   push:
     branches: [Milestone3]
-    paths: ['app.py', 'f1/**', 'tests/**', '.github/workflows/check.yml']
+    paths: ['app.py', 'f1/**', 'tests/**', 'requirements.txt', '.github/workflows/check.yml']
   workflow_dispatch:
 permissions: {contents: read}
 jobs:

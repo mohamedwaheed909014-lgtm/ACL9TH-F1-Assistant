@@ -43,6 +43,9 @@ def answers(columns, replies):
             elif reply.get("review")=="evidence wording":
                 st.caption("Evidence check used the direct reading.")
             st.write(reply["answer"])
+            if reply.get("raw_answer"):
+                with st.expander("Original model wording (unverified)"):
+                    st.write(reply["raw_answer"])
 
 def venue_trace(row):
     nodes=[{"id":"race-"+str(row["Race_ID"]),"label":"Race","name":f"{row['Year']} {row['Race']}"},
