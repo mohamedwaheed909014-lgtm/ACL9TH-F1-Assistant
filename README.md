@@ -20,6 +20,8 @@ notepad config.txt
 
 Enter the URI, username, password and database for your own Neo4j instance. Use an existing populated MS2 graph or load the verified CSVs into a separate empty database with the supplied builder. It merges by the original IDs. The complete snapshot contains 51,113 nodes and 163,510 relationships. No graph extension is required. Local configuration and turn logs are excluded from Git.
 
+For Aura, copy the full `NEO4J_URI` from your downloaded instance credentials into the `URI` setting. The loader and chat try the Neo4j driver first. If Aura routing fails, they use the same credentials with Aura’s HTTPS Query API on port 443. A successful import ends with the node and relationship counts.
+
 ```powershell
 .\.venv\Scripts\python.exe graph/Create_kg.py
 ollama pull qwen2.5:0.5b

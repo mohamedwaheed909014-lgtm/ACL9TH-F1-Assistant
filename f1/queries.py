@@ -1,5 +1,7 @@
 """Fixed read-only queries. Values always travel as Neo4j parameters."""
 from dataclasses import dataclass
+from neo4j.exceptions import ServiceUnavailable
+from graph.aura import AuraQueryAPI
 
 
 @dataclass(frozen=True)
@@ -85,8 +87,16 @@ class GraphAddressError(ConnectionError):
 def run_query(graph, intent, params):
     template = TEMPLATES[intent]
     try:
+        if isinstance(graph, Graph) and graph.using_https:
+            return graph.aura.run(template.query, params, read_only=True)
         with graph.session() as session:
             return session.execute_read(lambda tx: [dict(row) for row in tx.run(template.query, params)])
+    except ServiceUnavailable:
+        if not isinstance(graph, Graph) or not graph.aura:
+            raise
+        rows = graph.aura.run(template.query, params, read_only=True)
+        graph.using_https = True
+        return rows
     except ValueError as exc:
         # Neo4j 5 wraps getaddrinfo's OSError in a plain ValueError.
         if str(exc).startswith("Cannot resolve address ") and isinstance(exc.__cause__, OSError):
@@ -106,6 +116,8 @@ class Graph:
         self.driver = GraphDatabase.driver(conf["URI"], auth=(conf["USERNAME"],conf["PASSWORD"]),
                                            connection_timeout=8, max_transaction_retry_time=5)
         self.database = conf.get("DATABASE")
+        self.aura = AuraQueryAPI.for_uri(conf["URI"], conf["USERNAME"], conf["PASSWORD"], self.database)
+        self.using_https = False
 
     def session(self):
         return self.driver.session(database=self.database)

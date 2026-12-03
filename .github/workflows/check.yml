@@ -2,7 +2,7 @@ name: Test the application
 on:
   push:
     branches: [Milestone3]
-    paths: ['app.py', 'f1/**', 'tests/**', 'requirements.txt', '.github/workflows/check.yml']
+    paths: ['app.py', 'f1/**', 'graph/**', 'tests/**', 'requirements.txt', '.github/workflows/check.yml']
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
@@ -13,7 +13,7 @@ jobs:
       neo4j:
         image: neo4j:5.26-community
         env: {NEO4J_AUTH: none}
-        ports: ['127.0.0.1:7687:7687']
+        ports: ['127.0.0.1:7687:7687', '127.0.0.1:7474:7474']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,4 +24,6 @@ jobs:
       - run: |
           echo -e 'URI=bolt://localhost:7687\nUSERNAME=neo4j\nPASSWORD=local-only\nDATABASE=neo4j' > config.txt
           python graph/Create_kg.py
-      - run: python -m unittest tests.live_routes tests.ui_smoke
+      - run: python -m unittest tests.live_routes tests.ui_smoke tests.test_aura
+        env:
+          NEO4J_TEST_QUERY_URL: http://127.0.0.1:7474/db/neo4j/query/v2

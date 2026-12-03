@@ -13,6 +13,12 @@ import sys
 from datetime import date
 
 from neo4j import GraphDatabase
+from neo4j.exceptions import ClientError, ServiceUnavailable
+
+if __package__:
+    from .aura import AuraQueryAPI
+else:  # python graph/Create_kg.py
+    from aura import AuraQueryAPI
 
 try:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -262,8 +268,21 @@ def merge_rel_query(src_label, src_key, rel, dst_label, dst_key, fk):
 
 class KGBuilder:
     def __init__(self, uri, user, password, database=None):
-        self.driver = GraphDatabase.driver(uri, auth=(user, password))
+        self.driver = GraphDatabase.driver(uri, auth=(user, password), connection_timeout=8)
         self.database = database or None  # None -> server's default database
+        self.aura = AuraQueryAPI.for_uri(uri, user, password, database)
+        self.using_https = False
+
+    def connect(self):
+        try:
+            self.driver.verify_connectivity()
+        except ServiceUnavailable:
+            if not self.aura:
+                raise
+            print("Bolt unavailable. Trying Aura HTTPS on port 443...", flush=True)
+            self.aura.run("RETURN 1 AS ok", read_only=True)
+            self.using_https = True
+            print("Connected to Aura over HTTPS.", flush=True)
 
     def close(self):
         self.driver.close()
@@ -272,10 +291,19 @@ class KGBuilder:
         return self.driver.session(database=self.database)
 
     def run(self, query, **params):
+        if self.using_https:
+            return self.aura.run(query, params)
         with self.session() as s:
-            s.run(query, **params).consume()
+            result = s.run(query, **params)
+            rows = [record.data() for record in result]
+            result.consume()
+            return rows
 
     def run_batched(self, query, rows):
+        if self.using_https:
+            for i in range(0, len(rows), BATCH_SIZE):
+                self.run(query, rows=rows[i:i + BATCH_SIZE])
+            return
         with self.session() as s:
             for i in range(0, len(rows), BATCH_SIZE):
                 s.run(query, rows=rows[i:i + BATCH_SIZE]).consume()
@@ -289,8 +317,10 @@ class KGBuilder:
             legacy = f"CREATE CONSTRAINT ON (n:{label}) ASSERT n.{key} IS UNIQUE"
             try:
                 self.run(modern)
-            except Exception:
+            except ClientError as exc:
                 # Older Neo4j versions (< 4.4) only understand the legacy syntax.
+                if exc.code != "Neo.ClientError.Statement.SyntaxError":
+                    raise
                 try:
                     self.run(legacy)
                 except Exception as e:
@@ -357,9 +387,8 @@ class KGBuilder:
         self.load_rels("PitStop", "eventId", "BY_DRIVER", "Driver", "driverId", "driverId", pits)
 
     def summary(self):
-        with self.session() as s:
-            nodes = s.run("MATCH (n) RETURN count(n) AS c").single()["c"]
-            rels = s.run("MATCH ()-[r]->() RETURN count(r) AS c").single()["c"]
+        nodes = self.run("MATCH (n) RETURN count(n) AS c")[0]["c"]
+        rels = self.run("MATCH ()-[r]->() RETURN count(r) AS c")[0]["c"]
         print(f"Done. Graph has {nodes} nodes and {rels} relationships.")
 
 
@@ -369,7 +398,7 @@ def main():
         config["URI"], config["USERNAME"], config["PASSWORD"], config.get("DATABASE")
     )
     try:
-        builder.driver.verify_connectivity()
+        builder.connect()
         builder.build()
         builder.summary()
     finally:
@@ -379,6 +408,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except (ConnectionError, ServiceUnavailable) as exc:
+        sys.exit(f"Connection failed: {exc}")
     except Exception as exc:
         print(f"Error: {exc}", file=sys.stderr)
         raise
