@@ -1,0 +1,116 @@
+[
+  [
+    {
+      "q": "How many points did Lewis Hamilton score in 2019?",
+      "intent": "driver_season",
+      "kind": "qa",
+      "slots": {
+        "driver": 1,
+        "year": 2019
+      }
+    },
+    {
+      "q": "And in 2020?",
+      "intent": "driver_season",
+      "kind": "qa",
+      "slots": {
+        "driver": 1,
+        "year": 2020
+      }
+    },
+    {
+      "q": "What was the weather there?",
+      "intent": "out_of_scope",
+      "kind": "refusal",
+      "slots": {
+        "driver": 1,
+        "year": 2020
+      }
+    },
+    {
+      "q": "What about Norris?",
+      "intent": "driver_season",
+      "kind": "qa",
+      "slots": {
+        "driver": 846,
+        "year": 2020
+      }
+    },
+    {
+      "q": "2021?",
+      "intent": "driver_season",
+      "kind": "qa",
+      "slots": {
+        "driver": 846,
+        "year": 2021
+      }
+    },
+    {
+      "q": "How many points did he score in 2019?",
+      "intent": "driver_season",
+      "kind": "qa",
+      "slots": {
+        "driver": 846,
+        "year": 2019
+      }
+    }
+  ],
+  [
+    {
+      "q": "How many points did Schumacher score in 2003?",
+      "intent": "driver_season",
+      "kind": "clarify",
+      "slots": {
+        "year": 2003
+      }
+    },
+    {
+      "q": "Michael Schumacher",
+      "intent": "driver_season",
+      "kind": "qa",
+      "slots": {
+        "driver": 30,
+        "year": 2003
+      }
+    }
+  ],
+  [
+    {
+      "q": "Who won the 2020 German Grand Prix?",
+      "intent": "race_podium",
+      "kind": "empty",
+      "slots": {
+        "year": 2020
+      }
+    }
+  ],
+  [
+    {
+      "q": "Which was the fastest pit stop at the 1990 Italian Grand Prix?",
+      "intent": "fastest_stop",
+      "kind": "empty",
+      "slots": {
+        "year": 1990
+      }
+    }
+  ],
+  [
+    {
+      "q": "How many points did Norris score?",
+      "intent": "driver_season",
+      "kind": "clarify",
+      "slots": {
+        "driver": 846
+      }
+    },
+    {
+      "q": "2022?",
+      "intent": "driver_season",
+      "kind": "qa",
+      "slots": {
+        "driver": 846,
+        "year": 2022
+      }
+    }
+  ]
+]

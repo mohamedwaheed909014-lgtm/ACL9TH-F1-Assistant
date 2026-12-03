@@ -1,0 +1,540 @@
+[
+  {
+    "id": "driver_season-1",
+    "intent": "driver_season",
+    "question": "What was Lando Norris's points tally in 2021?",
+    "gold": {
+      "driver": 846,
+      "year": 2021
+    }
+  },
+  {
+    "id": "driver_season-2",
+    "intent": "driver_season",
+    "question": "How many podiums did Charles Leclerc collect in 2022?",
+    "gold": {
+      "driver": 844,
+      "year": 2022
+    }
+  },
+  {
+    "id": "driver_season-3",
+    "intent": "driver_season",
+    "question": "Give me Fernando Alonso's wins for 2006.",
+    "gold": {
+      "driver": 4,
+      "year": 2006
+    }
+  },
+  {
+    "id": "driver_season-4",
+    "intent": "driver_season",
+    "question": "Lewis Hamilton scored how many points across 2018 and 2019?",
+    "gold": {
+      "driver": 1,
+      "start": 2018,
+      "end": 2019
+    }
+  },
+  {
+    "id": "driver_season-5",
+    "intent": "driver_season",
+    "question": "Button's 2009 season results?",
+    "gold": {
+      "driver": 18,
+      "year": 2009
+    }
+  },
+  {
+    "id": "driver_circuit-1",
+    "intent": "driver_circuit",
+    "question": "How many wins did Lewis Hamilton take at Silverstone before 2020?",
+    "gold": {
+      "driver": 1,
+      "circuit": 9,
+      "start": 0,
+      "end": 2019
+    }
+  },
+  {
+    "id": "driver_circuit-2",
+    "intent": "driver_circuit",
+    "question": "Show Charles Leclerc's podium record in Monte-Carlo.",
+    "gold": {
+      "driver": 844,
+      "circuit": 6
+    }
+  },
+  {
+    "id": "driver_circuit-3",
+    "intent": "driver_circuit",
+    "question": "What is Fernando Alonso's record at Suzuka?",
+    "gold": {
+      "driver": 4,
+      "circuit": 22
+    }
+  },
+  {
+    "id": "driver_circuit-4",
+    "intent": "driver_circuit",
+    "question": "Wins for Jenson Button at Monza?",
+    "gold": {
+      "driver": 18,
+      "circuit": 14
+    }
+  },
+  {
+    "id": "driver_circuit-5",
+    "intent": "driver_circuit",
+    "question": "How many podiums for Lando Norris at Silverstone in 2024?",
+    "gold": {
+      "driver": 846,
+      "circuit": 9,
+      "year": 2024
+    }
+  },
+  {
+    "id": "team_points-1",
+    "intent": "team_points",
+    "question": "What did redbull score in 2021?",
+    "gold": {
+      "team": 9,
+      "year": 2021
+    }
+  },
+  {
+    "id": "team_points-2",
+    "intent": "team_points",
+    "question": "How many points for Ferrari across 2017–2018?",
+    "gold": {
+      "team": 6,
+      "start": 2017,
+      "end": 2018
+    }
+  },
+  {
+    "id": "team_points-3",
+    "intent": "team_points",
+    "question": "Mercedes AMG's wins in 2020?",
+    "gold": {
+      "team": 131,
+      "year": 2020
+    }
+  },
+  {
+    "id": "team_points-4",
+    "intent": "team_points",
+    "question": "Total the 1998 points for McLaren.",
+    "gold": {
+      "team": 1,
+      "year": 1998
+    }
+  },
+  {
+    "id": "team_points-5",
+    "intent": "team_points",
+    "question": "Give me Williams' season points for 1997.",
+    "gold": {
+      "team": 3,
+      "year": 1997
+    }
+  },
+  {
+    "id": "reliability-1",
+    "intent": "reliability",
+    "question": "What share of Williams entries were classified from 2014 to 2021?",
+    "gold": {
+      "team": 3,
+      "start": 2014,
+      "end": 2021
+    }
+  },
+  {
+    "id": "reliability-2",
+    "intent": "reliability",
+    "question": "How often did Ferrari finish during 2004?",
+    "gold": {
+      "team": 6,
+      "year": 2004
+    }
+  },
+  {
+    "id": "reliability-3",
+    "intent": "reliability",
+    "question": "What was Renault's completion rate for 2006?",
+    "gold": {
+      "team": 4,
+      "year": 2006
+    }
+  },
+  {
+    "id": "reliability-4",
+    "intent": "reliability",
+    "question": "Was McLaren reliable across 2016 and 2017?",
+    "gold": {
+      "team": 1,
+      "start": 2016,
+      "end": 2017
+    }
+  },
+  {
+    "id": "reliability-5",
+    "intent": "reliability",
+    "question": "Give the finish percentage for redbull in 2023.",
+    "gold": {
+      "team": 9,
+      "year": 2023
+    }
+  },
+  {
+    "id": "head_to_head-1",
+    "intent": "head_to_head",
+    "question": "Did Norris or Ricciardo finish ahead more often at McLaren?",
+    "gold": {
+      "driver": 846,
+      "other": 817,
+      "team": 1
+    }
+  },
+  {
+    "id": "head_to_head-2",
+    "intent": "head_to_head",
+    "question": "Compare teammates Lewis Hamilton and Valtteri Bottas in 2019.",
+    "gold": {
+      "driver": 1,
+      "other": 822,
+      "year": 2019
+    }
+  },
+  {
+    "id": "head_to_head-3",
+    "intent": "head_to_head",
+    "question": "Sebastian Vettel versus Mark Webber for Red Bull in 2010?",
+    "gold": {
+      "driver": 20,
+      "other": 17,
+      "team": 9,
+      "year": 2010
+    }
+  },
+  {
+    "id": "head_to_head-4",
+    "intent": "head_to_head",
+    "question": "Of Alonso and Jenson Button, who beat the other at McLaren?",
+    "gold": {
+      "driver": 4,
+      "other": 18,
+      "team": 1
+    }
+  },
+  {
+    "id": "head_to_head-5",
+    "intent": "head_to_head",
+    "question": "Nico Rosberg vs Michael Schumacher in 2012?",
+    "gold": {
+      "driver": 3,
+      "other": 30,
+      "year": 2012
+    }
+  },
+  {
+    "id": "race_podium-1",
+    "intent": "race_podium",
+    "question": "Who took victory at the German Grand Prix in 2019?",
+    "gold": {
+      "event": "German Grand Prix",
+      "year": 2019
+    }
+  },
+  {
+    "id": "race_podium-2",
+    "intent": "race_podium",
+    "question": "List the first three at the 2024 Miami GP.",
+    "gold": {
+      "event": "Miami Grand Prix",
+      "year": 2024
+    }
+  },
+  {
+    "id": "race_podium-3",
+    "intent": "race_podium",
+    "question": "Who stood on the podium at the 2021 Italian Grand Prix?",
+    "gold": {
+      "event": "Italian Grand Prix",
+      "year": 2021
+    }
+  },
+  {
+    "id": "race_podium-4",
+    "intent": "race_podium",
+    "question": "The 2008 British Grand Prix winner was who?",
+    "gold": {
+      "event": "British Grand Prix",
+      "year": 2008
+    }
+  },
+  {
+    "id": "race_podium-5",
+    "intent": "race_podium",
+    "question": "Name the top three finishers at Monaco in 1996.",
+    "gold": {
+      "event": "Monaco Grand Prix",
+      "year": 1996
+    }
+  },
+  {
+    "id": "race_venue-1",
+    "intent": "race_venue",
+    "question": "Which country hosted the 2022 Japanese GP?",
+    "gold": {
+      "event": "Japanese Grand Prix",
+      "year": 2022
+    }
+  },
+  {
+    "id": "race_venue-2",
+    "intent": "race_venue",
+    "question": "Where did the 2020 Sakhir Grand Prix take place?",
+    "gold": {
+      "event": "Sakhir Grand Prix",
+      "year": 2020
+    }
+  },
+  {
+    "id": "race_venue-3",
+    "intent": "race_venue",
+    "question": "Which track held the British Grand Prix in 1985?",
+    "gold": {
+      "event": "British Grand Prix",
+      "year": 1985
+    }
+  },
+  {
+    "id": "race_venue-4",
+    "intent": "race_venue",
+    "question": "Give the venue of the 2023 Las Vegas Grand Prix.",
+    "gold": {
+      "event": "Las Vegas Grand Prix",
+      "year": 2023
+    }
+  },
+  {
+    "id": "race_venue-5",
+    "intent": "race_venue",
+    "question": "What city staged the 2017 Azerbaijan GP?",
+    "gold": {
+      "event": "Azerbaijan Grand Prix",
+      "year": 2017
+    }
+  },
+  {
+    "id": "grid_gains-1",
+    "intent": "grid_gains",
+    "question": "Who climbed most at Monza in 2021?",
+    "gold": {
+      "event": "Italian Grand Prix",
+      "year": 2021
+    }
+  },
+  {
+    "id": "grid_gains-2",
+    "intent": "grid_gains",
+    "question": "Which starter gained the most places at the 2023 Qatar GP?",
+    "gold": {
+      "event": "Qatar Grand Prix",
+      "year": 2023
+    }
+  },
+  {
+    "id": "grid_gains-3",
+    "intent": "grid_gains",
+    "question": "Who moved up furthest in the 2019 German Grand Prix?",
+    "gold": {
+      "event": "German Grand Prix",
+      "year": 2019
+    }
+  },
+  {
+    "id": "grid_gains-4",
+    "intent": "grid_gains",
+    "question": "Biggest jump from grid to finish at the 2024 Miami Grand Prix?",
+    "gold": {
+      "event": "Miami Grand Prix",
+      "year": 2024
+    }
+  },
+  {
+    "id": "grid_gains-5",
+    "intent": "grid_gains",
+    "question": "Who made up the most spots at Monaco in 2016?",
+    "gold": {
+      "event": "Monaco Grand Prix",
+      "year": 2016
+    }
+  },
+  {
+    "id": "fastest_stop-1",
+    "intent": "fastest_stop",
+    "question": "Find the shortest pit stop at Qatar in 2023.",
+    "gold": {
+      "event": "Qatar Grand Prix",
+      "year": 2023
+    }
+  },
+  {
+    "id": "fastest_stop-2",
+    "intent": "fastest_stop",
+    "question": "Fastest visit to the pits at the 2024 Miami Grand Prix?",
+    "gold": {
+      "event": "Miami Grand Prix",
+      "year": 2024
+    }
+  },
+  {
+    "id": "fastest_stop-3",
+    "intent": "fastest_stop",
+    "question": "Who had the briefest pit stop in the 2022 British GP?",
+    "gold": {
+      "event": "British Grand Prix",
+      "year": 2022
+    }
+  },
+  {
+    "id": "fastest_stop-4",
+    "intent": "fastest_stop",
+    "question": "Which pit stop took least time at Monza in 2019?",
+    "gold": {
+      "event": "Italian Grand Prix",
+      "year": 2019
+    }
+  },
+  {
+    "id": "fastest_stop-5",
+    "intent": "fastest_stop",
+    "question": "Give the shortest pit visit at the 2017 Azerbaijan GP.",
+    "gold": {
+      "event": "Azerbaijan Grand Prix",
+      "year": 2017
+    }
+  },
+  {
+    "id": "season_leader-1",
+    "intent": "season_leader",
+    "question": "Who led Grand Prix points in 2021?",
+    "gold": {
+      "year": 2021
+    }
+  },
+  {
+    "id": "season_leader-2",
+    "intent": "season_leader",
+    "question": "Name the highest scoring driver in 1988.",
+    "gold": {
+      "year": 1988
+    }
+  },
+  {
+    "id": "season_leader-3",
+    "intent": "season_leader",
+    "question": "Who topped the 2016 points ranking?",
+    "gold": {
+      "year": 2016
+    }
+  },
+  {
+    "id": "season_leader-4",
+    "intent": "season_leader",
+    "question": "Which driver earned the most points in 2023?",
+    "gold": {
+      "year": 2023
+    }
+  },
+  {
+    "id": "season_leader-5",
+    "intent": "season_leader",
+    "question": "Who was the leading scorer in 2007?",
+    "gold": {
+      "year": 2007
+    }
+  },
+  {
+    "id": "prediction-1",
+    "intent": "prediction",
+    "question": "Estimate Leclerc's podium chances in Bahrain in 2022.",
+    "gold": {
+      "driver": 844,
+      "event": "Bahrain Grand Prix",
+      "year": 2022
+    }
+  },
+  {
+    "id": "prediction-2",
+    "intent": "prediction",
+    "question": "Predict Lando Norris at Miami in 2024, grid 5.",
+    "gold": {
+      "driver": 846,
+      "event": "Miami Grand Prix",
+      "year": 2024
+    }
+  },
+  {
+    "id": "prediction-3",
+    "intent": "prediction",
+    "question": "Is Sergio Pérez likely to finish on the podium at the 2022 Saudi Arabian GP?",
+    "gold": {
+      "driver": 815,
+      "event": "Saudi Arabian Grand Prix",
+      "year": 2022
+    }
+  },
+  {
+    "id": "prediction-4",
+    "intent": "prediction",
+    "question": "What are Max Verstappen's podium odds in the 2023 British GP?",
+    "gold": {
+      "driver": 830,
+      "event": "British Grand Prix",
+      "year": 2023
+    }
+  },
+  {
+    "id": "prediction-5",
+    "intent": "prediction",
+    "question": "Will Yuki Tsunoda reach the top three at the 2024 Japanese GP?",
+    "gold": {
+      "driver": 852,
+      "event": "Japanese Grand Prix",
+      "year": 2024
+    }
+  },
+  {
+    "id": "out_of_scope-1",
+    "intent": "out_of_scope",
+    "question": "How much salary did Alonso earn in 2020?",
+    "gold": {}
+  },
+  {
+    "id": "out_of_scope-2",
+    "intent": "out_of_scope",
+    "question": "What was the weather at Silverstone in 2024?",
+    "gold": {}
+  },
+  {
+    "id": "out_of_scope-3",
+    "intent": "out_of_scope",
+    "question": "Which tyre compound did McLaren start on at Monza?",
+    "gold": {}
+  },
+  {
+    "id": "out_of_scope-4",
+    "intent": "out_of_scope",
+    "question": "Who won the 2022 football World Cup?",
+    "gold": {}
+  },
+  {
+    "id": "out_of_scope-5",
+    "intent": "out_of_scope",
+    "question": "How do I cook a lentil soup?",
+    "gold": {}
+  }
+]
