@@ -78,10 +78,24 @@ RETURN row.driver AS Driver,best AS GP_points ORDER BY Driver LIMIT 10"""),
 }
 
 
+class GraphAddressError(ConnectionError):
+    """The driver could not resolve a configured Neo4j hostname."""
+
+
 def run_query(graph, intent, params):
     template = TEMPLATES[intent]
-    with graph.session() as session:
-        return session.execute_read(lambda tx: [dict(row) for row in tx.run(template.query, params)])
+    try:
+        with graph.session() as session:
+            return session.execute_read(lambda tx: [dict(row) for row in tx.run(template.query, params)])
+    except ValueError as exc:
+        # Neo4j 5 wraps getaddrinfo's OSError in a plain ValueError.
+        if str(exc).startswith("Cannot resolve address ") and isinstance(exc.__cause__, OSError):
+            raise GraphAddressError(
+                "Neo4j could not resolve the database hostname. Check the connection URI "
+                "in config.txt and your network connection, then retry. "
+                "If you edit config.txt, restart Streamlit."
+            ) from exc
+        raise
 
 
 class Graph:

@@ -1,7 +1,7 @@
 """Session routing, clarifications and bounded graph retrieval."""
 import re
 from .language import norm, rules, OOS
-from .queries import TEMPLATES, run_query
+from .queries import GraphAddressError, TEMPLATES, run_query
 
 REFUSAL = "I don’t have the knowledge to answer that question from this Formula 1 graph."
 EMPTY = "The knowledge graph has no data for that question."
@@ -87,6 +87,8 @@ def route(question, state, catalog, graph=None, classifier=rules):
     trace={**turn,"template":recognized,"cypher":template.query.strip(),"params":params,"scope":template.scope}
     try:
         rows=run_query(graph,recognized,params)
+    except GraphAddressError as exc:
+        return {**trace,"kind":"graph_error","rows":[],"answer":str(exc)}
     except Exception as exc:
         from neo4j.exceptions import Neo4jError, DriverError
         if not isinstance(exc,(Neo4jError,DriverError, OSError,AttributeError)):
