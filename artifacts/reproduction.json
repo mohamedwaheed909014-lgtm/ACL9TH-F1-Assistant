@@ -1,0 +1,18 @@
+{
+  "provenance": "Offline reproduction from the selected MS1 architecture, split and seed",
+  "epochs": 63,
+  "tensorflow_version": "2.19.1",
+  "threshold_from_notebook": 0.37,
+  "notebook": {
+    "validation_ap": 0.756,
+    "test_ap": 0.698,
+    "leclerc_complete": 0.715,
+    "leclerc_partial": 0.43
+  },
+  "reproduced": {
+    "validation_ap": 0.7564658859344623,
+    "test_ap": 0.6978982533543456,
+    "leclerc_complete": 0.7153325080871582,
+    "leclerc_partial": 0.4301837980747223
+  }
+}
