@@ -1,0 +1,1447 @@
+[
+  {
+    "id": "driver_season-1",
+    "packet": {
+      "intent": "driver_season",
+      "question": "What was Lando Norris's points tally in 2021?",
+      "entities": {
+        "driver": "Lando Norris",
+        "year": 2021
+      },
+      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "rows": [
+        {
+          "Driver": "Lando Norris",
+          "Points": 160.0,
+          "Wins": 0,
+          "Podiums": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_season-2",
+    "packet": {
+      "intent": "driver_season",
+      "question": "How many podiums did Charles Leclerc collect in 2022?",
+      "entities": {
+        "driver": "Charles Leclerc",
+        "year": 2022
+      },
+      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "rows": [
+        {
+          "Driver": "Charles Leclerc",
+          "Points": 291.0,
+          "Wins": 3,
+          "Podiums": 11
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_season-3",
+    "packet": {
+      "intent": "driver_season",
+      "question": "Give me Fernando Alonso's wins for 2006.",
+      "entities": {
+        "driver": "Fernando Alonso",
+        "year": 2006
+      },
+      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "rows": [
+        {
+          "Driver": "Fernando Alonso",
+          "Points": 134.0,
+          "Wins": 7,
+          "Podiums": 14
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_season-4",
+    "packet": {
+      "intent": "driver_season",
+      "question": "Lewis Hamilton scored how many points across 2018 and 2019?",
+      "entities": {
+        "driver": "Lewis Hamilton",
+        "start": 2018,
+        "end": 2019
+      },
+      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "rows": [
+        {
+          "Driver": "Lewis Hamilton",
+          "Points": 821.0,
+          "Wins": 22,
+          "Podiums": 34
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_season-5",
+    "packet": {
+      "intent": "driver_season",
+      "question": "Button's 2009 season results?",
+      "entities": {
+        "driver": "Jenson Button",
+        "year": 2009
+      },
+      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "rows": [
+        {
+          "Driver": "Jenson Button",
+          "Points": 95.0,
+          "Wins": 6,
+          "Podiums": 9
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_circuit-1",
+    "packet": {
+      "intent": "driver_circuit",
+      "question": "How many wins did Lewis Hamilton take at Silverstone before 2020?",
+      "entities": {
+        "driver": "Lewis Hamilton",
+        "circuit": "Silverstone Circuit",
+        "start": 0,
+        "end": 2019
+      },
+      "scope": "Grand Prix entries at this circuit in the selected period.",
+      "rows": [
+        {
+          "Driver": "Lewis Hamilton",
+          "Circuit": "Silverstone Circuit",
+          "Race_entries": 13,
+          "Wins": 6,
+          "Podiums": 9
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_circuit-2",
+    "packet": {
+      "intent": "driver_circuit",
+      "question": "Show Charles Leclerc's podium record in Monte-Carlo.",
+      "entities": {
+        "driver": "Charles Leclerc",
+        "circuit": "Circuit de Monaco"
+      },
+      "scope": "Grand Prix entries at this circuit in the selected period.",
+      "rows": [
+        {
+          "Driver": "Charles Leclerc",
+          "Circuit": "Circuit de Monaco",
+          "Race_entries": 6,
+          "Wins": 1,
+          "Podiums": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_circuit-3",
+    "packet": {
+      "intent": "driver_circuit",
+      "question": "What is Fernando Alonso's record at Suzuka?",
+      "entities": {
+        "driver": "Fernando Alonso",
+        "circuit": "Suzuka Circuit"
+      },
+      "scope": "Grand Prix entries at this circuit in the selected period.",
+      "rows": [
+        {
+          "Driver": "Fernando Alonso",
+          "Circuit": "Suzuka Circuit",
+          "Race_entries": 18,
+          "Wins": 1,
+          "Podiums": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_circuit-4",
+    "packet": {
+      "intent": "driver_circuit",
+      "question": "Wins for Jenson Button at Monza?",
+      "entities": {
+        "driver": "Jenson Button",
+        "circuit": "Autodromo Nazionale di Monza"
+      },
+      "scope": "Grand Prix entries at this circuit in the selected period.",
+      "rows": [
+        {
+          "Driver": "Jenson Button",
+          "Circuit": "Autodromo Nazionale di Monza",
+          "Race_entries": 17,
+          "Wins": 0,
+          "Podiums": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_circuit-5",
+    "packet": {
+      "intent": "driver_circuit",
+      "question": "How many podiums for Lando Norris at Silverstone in 2024?",
+      "entities": {
+        "driver": "Lando Norris",
+        "circuit": "Silverstone Circuit",
+        "year": 2024
+      },
+      "scope": "Grand Prix entries at this circuit in the selected period.",
+      "rows": [
+        {
+          "Driver": "Lando Norris",
+          "Circuit": "Silverstone Circuit",
+          "Race_entries": 1,
+          "Wins": 0,
+          "Podiums": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "team_points-1",
+    "packet": {
+      "intent": "team_points",
+      "question": "What did redbull score in 2021?",
+      "entities": {
+        "team": "Red Bull",
+        "year": 2021
+      },
+      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "rows": [
+        {
+          "Constructor": "Red Bull",
+          "Points": 578.5,
+          "Wins": 11
+        }
+      ]
+    }
+  },
+  {
+    "id": "team_points-2",
+    "packet": {
+      "intent": "team_points",
+      "question": "How many points for Ferrari across 2017–2018?",
+      "entities": {
+        "team": "Ferrari",
+        "start": 2017,
+        "end": 2018
+      },
+      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "rows": [
+        {
+          "Constructor": "Ferrari",
+          "Points": 1093.0,
+          "Wins": 11
+        }
+      ]
+    }
+  },
+  {
+    "id": "team_points-3",
+    "packet": {
+      "intent": "team_points",
+      "question": "Mercedes AMG's wins in 2020?",
+      "entities": {
+        "team": "Mercedes",
+        "year": 2020
+      },
+      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "rows": [
+        {
+          "Constructor": "Mercedes",
+          "Points": 573.0,
+          "Wins": 13
+        }
+      ]
+    }
+  },
+  {
+    "id": "team_points-4",
+    "packet": {
+      "intent": "team_points",
+      "question": "Total the 1998 points for McLaren.",
+      "entities": {
+        "team": "McLaren",
+        "year": 1998
+      },
+      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "rows": [
+        {
+          "Constructor": "McLaren",
+          "Points": 156.0,
+          "Wins": 9
+        }
+      ]
+    }
+  },
+  {
+    "id": "team_points-5",
+    "packet": {
+      "intent": "team_points",
+      "question": "Give me Williams' season points for 1997.",
+      "entities": {
+        "team": "Williams",
+        "year": 1997
+      },
+      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "rows": [
+        {
+          "Constructor": "Williams",
+          "Points": 123.0,
+          "Wins": 8
+        }
+      ]
+    }
+  },
+  {
+    "id": "reliability-1",
+    "packet": {
+      "intent": "reliability",
+      "question": "What share of Williams entries were classified from 2014 to 2021?",
+      "entities": {
+        "team": "Williams",
+        "start": 2014,
+        "end": 2021
+      },
+      "scope": "Share of Grand Prix entries with status Finished or a +laps status.",
+      "rows": [
+        {
+          "Constructor": "Williams",
+          "Entries": 320,
+          "Classified": 266,
+          "Reliability": 0.8313
+        }
+      ]
+    }
+  },
+  {
+    "id": "reliability-2",
+    "packet": {
+      "intent": "reliability",
+      "question": "How often did Ferrari finish during 2004?",
+      "entities": {
+        "team": "Ferrari",
+        "year": 2004
+      },
+      "scope": "Share of Grand Prix entries with status Finished or a +laps status.",
+      "rows": [
+        {
+          "Constructor": "Ferrari",
+          "Entries": 36,
+          "Classified": 34,
+          "Reliability": 0.9444
+        }
+      ]
+    }
+  },
+  {
+    "id": "reliability-3",
+    "packet": {
+      "intent": "reliability",
+      "question": "What was Renault's completion rate for 2006?",
+      "entities": {
+        "team": "Renault",
+        "year": 2006
+      },
+      "scope": "Share of Grand Prix entries with status Finished or a +laps status.",
+      "rows": [
+        {
+          "Constructor": "Renault",
+          "Entries": 36,
+          "Classified": 32,
+          "Reliability": 0.8889
+        }
+      ]
+    }
+  },
+  {
+    "id": "reliability-4",
+    "packet": {
+      "intent": "reliability",
+      "question": "Was McLaren reliable across 2016 and 2017?",
+      "entities": {
+        "team": "McLaren",
+        "start": 2016,
+        "end": 2017
+      },
+      "scope": "Share of Grand Prix entries with status Finished or a +laps status.",
+      "rows": [
+        {
+          "Constructor": "McLaren",
+          "Entries": 82,
+          "Classified": 54,
+          "Reliability": 0.6585
+        }
+      ]
+    }
+  },
+  {
+    "id": "reliability-5",
+    "packet": {
+      "intent": "reliability",
+      "question": "Give the finish percentage for redbull in 2023.",
+      "entities": {
+        "team": "Red Bull",
+        "year": 2023
+      },
+      "scope": "Share of Grand Prix entries with status Finished or a +laps status.",
+      "rows": [
+        {
+          "Constructor": "Red Bull",
+          "Entries": 44,
+          "Classified": 42,
+          "Reliability": 0.9545
+        }
+      ]
+    }
+  },
+  {
+    "id": "head_to_head-1",
+    "packet": {
+      "intent": "head_to_head",
+      "question": "Did Norris or Ricciardo finish ahead more often at McLaren?",
+      "entities": {
+        "driver": "Lando Norris",
+        "other": "Daniel Ricciardo",
+        "team": "McLaren"
+      },
+      "scope": "Shared Grands Prix for the same constructor. Lower positionOrder finishes ahead. Shared drives use each driver's best order.",
+      "rows": [
+        {
+          "Driver_A": "Lando Norris",
+          "Driver_B": "Daniel Ricciardo",
+          "Constructor": "McLaren",
+          "Shared_races": 44,
+          "A_ahead": 32,
+          "B_ahead": 12
+        }
+      ]
+    }
+  },
+  {
+    "id": "head_to_head-2",
+    "packet": {
+      "intent": "head_to_head",
+      "question": "Compare teammates Lewis Hamilton and Valtteri Bottas in 2019.",
+      "entities": {
+        "driver": "Lewis Hamilton",
+        "other": "Valtteri Bottas",
+        "year": 2019
+      },
+      "scope": "Shared Grands Prix for the same constructor. Lower positionOrder finishes ahead. Shared drives use each driver's best order.",
+      "rows": [
+        {
+          "Driver_A": "Lewis Hamilton",
+          "Driver_B": "Valtteri Bottas",
+          "Constructor": "Mercedes",
+          "Shared_races": 21,
+          "A_ahead": 15,
+          "B_ahead": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "head_to_head-3",
+    "packet": {
+      "intent": "head_to_head",
+      "question": "Sebastian Vettel versus Mark Webber for Red Bull in 2010?",
+      "entities": {
+        "driver": "Sebastian Vettel",
+        "other": "Mark Webber",
+        "team": "Red Bull",
+        "year": 2010
+      },
+      "scope": "Shared Grands Prix for the same constructor. Lower positionOrder finishes ahead. Shared drives use each driver's best order.",
+      "rows": [
+        {
+          "Driver_A": "Sebastian Vettel",
+          "Driver_B": "Mark Webber",
+          "Constructor": "Red Bull",
+          "Shared_races": 19,
+          "A_ahead": 12,
+          "B_ahead": 7
+        }
+      ]
+    }
+  },
+  {
+    "id": "head_to_head-4",
+    "packet": {
+      "intent": "head_to_head",
+      "question": "Of Alonso and Jenson Button, who beat the other at McLaren?",
+      "entities": {
+        "driver": "Fernando Alonso",
+        "other": "Jenson Button",
+        "team": "McLaren"
+      },
+      "scope": "Shared Grands Prix for the same constructor. Lower positionOrder finishes ahead. Shared drives use each driver's best order.",
+      "rows": [
+        {
+          "Driver_A": "Fernando Alonso",
+          "Driver_B": "Jenson Button",
+          "Constructor": "McLaren",
+          "Shared_races": 38,
+          "A_ahead": 18,
+          "B_ahead": 20
+        }
+      ]
+    }
+  },
+  {
+    "id": "head_to_head-5",
+    "packet": {
+      "intent": "head_to_head",
+      "question": "Nico Rosberg vs Michael Schumacher in 2012?",
+      "entities": {
+        "driver": "Nico Rosberg",
+        "other": "Michael Schumacher",
+        "year": 2012
+      },
+      "scope": "Shared Grands Prix for the same constructor. Lower positionOrder finishes ahead. Shared drives use each driver's best order.",
+      "rows": [
+        {
+          "Driver_A": "Nico Rosberg",
+          "Driver_B": "Michael Schumacher",
+          "Constructor": "Mercedes",
+          "Shared_races": 20,
+          "A_ahead": 10,
+          "B_ahead": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_podium-1",
+    "packet": {
+      "intent": "race_podium",
+      "question": "Who took victory at the German Grand Prix in 2019?",
+      "entities": {
+        "event": "German Grand Prix",
+        "year": 2019
+      },
+      "scope": "Official Grand Prix finishing positions 1 through 3.",
+      "rows": [
+        {
+          "Race": "German Grand Prix",
+          "Year": 2019,
+          "Place": 1,
+          "Driver": "Max Verstappen"
+        },
+        {
+          "Race": "German Grand Prix",
+          "Year": 2019,
+          "Place": 2,
+          "Driver": "Sebastian Vettel"
+        },
+        {
+          "Race": "German Grand Prix",
+          "Year": 2019,
+          "Place": 3,
+          "Driver": "Daniil Kvyat"
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_podium-2",
+    "packet": {
+      "intent": "race_podium",
+      "question": "List the first three at the 2024 Miami GP.",
+      "entities": {
+        "event": "Miami Grand Prix",
+        "year": 2024
+      },
+      "scope": "Official Grand Prix finishing positions 1 through 3.",
+      "rows": [
+        {
+          "Race": "Miami Grand Prix",
+          "Year": 2024,
+          "Place": 1,
+          "Driver": "Lando Norris"
+        },
+        {
+          "Race": "Miami Grand Prix",
+          "Year": 2024,
+          "Place": 2,
+          "Driver": "Max Verstappen"
+        },
+        {
+          "Race": "Miami Grand Prix",
+          "Year": 2024,
+          "Place": 3,
+          "Driver": "Charles Leclerc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_podium-3",
+    "packet": {
+      "intent": "race_podium",
+      "question": "Who stood on the podium at the 2021 Italian Grand Prix?",
+      "entities": {
+        "event": "Italian Grand Prix",
+        "year": 2021
+      },
+      "scope": "Official Grand Prix finishing positions 1 through 3.",
+      "rows": [
+        {
+          "Race": "Italian Grand Prix",
+          "Year": 2021,
+          "Place": 1,
+          "Driver": "Daniel Ricciardo"
+        },
+        {
+          "Race": "Italian Grand Prix",
+          "Year": 2021,
+          "Place": 2,
+          "Driver": "Lando Norris"
+        },
+        {
+          "Race": "Italian Grand Prix",
+          "Year": 2021,
+          "Place": 3,
+          "Driver": "Valtteri Bottas"
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_podium-4",
+    "packet": {
+      "intent": "race_podium",
+      "question": "The 2008 British Grand Prix winner was who?",
+      "entities": {
+        "event": "British Grand Prix",
+        "year": 2008
+      },
+      "scope": "Official Grand Prix finishing positions 1 through 3.",
+      "rows": [
+        {
+          "Race": "British Grand Prix",
+          "Year": 2008,
+          "Place": 1,
+          "Driver": "Lewis Hamilton"
+        },
+        {
+          "Race": "British Grand Prix",
+          "Year": 2008,
+          "Place": 2,
+          "Driver": "Nick Heidfeld"
+        },
+        {
+          "Race": "British Grand Prix",
+          "Year": 2008,
+          "Place": 3,
+          "Driver": "Rubens Barrichello"
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_podium-5",
+    "packet": {
+      "intent": "race_podium",
+      "question": "Name the top three finishers at Monaco in 1996.",
+      "entities": {
+        "event": "Monaco Grand Prix",
+        "year": 1996
+      },
+      "scope": "Official Grand Prix finishing positions 1 through 3.",
+      "rows": [
+        {
+          "Race": "Monaco Grand Prix",
+          "Year": 1996,
+          "Place": 1,
+          "Driver": "Olivier Panis"
+        },
+        {
+          "Race": "Monaco Grand Prix",
+          "Year": 1996,
+          "Place": 2,
+          "Driver": "David Coulthard"
+        },
+        {
+          "Race": "Monaco Grand Prix",
+          "Year": 1996,
+          "Place": 3,
+          "Driver": "Johnny Herbert"
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_venue-1",
+    "packet": {
+      "intent": "race_venue",
+      "question": "Which country hosted the 2022 Japanese GP?",
+      "entities": {
+        "event": "Japanese Grand Prix",
+        "year": 2022
+      },
+      "scope": "Venue recorded for this Grand Prix edition.",
+      "rows": [
+        {
+          "Race": "Japanese Grand Prix",
+          "Year": 2022,
+          "Circuit": "Suzuka Circuit",
+          "City": "Suzuka",
+          "Country": "Japan",
+          "Race_ID": 1092,
+          "Circuit_ID": 22
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_venue-2",
+    "packet": {
+      "intent": "race_venue",
+      "question": "Where did the 2020 Sakhir Grand Prix take place?",
+      "entities": {
+        "event": "Sakhir Grand Prix",
+        "year": 2020
+      },
+      "scope": "Venue recorded for this Grand Prix edition.",
+      "rows": [
+        {
+          "Race": "Sakhir Grand Prix",
+          "Year": 2020,
+          "Circuit": "Bahrain International Circuit",
+          "City": "Sakhir",
+          "Country": "Bahrain",
+          "Race_ID": 1046,
+          "Circuit_ID": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_venue-3",
+    "packet": {
+      "intent": "race_venue",
+      "question": "Which track held the British Grand Prix in 1985?",
+      "entities": {
+        "event": "British Grand Prix",
+        "year": 1985
+      },
+      "scope": "Venue recorded for this Grand Prix edition.",
+      "rows": [
+        {
+          "Race": "British Grand Prix",
+          "Year": 1985,
+          "Circuit": "Silverstone Circuit",
+          "City": "Silverstone",
+          "Country": "UK",
+          "Race_ID": 427,
+          "Circuit_ID": 9
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_venue-4",
+    "packet": {
+      "intent": "race_venue",
+      "question": "Give the venue of the 2023 Las Vegas Grand Prix.",
+      "entities": {
+        "event": "Las Vegas Grand Prix",
+        "year": 2023
+      },
+      "scope": "Venue recorded for this Grand Prix edition.",
+      "rows": [
+        {
+          "Race": "Las Vegas Grand Prix",
+          "Year": 2023,
+          "Circuit": "Las Vegas Strip Street Circuit",
+          "City": "Las Vegas",
+          "Country": "United States",
+          "Race_ID": 1119,
+          "Circuit_ID": 80
+        }
+      ]
+    }
+  },
+  {
+    "id": "race_venue-5",
+    "packet": {
+      "intent": "race_venue",
+      "question": "What city staged the 2017 Azerbaijan GP?",
+      "entities": {
+        "event": "Azerbaijan Grand Prix",
+        "year": 2017
+      },
+      "scope": "Venue recorded for this Grand Prix edition.",
+      "rows": [
+        {
+          "Race": "Azerbaijan Grand Prix",
+          "Year": 2017,
+          "Circuit": "Baku City Circuit",
+          "City": "Baku",
+          "Country": "Azerbaijan",
+          "Race_ID": 976,
+          "Circuit_ID": 73
+        }
+      ]
+    }
+  },
+  {
+    "id": "grid_gains-1",
+    "packet": {
+      "intent": "grid_gains",
+      "question": "Who climbed most at Monza in 2021?",
+      "entities": {
+        "event": "Italian Grand Prix",
+        "year": 2021
+      },
+      "scope": "Greatest gain from a numbered grid slot to a classified finishing position. Ties are included, up to ten drivers.",
+      "rows": [
+        {
+          "Race": "Italian Grand Prix",
+          "Year": 2021,
+          "Driver": "Valtteri Bottas",
+          "Grid": 19,
+          "Finish": 3,
+          "Places_gained": 16
+        }
+      ]
+    }
+  },
+  {
+    "id": "grid_gains-2",
+    "packet": {
+      "intent": "grid_gains",
+      "question": "Which starter gained the most places at the 2023 Qatar GP?",
+      "entities": {
+        "event": "Qatar Grand Prix",
+        "year": 2023
+      },
+      "scope": "Greatest gain from a numbered grid slot to a classified finishing position. Ties are included, up to ten drivers.",
+      "rows": [
+        {
+          "Race": "Qatar Grand Prix",
+          "Year": 2023,
+          "Driver": "Guanyu Zhou",
+          "Grid": 19,
+          "Finish": 9,
+          "Places_gained": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "grid_gains-3",
+    "packet": {
+      "intent": "grid_gains",
+      "question": "Who moved up furthest in the 2019 German Grand Prix?",
+      "entities": {
+        "event": "German Grand Prix",
+        "year": 2019
+      },
+      "scope": "Greatest gain from a numbered grid slot to a classified finishing position. Ties are included, up to ten drivers.",
+      "rows": [
+        {
+          "Race": "German Grand Prix",
+          "Year": 2019,
+          "Driver": "Sebastian Vettel",
+          "Grid": 20,
+          "Finish": 2,
+          "Places_gained": 18
+        }
+      ]
+    }
+  },
+  {
+    "id": "grid_gains-4",
+    "packet": {
+      "intent": "grid_gains",
+      "question": "Biggest jump from grid to finish at the 2024 Miami Grand Prix?",
+      "entities": {
+        "event": "Miami Grand Prix",
+        "year": 2024
+      },
+      "scope": "Greatest gain from a numbered grid slot to a classified finishing position. Ties are included, up to ten drivers.",
+      "rows": [
+        {
+          "Race": "Miami Grand Prix",
+          "Year": 2024,
+          "Driver": "Fernando Alonso",
+          "Grid": 15,
+          "Finish": 9,
+          "Places_gained": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "grid_gains-5",
+    "packet": {
+      "intent": "grid_gains",
+      "question": "Who made up the most spots at Monaco in 2016?",
+      "entities": {
+        "event": "Monaco Grand Prix",
+        "year": 2016
+      },
+      "scope": "Greatest gain from a numbered grid slot to a classified finishing position. Ties are included, up to ten drivers.",
+      "rows": [
+        {
+          "Race": "Monaco Grand Prix",
+          "Year": 2016,
+          "Driver": "Pascal Wehrlein",
+          "Grid": 20,
+          "Finish": 14,
+          "Places_gained": 6
+        }
+      ]
+    }
+  },
+  {
+    "id": "fastest_stop-1",
+    "packet": {
+      "intent": "fastest_stop",
+      "question": "Find the shortest pit stop at Qatar in 2023.",
+      "entities": {
+        "event": "Qatar Grand Prix",
+        "year": 2023
+      },
+      "scope": "Shortest recorded pit-stop duration in milliseconds for this Grand Prix. Includes ties, up to ten records.",
+      "rows": [
+        {
+          "Race": "Qatar Grand Prix",
+          "Year": 2023,
+          "Driver": "Oscar Piastri",
+          "Lap": 43,
+          "Milliseconds": 27489
+        }
+      ]
+    }
+  },
+  {
+    "id": "fastest_stop-2",
+    "packet": {
+      "intent": "fastest_stop",
+      "question": "Fastest visit to the pits at the 2024 Miami Grand Prix?",
+      "entities": {
+        "event": "Miami Grand Prix",
+        "year": 2024
+      },
+      "scope": "Shortest recorded pit-stop duration in milliseconds for this Grand Prix. Includes ties, up to ten records.",
+      "rows": [
+        {
+          "Race": "Miami Grand Prix",
+          "Year": 2024,
+          "Driver": "Sergio Pérez",
+          "Lap": 17,
+          "Milliseconds": 21695
+        }
+      ]
+    }
+  },
+  {
+    "id": "fastest_stop-3",
+    "packet": {
+      "intent": "fastest_stop",
+      "question": "Who had the briefest pit stop in the 2022 British GP?",
+      "entities": {
+        "event": "British Grand Prix",
+        "year": 2022
+      },
+      "scope": "Shortest recorded pit-stop duration in milliseconds for this Grand Prix. Includes ties, up to ten records.",
+      "rows": [
+        {
+          "Race": "British Grand Prix",
+          "Year": 2022,
+          "Driver": "Sergio Pérez",
+          "Lap": 39,
+          "Milliseconds": 28155
+        }
+      ]
+    }
+  },
+  {
+    "id": "fastest_stop-4",
+    "packet": {
+      "intent": "fastest_stop",
+      "question": "Which pit stop took least time at Monza in 2019?",
+      "entities": {
+        "event": "Italian Grand Prix",
+        "year": 2019
+      },
+      "scope": "Shortest recorded pit-stop duration in milliseconds for this Grand Prix. Includes ties, up to ten records.",
+      "rows": [
+        {
+          "Race": "Italian Grand Prix",
+          "Year": 2019,
+          "Driver": "Lance Stroll",
+          "Lap": 15,
+          "Milliseconds": 18838
+        }
+      ]
+    }
+  },
+  {
+    "id": "fastest_stop-5",
+    "packet": {
+      "intent": "fastest_stop",
+      "question": "Give the shortest pit visit at the 2017 Azerbaijan GP.",
+      "entities": {
+        "event": "Azerbaijan Grand Prix",
+        "year": 2017
+      },
+      "scope": "Shortest recorded pit-stop duration in milliseconds for this Grand Prix. Includes ties, up to ten records.",
+      "rows": [
+        {
+          "Race": "Azerbaijan Grand Prix",
+          "Year": 2017,
+          "Driver": "Kimi Räikkönen",
+          "Lap": 33,
+          "Milliseconds": 14943
+        }
+      ]
+    }
+  },
+  {
+    "id": "season_leader-1",
+    "packet": {
+      "intent": "season_leader",
+      "question": "Who led Grand Prix points in 2021?",
+      "entities": {
+        "year": 2021
+      },
+      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "rows": [
+        {
+          "Driver": "Max Verstappen",
+          "GP_points": 388.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "season_leader-2",
+    "packet": {
+      "intent": "season_leader",
+      "question": "Name the highest scoring driver in 1988.",
+      "entities": {
+        "year": 1988
+      },
+      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "rows": [
+        {
+          "Driver": "Alain Prost",
+          "GP_points": 105.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "season_leader-3",
+    "packet": {
+      "intent": "season_leader",
+      "question": "Who topped the 2016 points ranking?",
+      "entities": {
+        "year": 2016
+      },
+      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "rows": [
+        {
+          "Driver": "Nico Rosberg",
+          "GP_points": 385.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "season_leader-4",
+    "packet": {
+      "intent": "season_leader",
+      "question": "Which driver earned the most points in 2023?",
+      "entities": {
+        "year": 2023
+      },
+      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "rows": [
+        {
+          "Driver": "Max Verstappen",
+          "GP_points": 530.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "season_leader-5",
+    "packet": {
+      "intent": "season_leader",
+      "question": "Who was the leading scorer in 2007?",
+      "entities": {
+        "year": 2007
+      },
+      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "rows": [
+        {
+          "Driver": "Kimi Räikkönen",
+          "GP_points": 110.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "prediction-1",
+    "packet": {
+      "intent": "prediction",
+      "question": "Estimate Leclerc's podium chances in Bahrain in 2022.",
+      "features": {
+        "Grid position": 1.0,
+        "Qualifying position": 1.0,
+        "Q1 gap to fastest (%)": 0.0,
+        "Driver past podium rate": 0.15671226714729025,
+        "Driver points share": 0.0,
+        "Constructor past podium rate": 0.34450493946329264,
+        "Constructor points share": 0.0,
+        "Circuit front-row conversion": 0.6501320023100404,
+        "Driver lift at this circuit": 0.02164386642635488,
+        "Constructor lift at this circuit": 0.03897127266637718
+      },
+      "prediction": {
+        "probability": 0.715332,
+        "class": "Podium",
+        "threshold": 0.37,
+        "baseline": 0.141647
+      },
+      "strongest_pp": {
+        "Grid position": 34.0037,
+        "Qualifying position": 10.5264,
+        "Constructor points share": -2.0592
+      },
+      "MS1_global_mean_absolute_SHAP": {
+        "Grid position": 0.088,
+        "Constructor past podium rate": 0.037,
+        "Constructor points share": 0.024,
+        "Driver past podium rate": 0.021,
+        "Driver points share": 0.012,
+        "Qualifying position": 0.011,
+        "Circuit front-row conversion": 0.008,
+        "Constructor lift at this circuit": 0.003,
+        "Driver lift at this circuit": 0.003,
+        "Q1 gap to fastest (%)": 0.001
+      },
+      "historical_rows": [
+        {
+          "Driver": "Charles Leclerc",
+          "Circuit": "Bahrain International Circuit",
+          "Race_entries": 5,
+          "Wins": 0,
+          "Podiums": 1
+        },
+        {
+          "Constructor": "Ferrari",
+          "Entries": 2303,
+          "Classified": 1586,
+          "Reliability": 0.6887
+        }
+      ],
+      "exclusive_history_cutoff": "2022-03-20"
+    }
+  },
+  {
+    "id": "prediction-2",
+    "packet": {
+      "intent": "prediction",
+      "question": "Predict Lando Norris at Miami in 2024, grid 5.",
+      "features": {
+        "Grid position": 5.0,
+        "Qualifying position": 5.0,
+        "Q1 gap to fastest (%)": 0.25544823181926635,
+        "Driver past podium rate": 0.13672084780351582,
+        "Driver points share": 0.5272727272727272,
+        "Constructor past podium rate": 0.25871756247420497,
+        "Constructor points share": 0.49230769230769234,
+        "Circuit front-row conversion": 0.7129899578879171,
+        "Driver lift at this circuit": -0.03906309937243309,
+        "Constructor lift at this circuit": -0.1149855833218689
+      },
+      "prediction": {
+        "probability": 0.15723,
+        "class": "No podium",
+        "threshold": 0.37,
+        "baseline": 0.141647
+      },
+      "strongest_pp": {
+        "Grid position": 3.4454,
+        "Constructor past podium rate": 2.2034,
+        "Circuit front-row conversion": -4.2801,
+        "Constructor lift at this circuit": -2.7092
+      },
+      "MS1_global_mean_absolute_SHAP": {
+        "Grid position": 0.088,
+        "Constructor past podium rate": 0.037,
+        "Constructor points share": 0.024,
+        "Driver past podium rate": 0.021,
+        "Driver points share": 0.012,
+        "Qualifying position": 0.011,
+        "Circuit front-row conversion": 0.008,
+        "Constructor lift at this circuit": 0.003,
+        "Driver lift at this circuit": 0.003,
+        "Q1 gap to fastest (%)": 0.001
+      },
+      "historical_rows": [
+        {
+          "Driver": "Lando Norris",
+          "Circuit": "Miami International Autodrome",
+          "Race_entries": 2,
+          "Wins": 0,
+          "Podiums": 0
+        },
+        {
+          "Constructor": "McLaren",
+          "Entries": 1885,
+          "Classified": 1291,
+          "Reliability": 0.6849
+        }
+      ],
+      "exclusive_history_cutoff": "2024-05-05"
+    }
+  },
+  {
+    "id": "prediction-3",
+    "packet": {
+      "intent": "prediction",
+      "question": "Is Sergio Pérez likely to finish on the podium at the 2022 Saudi Arabian GP?",
+      "features": {
+        "Grid position": 1.0,
+        "Qualifying position": 1.0,
+        "Q1 gap to fastest (%)": 0.956614709357928,
+        "Driver past podium rate": 0.07195135031830667,
+        "Driver points share": 0.0,
+        "Constructor past podium rate": 0.3121400680300261,
+        "Constructor points share": 0.0,
+        "Circuit front-row conversion": 0.6587677725118484,
+        "Driver lift at this circuit": -0.011991891719717776,
+        "Constructor lift at this circuit": 0.053674266277135396
+      },
+      "prediction": {
+        "probability": 0.555521,
+        "class": "Podium",
+        "threshold": 0.37,
+        "baseline": 0.141647
+      },
+      "strongest_pp": {
+        "Grid position": 29.4943,
+        "Qualifying position": 10.4741,
+        "Constructor points share": -3.2293,
+        "Driver past podium rate": -2.6563
+      },
+      "MS1_global_mean_absolute_SHAP": {
+        "Grid position": 0.088,
+        "Constructor past podium rate": 0.037,
+        "Constructor points share": 0.024,
+        "Driver past podium rate": 0.021,
+        "Driver points share": 0.012,
+        "Qualifying position": 0.011,
+        "Circuit front-row conversion": 0.008,
+        "Constructor lift at this circuit": 0.003,
+        "Driver lift at this circuit": 0.003,
+        "Q1 gap to fastest (%)": 0.001
+      },
+      "historical_rows": [
+        {
+          "Driver": "Sergio Pérez",
+          "Circuit": "Jeddah Corniche Circuit",
+          "Race_entries": 1,
+          "Wins": 0,
+          "Podiums": 0
+        },
+        {
+          "Constructor": "Red Bull",
+          "Entries": 654,
+          "Classified": 525,
+          "Reliability": 0.8028
+        }
+      ],
+      "exclusive_history_cutoff": "2022-03-27"
+    }
+  },
+  {
+    "id": "prediction-4",
+    "packet": {
+      "intent": "prediction",
+      "question": "What are Max Verstappen's podium odds in the 2023 British GP?",
+      "features": {
+        "Grid position": 1.0,
+        "Qualifying position": 1.0,
+        "Q1 gap to fastest (%)": 0.5746932532586513,
+        "Driver past podium rate": 0.4794864590074587,
+        "Driver points share": 1.0,
+        "Constructor past podium rate": 0.34429079494386394,
+        "Constructor points share": 1.0,
+        "Circuit front-row conversion": 0.5964025568604133,
+        "Driver lift at this circuit": -0.09395558079050914,
+        "Constructor lift at this circuit": -0.0019314001829495164
+      },
+      "prediction": {
+        "probability": 0.82147,
+        "class": "Podium",
+        "threshold": 0.37,
+        "baseline": 0.141647
+      },
+      "strongest_pp": {
+        "Grid position": 32.1947,
+        "Constructor past podium rate": 15.1124
+      },
+      "MS1_global_mean_absolute_SHAP": {
+        "Grid position": 0.088,
+        "Constructor past podium rate": 0.037,
+        "Constructor points share": 0.024,
+        "Driver past podium rate": 0.021,
+        "Driver points share": 0.012,
+        "Qualifying position": 0.011,
+        "Circuit front-row conversion": 0.008,
+        "Constructor lift at this circuit": 0.003,
+        "Driver lift at this circuit": 0.003,
+        "Q1 gap to fastest (%)": 0.001
+      },
+      "historical_rows": [
+        {
+          "Driver": "Max Verstappen",
+          "Circuit": "Silverstone Circuit",
+          "Race_entries": 9,
+          "Wins": 1,
+          "Podiums": 3
+        },
+        {
+          "Constructor": "Red Bull",
+          "Entries": 714,
+          "Classified": 582,
+          "Reliability": 0.8151
+        }
+      ],
+      "exclusive_history_cutoff": "2023-07-09"
+    }
+  },
+  {
+    "id": "prediction-5",
+    "packet": {
+      "intent": "prediction",
+      "question": "Will Yuki Tsunoda reach the top three at the 2024 Japanese GP?",
+      "features": {
+        "Grid position": 10.0,
+        "Qualifying position": 10.0,
+        "Q1 gap to fastest (%)": 1.0228883937613897,
+        "Driver past podium rate": 0.016068734833081917,
+        "Driver points share": 0.11764705882352941,
+        "Constructor past podium rate": 0.07933937823834197,
+        "Constructor points share": 0.061855670103092786,
+        "Circuit front-row conversion": 0.7233494344675865,
+        "Driver lift at this circuit": -0.004591067095166263,
+        "Constructor lift at this circuit": 0.0
+      },
+      "prediction": {
+        "probability": 0.007482,
+        "class": "No podium",
+        "threshold": 0.37,
+        "baseline": 0.141647
+      },
+      "strongest_pp": {
+        "Constructor lift at this circuit": 0.0982,
+        "Driver lift at this circuit": 0.0459,
+        "Grid position": -5.0485,
+        "Driver past podium rate": -2.2823
+      },
+      "MS1_global_mean_absolute_SHAP": {
+        "Grid position": 0.088,
+        "Constructor past podium rate": 0.037,
+        "Constructor points share": 0.024,
+        "Driver past podium rate": 0.021,
+        "Driver points share": 0.012,
+        "Qualifying position": 0.011,
+        "Circuit front-row conversion": 0.008,
+        "Constructor lift at this circuit": 0.003,
+        "Driver lift at this circuit": 0.003,
+        "Q1 gap to fastest (%)": 0.001
+      },
+      "historical_rows": [
+        {
+          "Driver": "Yuki Tsunoda",
+          "Circuit": "Suzuka Circuit",
+          "Race_entries": 2,
+          "Wins": 0,
+          "Podiums": 0
+        },
+        {
+          "Constructor": "RB F1 Team",
+          "Entries": 6,
+          "Classified": 6,
+          "Reliability": 1.0
+        }
+      ],
+      "exclusive_history_cutoff": "2024-04-07"
+    }
+  },
+  {
+    "id": "out_of_scope-1",
+    "packet": {
+      "intent": "out_of_scope",
+      "question": "How much salary did Alonso earn in 2020?",
+      "entities": {},
+      "rows": [],
+      "decision": "I don’t have the knowledge to answer that question from this Formula 1 graph.",
+      "scope": "Graph cannot answer this question."
+    }
+  },
+  {
+    "id": "out_of_scope-2",
+    "packet": {
+      "intent": "out_of_scope",
+      "question": "What was the weather at Silverstone in 2024?",
+      "entities": {},
+      "rows": [],
+      "decision": "I don’t have the knowledge to answer that question from this Formula 1 graph.",
+      "scope": "Graph cannot answer this question."
+    }
+  },
+  {
+    "id": "out_of_scope-3",
+    "packet": {
+      "intent": "out_of_scope",
+      "question": "Which tyre compound did McLaren start on at Monza?",
+      "entities": {},
+      "rows": [],
+      "decision": "I don’t have the knowledge to answer that question from this Formula 1 graph.",
+      "scope": "Graph cannot answer this question."
+    }
+  },
+  {
+    "id": "out_of_scope-4",
+    "packet": {
+      "intent": "out_of_scope",
+      "question": "Who won the 2022 football World Cup?",
+      "entities": {},
+      "rows": [],
+      "decision": "I don’t have the knowledge to answer that question from this Formula 1 graph.",
+      "scope": "Graph cannot answer this question."
+    }
+  },
+  {
+    "id": "out_of_scope-5",
+    "packet": {
+      "intent": "out_of_scope",
+      "question": "How do I cook a lentil soup?",
+      "entities": {},
+      "rows": [],
+      "decision": "I don’t have the knowledge to answer that question from this Formula 1 graph.",
+      "scope": "Graph cannot answer this question."
+    }
+  }
+]

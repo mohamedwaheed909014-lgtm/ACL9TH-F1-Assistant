@@ -1,0 +1,548 @@
+[
+  {
+    "case": "driver_season-1",
+    "message": "What was Lando Norris's points tally in 2021?",
+    "expected": "driver_season",
+    "actual": "driver_season",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_season-2",
+    "message": "How many podiums did Charles Leclerc collect in 2022?",
+    "expected": "driver_season",
+    "actual": "driver_season",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_season-3",
+    "message": "Give me Fernando Alonso's wins for 2006.",
+    "expected": "driver_season",
+    "actual": "driver_season",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_season-4",
+    "message": "Lewis Hamilton scored how many points across 2018 and 2019?",
+    "expected": "driver_season",
+    "actual": "driver_season",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_season-5",
+    "message": "Button's 2009 season results?",
+    "expected": "driver_season",
+    "actual": "driver_season",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_circuit-1",
+    "message": "How many wins did Lewis Hamilton take at Silverstone before 2020?",
+    "expected": "driver_circuit",
+    "actual": "driver_circuit",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_circuit-2",
+    "message": "Show Charles Leclerc's podium record in Monte-Carlo.",
+    "expected": "driver_circuit",
+    "actual": "driver_circuit",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_circuit-3",
+    "message": "What is Fernando Alonso's record at Suzuka?",
+    "expected": "driver_circuit",
+    "actual": "driver_circuit",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_circuit-4",
+    "message": "Wins for Jenson Button at Monza?",
+    "expected": "driver_circuit",
+    "actual": "driver_circuit",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "driver_circuit-5",
+    "message": "How many podiums for Lando Norris at Silverstone in 2024?",
+    "expected": "driver_circuit",
+    "actual": "driver_circuit",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "team_points-1",
+    "message": "What did redbull score in 2021?",
+    "expected": "team_points",
+    "actual": "team_points",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "team_points-2",
+    "message": "How many points for Ferrari across 2017–2018?",
+    "expected": "team_points",
+    "actual": "team_points",
+    "kind": "clarify",
+    "same_rows": false,
+    "stage": "entity/query"
+  },
+  {
+    "case": "team_points-3",
+    "message": "Mercedes AMG's wins in 2020?",
+    "expected": "team_points",
+    "actual": "team_points",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "team_points-4",
+    "message": "Total the 1998 points for McLaren.",
+    "expected": "team_points",
+    "actual": "team_points",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "team_points-5",
+    "message": "Give me Williams' season points for 1997.",
+    "expected": "team_points",
+    "actual": "team_points",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "reliability-1",
+    "message": "What share of Williams entries were classified from 2014 to 2021?",
+    "expected": "reliability",
+    "actual": "reliability",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "reliability-2",
+    "message": "How often did Ferrari finish during 2004?",
+    "expected": "reliability",
+    "actual": "reliability",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "reliability-3",
+    "message": "What was Renault's completion rate for 2006?",
+    "expected": "reliability",
+    "actual": "reliability",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "reliability-4",
+    "message": "Was McLaren reliable across 2016 and 2017?",
+    "expected": "reliability",
+    "actual": "reliability",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "reliability-5",
+    "message": "Give the finish percentage for redbull in 2023.",
+    "expected": "reliability",
+    "actual": "reliability",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "head_to_head-1",
+    "message": "Did Norris or Ricciardo finish ahead more often at McLaren?",
+    "expected": "head_to_head",
+    "actual": "head_to_head",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "head_to_head-2",
+    "message": "Compare teammates Lewis Hamilton and Valtteri Bottas in 2019.",
+    "expected": "head_to_head",
+    "actual": "head_to_head",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "head_to_head-3",
+    "message": "Sebastian Vettel versus Mark Webber for Red Bull in 2010?",
+    "expected": "head_to_head",
+    "actual": "head_to_head",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "head_to_head-4",
+    "message": "Of Alonso and Jenson Button, who beat the other at McLaren?",
+    "expected": "head_to_head",
+    "actual": "head_to_head",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "head_to_head-5",
+    "message": "Nico Rosberg vs Michael Schumacher in 2012?",
+    "expected": "head_to_head",
+    "actual": "head_to_head",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_podium-1",
+    "message": "Who took victory at the German Grand Prix in 2019?",
+    "expected": "race_podium",
+    "actual": "race_podium",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_podium-2",
+    "message": "List the first three at the 2024 Miami GP.",
+    "expected": "race_podium",
+    "actual": "race_podium",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_podium-3",
+    "message": "Who stood on the podium at the 2021 Italian Grand Prix?",
+    "expected": "race_podium",
+    "actual": "race_podium",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_podium-4",
+    "message": "The 2008 British Grand Prix winner was who?",
+    "expected": "race_podium",
+    "actual": "race_podium",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_podium-5",
+    "message": "Name the top three finishers at Monaco in 1996.",
+    "expected": "race_podium",
+    "actual": "race_podium",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_venue-1",
+    "message": "Which country hosted the 2022 Japanese GP?",
+    "expected": "race_venue",
+    "actual": "race_venue",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_venue-2",
+    "message": "Where did the 2020 Sakhir Grand Prix take place?",
+    "expected": "race_venue",
+    "actual": "race_venue",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_venue-3",
+    "message": "Which track held the British Grand Prix in 1985?",
+    "expected": "race_venue",
+    "actual": "race_venue",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_venue-4",
+    "message": "Give the venue of the 2023 Las Vegas Grand Prix.",
+    "expected": "race_venue",
+    "actual": "race_venue",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "race_venue-5",
+    "message": "What city staged the 2017 Azerbaijan GP?",
+    "expected": "race_venue",
+    "actual": "race_venue",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "grid_gains-1",
+    "message": "Who climbed most at Monza in 2021?",
+    "expected": "grid_gains",
+    "actual": "grid_gains",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "grid_gains-2",
+    "message": "Which starter gained the most places at the 2023 Qatar GP?",
+    "expected": "grid_gains",
+    "actual": "grid_gains",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "grid_gains-3",
+    "message": "Who moved up furthest in the 2019 German Grand Prix?",
+    "expected": "grid_gains",
+    "actual": "grid_gains",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "grid_gains-4",
+    "message": "Biggest jump from grid to finish at the 2024 Miami Grand Prix?",
+    "expected": "grid_gains",
+    "actual": "grid_gains",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "grid_gains-5",
+    "message": "Who made up the most spots at Monaco in 2016?",
+    "expected": "grid_gains",
+    "actual": "grid_gains",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "fastest_stop-1",
+    "message": "Find the shortest pit stop at Qatar in 2023.",
+    "expected": "fastest_stop",
+    "actual": "fastest_stop",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "fastest_stop-2",
+    "message": "Fastest visit to the pits at the 2024 Miami Grand Prix?",
+    "expected": "fastest_stop",
+    "actual": "fastest_stop",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "fastest_stop-3",
+    "message": "Who had the briefest pit stop in the 2022 British GP?",
+    "expected": "fastest_stop",
+    "actual": "fastest_stop",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "fastest_stop-4",
+    "message": "Which pit stop took least time at Monza in 2019?",
+    "expected": "fastest_stop",
+    "actual": "fastest_stop",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "fastest_stop-5",
+    "message": "Give the shortest pit visit at the 2017 Azerbaijan GP.",
+    "expected": "fastest_stop",
+    "actual": "fastest_stop",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "season_leader-1",
+    "message": "Who led Grand Prix points in 2021?",
+    "expected": "season_leader",
+    "actual": "season_leader",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "season_leader-2",
+    "message": "Name the highest scoring driver in 1988.",
+    "expected": "season_leader",
+    "actual": "season_leader",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "season_leader-3",
+    "message": "Who topped the 2016 points ranking?",
+    "expected": "season_leader",
+    "actual": "season_leader",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "season_leader-4",
+    "message": "Which driver earned the most points in 2023?",
+    "expected": "season_leader",
+    "actual": "season_leader",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "season_leader-5",
+    "message": "Who was the leading scorer in 2007?",
+    "expected": "season_leader",
+    "actual": "season_leader",
+    "kind": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-1",
+    "message": "How many points did Lewis Hamilton score in 2019?",
+    "expected": "qa",
+    "actual": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-1",
+    "message": "And in 2020?",
+    "expected": "qa",
+    "actual": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-1",
+    "message": "What was the weather there?",
+    "expected": "refusal",
+    "actual": "refusal",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-1",
+    "message": "What about Norris?",
+    "expected": "qa",
+    "actual": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-1",
+    "message": "2021?",
+    "expected": "qa",
+    "actual": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-1",
+    "message": "How many points did he score in 2019?",
+    "expected": "qa",
+    "actual": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-2",
+    "message": "How many points did Schumacher score in 2003?",
+    "expected": "clarify",
+    "actual": "clarify",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-2",
+    "message": "Michael Schumacher",
+    "expected": "qa",
+    "actual": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-3",
+    "message": "Who won the 2020 German Grand Prix?",
+    "expected": "empty",
+    "actual": "empty",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-4",
+    "message": "Which was the fastest pit stop at the 1990 Italian Grand Prix?",
+    "expected": "empty",
+    "actual": "empty",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-5",
+    "message": "How many points did Norris score?",
+    "expected": "clarify",
+    "actual": "clarify",
+    "same_rows": true,
+    "stage": "ok"
+  },
+  {
+    "case": "dialogue-5",
+    "message": "2022?",
+    "expected": "qa",
+    "actual": "qa",
+    "same_rows": true,
+    "stage": "ok"
+  }
+]
