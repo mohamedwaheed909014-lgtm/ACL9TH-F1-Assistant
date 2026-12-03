@@ -1,0 +1,33 @@
+name: Reproduce milestone one
+on:
+  push:
+    branches: [Milestone3]
+    paths: ['scripts/reproduce.py', '.github/workflows/model.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TF_NUM_INTEROP_THREADS: '1'
+      TF_NUM_INTRAOP_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      TF_ENABLE_ONEDNN_OPTS: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q tensorflow-cpu==2.19.1 pandas==2.2.3 scikit-learn==1.6.1 numpy==1.26.4
+      - run: python -m scripts.prepare_data
+      - run: python -m scripts.reproduce
+      - name: Store frozen weights and parity measurements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/podium.json artifacts/reproduction.json
+          git commit -m "Save reproduced MS1 network and parity measurements" || exit 0
+          git pull --rebase origin Milestone3
+          git push origin HEAD:Milestone3
