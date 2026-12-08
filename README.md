@@ -2,7 +2,7 @@
 
 A Streamlit assistant for the ACL9TH Formula 1 project. Ask about historical races against the Milestone 2 Neo4j graph, compare two local language models side by side, or score a pre-race driver entry with the reproduced Milestone 1 podium model.
 
-[Evaluation report](REPORT.md) · [Two-rater worksheet](evaluation/results/qualitative.csv) · [Frozen model and parity measurements](artifacts) · [Reproducible test sets](evaluation)
+[Project documentation](PROJECT_DOCUMENTATION.md) · [Evaluation report](REPORT.md) · [Two-rater worksheet](evaluation/results/qualitative.csv) · [Frozen model and parity measurements](artifacts) · [Reproducible test sets](evaluation)
 
 ## Run on Windows
 
@@ -66,13 +66,13 @@ Each numerical field checks the observed MS1 snapshot range. Its help text gives
 
 ## Graph and language models
 
-Season points and season leaders use the final round's driver or constructor standings. These totals include Sprint points and championship adjustments. For a range of seasons the query counts each season's final total once. The retrieval trace shows the standings values passed to Neo4j. Wins, podiums, single-Grand-Prix questions and explicit GP-only points come from the Milestone 2 graph. For example, Lewis Hamilton scored 223 championship points in 2024, 207 points in Grands Prix, and 12 in the Abu Dhabi Grand Prix. Existing databases can use the updated queries immediately. The archived model evaluation used GP-only season totals.
+Season points and season leaders use the final round's driver or constructor standings. These totals include Sprint points and championship adjustments. For a range of seasons the query counts each season's final total once. The retrieval trace shows the standings values passed to Neo4j. Wins, podiums, single-Grand-Prix questions and explicit GP-only points come from the Milestone 2 graph. For example, Lewis Hamilton scored 223 championship points in 2024, 207 points in Grands Prix, and 12 in the Abu Dhabi Grand Prix. Existing databases can use the updated queries immediately. The evaluation includes both championship and explicit GP-only questions.
 
 The sidebar cache is per session. A follow-up can replace only the season or driver. An unsupported turn preserves the last in-domain context. Clarifications, empty results and messages are retained in the thread. An evidence check substitutes a direct reading if a response invents a detectable number or F1 name, omits an answer, or fails the prediction explanation checks. The original model wording is available in an expander when the check intervenes. Logs in `logs/turns.jsonl` record each turn, its evidence and query, plus per-model prompts, responses, latency and token counts when a call is made.
 
 ## Reproduce the experiments
 
-The repository includes the measured report. Open **REPORT.md** in GitHub to render the architecture diagram. The evaluated set contains 60 standalone questions (five per label), additional multi-turn scenarios and five driver/race explanations spanning both predicted classes. The qualitative sheet selects four different cases per graph intent and model. Two human raters fill the worksheet independently using the report's rubric.
+The repository includes the measured report. Open **REPORT.md** in GitHub to render the architecture diagram. The evaluated set contains 65 standalone questions (five per label across 11 graph query families, prediction and unsupported questions), additional multi-turn scenarios and five driver/race explanations spanning both predicted classes. The qualitative sheet selects four different cases per graph intent and model. Two human raters fill the worksheet independently using the report's rubric.
 
 With data, Neo4j and all three Ollama models ready, run the following from the project root using the same environment. The first evaluation run downloads the neural intent encoder. CPU-only PyTorch is sufficient.
 
