@@ -69,7 +69,14 @@ def history_features(entries):
 
 def feature_table():
     races = read("races", ["raceId", "year", "round", "circuitId", "date", "name"])
-    results = read("results", ["resultId", "raceId", "driverId", "constructorId", "grid", "positionOrder"])
+    results = read("results", ["resultId", "raceId", "driverId", "constructorId", "grid", "positionOrder",
+                               "position", "positionText", "statusId"])
+    status = results.statusId.map(read("status").set_index("statusId").status)
+    results["historical_finish"] = status.fillna("Unclassified")
+    retired = results.positionText.eq("R") & status.notna() & status.ne("Retired")
+    results.loc[retired, "historical_finish"] = "Retired (" + status[retired] + ")"
+    classified = results.position.notna()
+    results.loc[classified, "historical_finish"] = "P" + results.loc[classified, "position"].astype(int).astype(str)
     # Match MS1's retained row and original row order, including shared drives.
     entries = (results.sort_values(["raceId", "driverId", "positionOrder", "resultId"])
                .drop_duplicates(["raceId", "driverId"]).sort_index().reset_index(drop=True)

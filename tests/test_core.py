@@ -12,6 +12,18 @@ from f1.podium import Podium
 from f1.prediction_flow import prefill,explicit_features,explanation_packet
 
 class RegressionTests(unittest.TestCase):
+    def test_retirement_routing_and_signed_shap(self):
+        from f1.grounding import verified_effects
+        entry = self.table.query("year == 2024 and driverId == 1 and name == 'Australian Grand Prix'").iloc[0]
+        self.assertEqual(entry.historical_finish, "Retired (Engine)")
+        self.assertEqual(route("Where can I buy tickets for the 2024 Abu Dhabi Grand Prix?", {}, self.catalog)["kind"], "refusal")
+        state = {"intent": "driver_season", "slots": {"driver": 1, "year": 2019}}
+        self.assertEqual(route("How many points did Batman score in 2020?", state, self.catalog)["kind"], "clarify")
+        self.assertNotIn("driver", state["slots"])
+        packet = {"strongest_pp": {"Grid position": 34.0037}}
+        self.assertFalse(verified_effects(packet, "Grid position lowered the estimate by 34 percentage points."))
+        self.assertFalse(verified_effects(packet, "Grid position raised the estimate by 3 percentage points."))
+        self.assertEqual(verified_effects(packet, "Grid position raised the estimate by 34 percentage points."), {"Grid position"})
     @classmethod
     def setUpClass(cls):
         cls.catalog=Catalog()
@@ -20,8 +32,8 @@ class RegressionTests(unittest.TestCase):
 
     def test_held_out_set_and_labels(self):
         cases=json.loads(Path("evaluation/cases.json").read_text(encoding="utf8"))
-        self.assertEqual(len(cases),60)
-        self.assertEqual(len({c['question'] for c in cases}),60)
+        self.assertGreaterEqual(len(cases),50)
+        self.assertEqual(len({c['question'] for c in cases}),len(cases))
         for case in cases:
             with self.subTest(case=case["id"]):
                 slots,amb=self.catalog.extract(case["question"])

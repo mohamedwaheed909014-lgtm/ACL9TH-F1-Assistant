@@ -8,6 +8,31 @@ from .llm import reading
 def numbers(text):
     return {Decimal(n) for n in re.findall(r"(?<![A-Za-z0-9])[-+]?\d+(?:\.\d+)?",text.replace(",",""))}
 
+def verified_effects(packet, answer):
+    """Only credit a feature when its clause identifies the direction and the magnitude."""
+    clauses = re.split(r"(?<=[.!?])\s+|[;\n]", answer.casefold())
+    matched = set()
+    for clause in clauses:
+        features = [k for k in packet["strongest_pp"] if k.casefold() in clause]
+        if len(features) != 1:
+            continue
+        key = features[0]
+        expected = packet["strongest_pp"][key]
+        up = re.search(r"\b(up|raised|increased|positive|increases)\b", clause)
+        down = re.search(r"\b(down|lowered|decreased|negative|decreases)\b", clause)
+        amounts = re.findall(r"([+-]?\d+(?:\.\d+)?)\s*(?:percentage points?|pp)\b", clause)
+        if (bool(up) == bool(down) or bool(up) != (expected > 0) or len(amounts) != 1
+                or re.search(r"\b(not|never)\b", clause)):
+            return set()
+        amount = amounts[0]
+        if amount.startswith(("+", "-")) and (float(amount) > 0) != (expected > 0):
+            return set()
+        digits = len(amount.partition(".")[2])
+        if abs(abs(float(amount)) - abs(expected)) > 0.5 * 10**(-digits) + 1e-8:
+            return set()
+        matched.add(key)
+    return matched
+
 
 def score(packet,answer,catalog):
     label=packet["intent"]
@@ -47,7 +72,7 @@ def reviewed(reply, packet, catalog):
     prediction=packet["intent"]=="prediction"
     if prediction:
         causal=bool(re.search(r"\b(caused|causes|guarantee[ds]?|resulted in|ensured|made .* finish)\b",reply["answer"],re.I))
-        incomplete=metrics.get("explanation_fidelity",0)<1
+        incomplete=verified_effects(packet, reply["answer"]) != set(packet["strongest_pp"])
         mentioned=numbers(reply["answer"])
         supported=numbers(json.dumps(packet,ensure_ascii=False))
         # Natural explanations round signed contributions and display probabilities as percentages.
@@ -65,8 +90,11 @@ def reviewed(reply, packet, catalog):
         rows=packet["rows"]
         label=packet["intent"]
         if label in {"race_podium","season_leader","grid_gains"}:
-            if label=="race_podium" and re.search(r"won|winner|victor|took the win",packet["question"],re.I):
-                rows=[r for r in rows if r["Place"]==1]
+            if label=="race_podium":
+                for place, pattern in enumerate((r"won|winner|victor|took the win", r"second|runner.up|2nd", r"third|3rd"), 1):
+                    if re.search(pattern, packet["question"], re.I):
+                        rows=[r for r in rows if r["Place"]==place]
+                        break
             grounded=any(" "+norm(r["Driver"]).split()[-1]+" " in text for r in rows)
         elif label=="race_venue":
             grounded=any(norm(r[k]) in text for r in rows for k in ("City","Country","Circuit"))

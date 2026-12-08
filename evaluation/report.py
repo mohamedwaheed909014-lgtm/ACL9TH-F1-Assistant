@@ -21,28 +21,32 @@ def report():
            "## Architecture", "",
            "```mermaid","flowchart TD",
            '  A["Chat question"] --> B["Intent, entity resolution and session cache"]',
-           '  B -->|facts| C["Parameterized Cypher"]','  C --> G[("Milestone 2 Neo4j graph")]',
+           '  B -->|facts| C["Parameterized Cypher"]','  S["Final standings for season points"] --> C',
+           '  C --> G[("Milestone 2 Neo4j graph")]',
            '  G --> D["Named rows and scope"]','  D --> E["Two grounded model answers"]',
            '  E --> UI["Streamlit and turn trace"]','  B -->|prediction| F["Editable pre-race features"]',
            '  M["Prior-date CSV features"] --> F','  F --> N["Frozen network and live SHAP"]',
            '  G -->|strictly earlier races| P["Prediction explanation"]','  N --> P','  P --> UI',"```","",
            "## Graph retrieval", "",
-           "Each family accepts different drivers, constructors, race editions or seasons. The edition lookup accepts the Grand Prix name or a circuit and the year. Ten graph families cover the seven domain groups. Driver track records, team totals, race podiums, race venues, grid gains, fastest stops and season leader retrieval introduce distinct questions beyond the five MS2 verification queries.","",
+           "Each family accepts different drivers, constructors, race editions or seasons. The edition lookup accepts the Grand Prix name or a circuit and the year. Eleven graph families cover the seven domain groups. Driver track records, team totals, race podiums, race venues, grid gains, fastest stops and season leader retrieval introduce distinct questions beyond the five MS2 verification queries.","",
            "| Family | Required entities | Held-out question | Live result |","|---|---|---|---|"]
     for label,t in TEMPLATES.items():
+        if label+"-1" not in gold_map:
+            lines.append(f"| {label} | {', '.join(t.slots)} | Awaiting evaluation | Awaiting evaluation |")
+            continue
         p=gold_map[label+"-1"]
         result=" / ".join(", ".join(f"{k} = {v}" for k,v in r.items()) for r in p["rows"])
         lines.append(f"| {label} | {', '.join(t.slots)} | {p['question']} | {result} |")
     lines+=["","Prediction takes optional driver and edition details into the form. Unsupported topics receive a refusal before graph retrieval. An in-scope template returning zero rows produces a distinct empty-data message.","",
             "## Intent and dialogue evaluation","",
-            "The held-out set has 60 messages, five per label. The regular expressions use entity types and wording. The neural classifier embeds independent example phrasings with all-MiniLM-L6-v2, takes each label’s best cosine similarity, and abstains below 0.34 or a 0.045 winning margin. A regex checks unsupported topics. Similarity alone cannot trigger refusal.","",
+            f"The held-out set has {len(preds)} messages across {len(set(p['gold'] for p in preds))} labels. The regular expressions use entity types and wording. The neural classifier embeds independent example phrasings with all-MiniLM-L6-v2, takes each label’s best cosine similarity, and abstains below 0.34 or a 0.045 winning margin. A regex checks unsupported topics. Similarity alone cannot trigger refusal.","",
             "| Method | Correct / total | Accuracy | Confusion matrix (rows are gold) |","|---|---:|---:|---|"]
     for method in ["rules","neural"]:
         correct=sum(x[method]==x["gold"] for x in preds)
         lines.append(f"| {method} | {correct}/{len(preds)} | {correct/len(preds):.1%} | [{method} matrix](evaluation/results/{method}_confusion.csv) |")
     lines+=["","The app deploys rules for the fixed query library. They resolve explicit stat words against known entity types, make ambiguous surnames inspectable and require no model download. The neural comparator trades some coverage for explicit abstention.","",
             "## Grounded language models","",
-            "Every model received identical frozen evidence in each prompt condition. Zero-shot and few-shot differ only by one worked example. Each split has 50 fact questions, five explanation cases and five unsupported questions. Production refusals are deterministic. The refusal experiment separately tests whether each model follows the refusal decision. An API failure is counted as a failure to connect and excluded from model quality averages.","",
+            "Every model received identical frozen evidence in each prompt condition. Zero-shot and few-shot differ only by one worked example. Each prompt condition uses the same fact, prediction and refusal cases. Production refusals are deterministic. The refusal experiment separately tests whether each model follows the refusal decision. An API failure is counted as a failure to connect and excluded from model quality averages.","",
             "| Model | Prompt | Calls OK / total | Correctness | Faithfulness | Refusal | XAI fidelity | Mean s | Input tokens | Output tokens |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     ratings=[]
@@ -76,7 +80,7 @@ def report():
                                 "rater_1_causal":"","rater_2_causal":"","notes":""})
     lines+=["","Correctness is strict complete-row coverage of returned names and numbers, so a concise winner-only answer can score zero. Faithfulness checks for extra numbers and identifiable F1 names against the evidence. It can miss unsupported relationships and names outside the catalogue. XAI fidelity is recall of the two largest features per sign by their display labels. Lexical scoring can miss genuine paraphrases. Timing includes model loading and HTTP overhead. Token counts come from Ollama.","",
             "## Before and after","",
-            "The preceding table reports raw zero-shot and few-shot outcomes on the same evidence for every model. For a separate intervention, select the lowest zero-shot metric per model. A post-generation check substitutes a direct rendering of the evidence when the answer fails that check. The resulting numbers measure the combined model and verifier. This intervention is evaluated on the same data used to select it and merits a fresh test set.","",
+            "The preceding table reports raw zero-shot and few-shot outcomes on the same evidence for every model. For a separate intervention, select the lowest zero-shot metric per model. The revised experiment makes fresh zero-shot calls and applies the production verifier independently of the metric used for scoring. The before and after figures measure the same questions. Generalization to unseen questions is unmeasured.","",
             "| Model | Weakest baseline metric | Before | After verification |","|---|---|---:|---:|"]
     for m,k,b,a in improvements:
         lines.append(f"| {m} | {k} | {b:.1%} | {a:.1%} |")
@@ -101,9 +105,9 @@ def report():
     for stage,m,k,ans in errors:
         lines.append(f"- {stage} · {m} · {k}. Model excerpt: “{ans}”")
     lines+=["","An early routing pass mistook McLaren and Williams for driver surnames in team points questions. The resolver now prioritizes the matching constructor for that bare term while preserving full driver names such as Bruce McLaren. A race name also resolves a circuit-city collision such as Las Vegas when the edition is explicit.","",
-            "The snapshot ends in 2024. GP points can differ from a championship total because sprints and adjustments are outside the graph. City-only questions can need clarification when several tracks share a city. Historical rows with unavailable inputs display training defaults. What-if edits keep the actual finish as a historical reference. No probabilistic result certifies an individual race outcome.","",
+            "The snapshot ends in 2024. Championship totals use final standings from the CSV snapshot as Cypher parameters, including Sprints. Explicit GP-only queries use race result points. City-only questions can need clarification when several tracks share a city. Historical rows with unavailable inputs display training defaults. What-if edits keep the actual finish as a historical reference. No probabilistic result certifies an individual race outcome.","",
             "## Two-rater qualitative review","",
-            "The worksheet contains four different fact questions from each of ten families for each of three models (120 answers). Each reviewer assigns fluency independently: 1 unreadable, 2 hard to follow, 3 understandable with awkward phrasing, 4 clear with minor issues, 5 fluent and precise. Flag causal language if a response treats model reliance or an association as a real-world cause. Leave disputes visible in the notes. Human ratings are pending until the two reviewers enter them.","",
+            "The worksheet covers four questions per evaluated graph family for all three models, including the additional individual-race results family. Each reviewer assigns fluency independently: 1 unreadable, 2 hard to follow, 3 understandable with awkward phrasing, 4 clear with minor issues, 5 fluent and precise. Flag causal language if a response treats model reliance or an association as a real-world cause. Leave disputes visible in the notes. Human ratings are pending until the two reviewers enter them.","",
             "[Printable worksheet](evaluation/results/qualitative.csv) · [Full gold rows](evaluation/results/gold.json) · [Routing detail](evaluation/results/routing.json)"]
     lines+=requested_fact_section(gold_map,recordings)
     lines+=["","The original routing run exposed a year-range parser bug in the Ferrari 2017–2018 question. All 50 independently annotated queries executed successfully. Preserving Unicode dash boundaries fixed the entity extraction error. A [live Neo4j regression run](https://github.com/Magdy2004/ACL9TH-F1-Assistant/actions/runs/47117978918) then passed all 50 fact questions and 12 dialogue turns. The same run exercised chat, both offline-model fallbacks, prediction prefill, the SHAP plot, historical finish and invalid-input handling through Streamlit.",""]

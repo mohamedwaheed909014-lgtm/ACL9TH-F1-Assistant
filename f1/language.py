@@ -3,6 +3,7 @@ import re
 import unicodedata
 
 EXAMPLES = {
+ "driver_race_points": ["individual driver's points at one race edition", "how many points did he earn at this Grand Prix", "points haul at a particular race for one driver"],
  "driver_season": ["driver season points wins and podiums", "how many points did a driver score", "count his trips to the podium this season"],
  "driver_circuit": ["driver record at this track", "how many wins does the driver have at a circuit", "podiums for a driver at Silverstone"],
  "team_points": ["team points in a season", "how many wins did the constructor earn", "total points for Ferrari in the championship"],
@@ -39,14 +40,21 @@ RULES = [
 
 def rules(text, slots):
     s=re.sub(SPRINT_QUALIFIER, " ", norm(text))
+    if re.search(r"\b(tickets?|admission|book seats?|merchandise|hotel)\b", s):
+        return "out_of_scope"
     if re.search(r"\b(indycar|indy 500|nascar|formula e|motogp|lottery|fastest lap|sprints?|world cup)\b",s):
         return "out_of_scope"
     if re.search(r"\b(pit ?stops?|pits)\b",s) and re.search(r"\b(how many|number of|average|mean|longest|slowest|most stops)\b",s):
         return "out_of_scope"
     for label, pattern in RULES:
+        if (label == "race_venue" and slots.get("driver") and (slots.get("event") or slots.get("circuit"))
+                and re.search(r"\b(starting grid|grid position|start|finish|finished|finishing position)\b", s)):
+            return "driver_race_points"
         if re.search(pattern,s):
             return label
     if re.search(r"\b(points?|wins?|won|podiums?|victories|record|results|scor\w*|tall\w*|top three|rostrum)\b",s):
+        if re.search(r"\bpoints?\b", s) and slots.get("driver") and (slots.get("event") or slots.get("circuit")):
+            return "driver_race_points"
         if slots.get("circuit") and slots.get("driver"):
             return "driver_circuit"
         if slots.get("team") and not slots.get("driver"):

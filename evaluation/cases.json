@@ -105,12 +105,13 @@
   {
     "id": "team_points-2",
     "intent": "team_points",
-    "question": "How many points for Ferrari across 2017–2018?",
+    "question": "Give Ferrari GP-only points across 2017-2018.",
     "gold": {
       "team": 6,
       "start": 2017,
       "end": 2018
-    }
+    },
+    "gp_only": true
   },
   {
     "id": "team_points-3",
@@ -124,7 +125,7 @@
   {
     "id": "team_points-4",
     "intent": "team_points",
-    "question": "Total the 1998 points for McLaren.",
+    "question": "Give McLaren points and wins in 1998.",
     "gold": {
       "team": 1,
       "year": 1998
@@ -152,7 +153,7 @@
   {
     "id": "reliability-2",
     "intent": "reliability",
-    "question": "How often did Ferrari finish during 2004?",
+    "question": "How many Ferrari entries were classified in 2004?",
     "gold": {
       "team": 6,
       "year": 2004
@@ -161,7 +162,7 @@
   {
     "id": "reliability-3",
     "intent": "reliability",
-    "question": "What was Renault's completion rate for 2006?",
+    "question": "How many Renault entries were assessed for reliability in 2006?",
     "gold": {
       "team": 4,
       "year": 2006
@@ -170,7 +171,7 @@
   {
     "id": "reliability-4",
     "intent": "reliability",
-    "question": "Was McLaren reliable across 2016 and 2017?",
+    "question": "Give both the classified count and the reliability for McLaren across 2016 and 2017.",
     "gold": {
       "team": 1,
       "start": 2016,
@@ -199,7 +200,7 @@
   {
     "id": "head_to_head-2",
     "intent": "head_to_head",
-    "question": "Compare teammates Lewis Hamilton and Valtteri Bottas in 2019.",
+    "question": "How many shared races did teammates Lewis Hamilton and Valtteri Bottas have in 2019?",
     "gold": {
       "driver": 1,
       "other": 822,
@@ -209,7 +210,7 @@
   {
     "id": "head_to_head-3",
     "intent": "head_to_head",
-    "question": "Sebastian Vettel versus Mark Webber for Red Bull in 2010?",
+    "question": "How many times did Sebastian Vettel beat Mark Webber for Red Bull in 2010?",
     "gold": {
       "driver": 20,
       "other": 17,
@@ -258,7 +259,7 @@
   {
     "id": "race_podium-3",
     "intent": "race_podium",
-    "question": "Who stood on the podium at the 2021 Italian Grand Prix?",
+    "question": "Who finished second on the podium at the 2021 Italian Grand Prix?",
     "gold": {
       "event": "Italian Grand Prix",
       "year": 2021
@@ -267,7 +268,7 @@
   {
     "id": "race_podium-4",
     "intent": "race_podium",
-    "question": "The 2008 British Grand Prix winner was who?",
+    "question": "Who took third on the podium at the 2008 British Grand Prix?",
     "gold": {
       "event": "British Grand Prix",
       "year": 2008
@@ -339,7 +340,7 @@
   {
     "id": "grid_gains-2",
     "intent": "grid_gains",
-    "question": "Which starter gained the most places at the 2023 Qatar GP?",
+    "question": "What was the grid position of the biggest gainer at the 2023 Qatar GP?",
     "gold": {
       "event": "Qatar Grand Prix",
       "year": 2023
@@ -348,7 +349,7 @@
   {
     "id": "grid_gains-3",
     "intent": "grid_gains",
-    "question": "Who moved up furthest in the 2019 German Grand Prix?",
+    "question": "In which position did the biggest gainer finish in the 2019 German Grand Prix?",
     "gold": {
       "event": "German Grand Prix",
       "year": 2019
@@ -384,7 +385,7 @@
   {
     "id": "fastest_stop-2",
     "intent": "fastest_stop",
-    "question": "Fastest visit to the pits at the 2024 Miami Grand Prix?",
+    "question": "On which lap was the fastest pit stop at the 2024 Miami Grand Prix?",
     "gold": {
       "event": "Miami Grand Prix",
       "year": 2024
@@ -402,7 +403,7 @@
   {
     "id": "fastest_stop-4",
     "intent": "fastest_stop",
-    "question": "Which pit stop took least time at Monza in 2019?",
+    "question": "Who made the fastest pit stop at Monza in 2019 and how long did it take?",
     "gold": {
       "event": "Italian Grand Prix",
       "year": 2019
@@ -437,7 +438,7 @@
   {
     "id": "season_leader-3",
     "intent": "season_leader",
-    "question": "Who topped the 2016 points ranking?",
+    "question": "How many points did the leading scorer earn in 2016?",
     "gold": {
       "year": 2016
     }
@@ -445,7 +446,7 @@
   {
     "id": "season_leader-4",
     "intent": "season_leader",
-    "question": "Which driver earned the most points in 2023?",
+    "question": "Give the leading scorer and their total points in 2023.",
     "gold": {
       "year": 2023
     }
@@ -537,5 +538,65 @@
     "intent": "out_of_scope",
     "question": "How do I cook a lentil soup?",
     "gold": {}
+  },
+  {
+    "id": "driver_race_points-1",
+    "question": "How many points did Lewis Hamilton score at the 2024 Abu Dhabi Grand Prix?",
+    "intent": "driver_race_points",
+    "gold": {
+      "driver": 1,
+      "event": "Abu Dhabi Grand Prix",
+      "year": 2024,
+      "start": 2024,
+      "end": 2024
+    }
+  },
+  {
+    "id": "driver_race_points-2",
+    "question": "What was the starting grid position of Lando Norris at the 2024 Miami GP?",
+    "intent": "driver_race_points",
+    "gold": {
+      "driver": 846,
+      "event": "Miami Grand Prix",
+      "year": 2024,
+      "start": 2024,
+      "end": 2024
+    }
+  },
+  {
+    "id": "driver_race_points-3",
+    "question": "Where did Charles Leclerc finish at the 2022 Bahrain Grand Prix?",
+    "intent": "driver_race_points",
+    "gold": {
+      "driver": 844,
+      "event": "Bahrain Grand Prix",
+      "year": 2022,
+      "start": 2022,
+      "end": 2022
+    }
+  },
+  {
+    "id": "driver_race_points-4",
+    "question": "Give Lewis Hamilton's finish and points at the 2019 British GP.",
+    "intent": "driver_race_points",
+    "gold": {
+      "driver": 1,
+      "event": "British Grand Prix",
+      "year": 2019,
+      "start": 2019,
+      "end": 2019
+    }
+  },
+  {
+    "id": "driver_race_points-5",
+    "question": "Give the grid position and finish for Max Verstappen at the 2023 Japanese GP.",
+    "intent": "driver_race_points",
+    "gold": {
+      "driver": 830,
+      "event": "Japanese Grand Prix",
+      "year": 2023,
+      "start": 2023,
+      "end": 2023
+    }
   }
 ]

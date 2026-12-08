@@ -102,7 +102,7 @@ class InterfaceTest(unittest.TestCase):
             self.assertFalse(at.exception)
             result,packet,_,actual,contextual=at.session_state["score"]
             self.assertAlmostEqual(result["probability"],.15723,places=4)
-            self.assertEqual(actual,1)
+            self.assertEqual(actual,"P1")
             self.assertFalse(contextual)
             self.assertEqual(packet["historical_rows"],[])
 

@@ -3,7 +3,8 @@ import argparse
 import json
 from pathlib import Path
 from f1.entities import Catalog
-from f1.llm import generate,reading
+from f1.llm import generate
+from f1.grounding import reviewed
 from .scoring import score,save
 
 def run(model):
@@ -33,8 +34,16 @@ def run(model):
         if weakest not in r["metrics"]:
             continue
         # The verifier has access only to the application's evidence packet.
-        revised=reading(p) if r["metrics"][weakest]<1 else r["answer"]
-        r["after_check"]={"target":weakest,"answer":revised,"score":score(p,revised,catalog)[weakest]}
+        trial = generate(model, p, "zero")
+        if trial["error"]:
+            r["after_check_error"] = trial["error"]
+            continue
+        if p["intent"] == "out_of_scope":
+            revised = p["decision"]
+        else:
+            revised = reviewed(trial, p, catalog)["answer"]
+        r["after_check"]={"target":weakest,"answer":revised,"raw_answer":trial["answer"],
+                          "score":score(p,revised,catalog)[weakest]}
     name=model.replace(":","-").replace("/","-")
     save(directory/(name+".json"),out)
     print(f"{model}: {len(out)} calls, {sum(r['error'] is not None for r in out)} errors.")

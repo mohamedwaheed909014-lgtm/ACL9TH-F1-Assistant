@@ -39,9 +39,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {model: 'qwen2.5:0.5b', name: qwen}
-          - {model: 'smollm2:360m', name: smollm}
-          - {model: 'gemma3:270m', name: gemma}
+          - {model: 'qwen2.5:0.5b', name: qwen, file: qwen2.5-0.5b}
+          - {model: 'smollm2:360m', name: smollm, file: smollm2-360m}
+          - {model: 'gemma3:270m', name: gemma, file: gemma3-270m}
     services:
       ollama:
         image: ollama/ollama:latest
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: answers-${{ matrix.name }}
-          path: evaluation/results/*-*.json
+          path: evaluation/results/${{ matrix.file }}.json
   report:
     needs: models
     runs-on: ubuntu-latest
@@ -72,7 +72,10 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: Milestone3}
       - uses: actions/download-artifact@v4
-        with: {pattern: '*', path: evaluation/results, merge-multiple: true}
+        with: {name: evidence, path: evaluation/results}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'answers-*', path: evaluation/results, merge-multiple: true}
+      - run: python -m pip install neo4j requests
       - run: python -m evaluation.report
       - run: |
           git config user.name "github-actions[bot]"

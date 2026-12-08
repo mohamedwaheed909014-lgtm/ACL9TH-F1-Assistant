@@ -243,7 +243,7 @@ def prediction_view(catalog,model,graph):
                 packet=explanation_packet(q,slots,race,row,inputs,result,None)
                 contextual=False
             reply=reviewed(generate(choice,packet),packet,catalog)
-            actual=int(row.positionOrder) if row is not None else None
+            actual=row.historical_finish if row is not None else None
             STATE.score=(result,packet,reply,actual,contextual)
             traces=historical_trace(slots,race,row,graph) if contextual else []
             log_turn(STATE.sid,q,{"kind":"prediction","intent":"prediction","entities":catalog.display(slots),
@@ -255,7 +255,7 @@ def prediction_view(catalog,model,graph):
         a,b,c=st.columns(3)
         a.metric("Podium probability",f"{result['probability']:.1%}")
         b.metric(f"Class at threshold {result['threshold']:.0%}",result["class"])
-        c.metric("Historical finish",f"P{actual}" if actual is not None else "Unknown")
+        c.metric("Historical finish",actual or "Unknown")
         plot,words=st.columns(2)
         effects=pd.Series(result["contributions_pp"]).sort_values()
         with plot:

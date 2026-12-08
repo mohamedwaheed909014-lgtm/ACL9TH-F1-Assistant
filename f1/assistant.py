@@ -41,6 +41,9 @@ def route(question, state, catalog, graph=None, classifier=rules):
     ellipsis = bool(fresh or ambiguous) and not residue.strip()
     if pending and ellipsis:
         recognized = pending
+    if (not ellipsis and recognized in {"driver_season", "driver_circuit", "driver_race_points"}
+            and "driver" not in fresh and not re.search(r"\b(he|him|his|they|their|that driver)\b", s)):
+        joined.pop("driver", None)
     if recognized in ("driver_season", "driver_circuit", "driver_race_points"):
         # A venue supplied as a clarification narrows the original points question.
         points = state.get("driver_points", False) if ellipsis else bool(re.search(r"\bpoints?\b", s))

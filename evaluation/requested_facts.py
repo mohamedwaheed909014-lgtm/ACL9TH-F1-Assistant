@@ -7,17 +7,18 @@ from statistics import mean
 
 # Annotations follow the five distinct questions per family, in cases.json order.
 FIELDS = {
+    "driver_race_points":["Points","Grid","Finish","Finish Points","Grid Finish"],
     "driver_season":["Points","Podiums","Wins","Points","Points Wins Podiums"],
     "driver_circuit":["Wins","Podiums","Race_entries Wins Podiums","Wins","Podiums"],
-    "team_points":["Points","Points","Wins","Points","Points"],
-    "reliability":["Reliability"]*5,
-    "head_to_head":["Ahead_driver","Driver_A Driver_B A_ahead B_ahead","Driver_A Driver_B A_ahead B_ahead",
+    "team_points":["Points","Points","Wins","Points Wins","Points"],
+    "reliability":["Reliability","Classified","Entries","Classified Reliability","Reliability"],
+    "head_to_head":["Ahead_driver","Shared_races","A_ahead",
                     "Ahead_driver","Driver_A Driver_B A_ahead B_ahead"],
-    "race_podium":["Winner","Driver","Driver","Winner","Driver"],
+    "race_podium":["Winner","Driver","Second","Third","Driver"],
     "race_venue":["Country","Venue","Circuit","Venue","City"],
-    "grid_gains":["Driver","Driver","Driver","Places_gained","Driver"],
-    "fastest_stop":["Milliseconds","Milliseconds","Driver","Milliseconds","Milliseconds"],
-    "season_leader":["Driver"]*5,
+    "grid_gains":["Driver","Grid","Finish","Places_gained","Driver"],
+    "fastest_stop":["Milliseconds","Lap","Driver","Driver Milliseconds","Milliseconds"],
+    "season_leader":["Driver","Driver","Points","Driver Points","Driver"],
 }
 
 def mentions(answer,key,value):
@@ -45,8 +46,8 @@ def covered(case,packet,answer):
     rows=packet["rows"]
     for row in rows:
         for field in fields:
-            if field=="Winner":
-                if row["Place"]!=1:
+            if field in {"Winner","Second","Third"}:
+                if row["Place"]!={"Winner":1,"Second":2,"Third":3}[field]:
                     continue
                 value=row["Driver"]
             elif field=="Ahead_driver":
@@ -61,6 +62,8 @@ def covered(case,packet,answer):
                     return False
                 continue
             else:
+                if field not in row:
+                    return False
                 value=row[field]
             if not mentions(answer,field,value):
                 return False
@@ -68,7 +71,7 @@ def covered(case,packet,answer):
 
 def section(gold_map,recordings):
     lines=["","## Did the answer contain the fact the fan asked for?","",
-           "The complete-row metric above can reject a correct short answer. For example, a points question does not require the driver’s win count. We annotated the requested fields for each of the 50 graph questions, then rescored the original model responses against the same frozen graph rows. This field-coverage check accepts surname-only references, equivalent pit times in seconds, and reliability ratios converted to percentages. It checks presence, so read it alongside faithfulness and the individual answers.","",
+           "The complete-row metric above can reject a correct short answer. For example, a points question does not require the driver’s win count. We annotated the requested fields for each of the graph questions, then rescored the original model responses against the same frozen graph rows. This field-coverage check accepts surname-only references, equivalent pit times in seconds, and reliability ratios converted to percentages. It checks presence, so read it alongside faithfulness and the individual answers.","",
            "| Model | Zero-shot | Few-shot | Few-shot change |","|---|---:|---:|---:|"]
     for model in MODELS:
         values=[]

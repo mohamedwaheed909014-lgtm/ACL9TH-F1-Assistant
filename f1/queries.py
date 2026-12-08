@@ -45,7 +45,9 @@ def bind_season_points(intent, params, catalog, gp_only):
 TEMPLATES = {
     "driver_race_points": Template(("driver", "event", "year"), "Driver points for this Grand Prix only. Sprint points excluded.", f"""
 MATCH (d:Driver {{driverId:$driver}})<-[:BY_DRIVER]-(z:Result)-[:FOR_RACE]->(r:Race {{raceId:$race_id}})
-RETURN {NAME} AS Driver, r.name AS Race, r.year AS Year, sum(z.points) AS Points LIMIT 1"""),
+RETURN {NAME} AS Driver, r.name AS Race, r.year AS Year, sum(z.points) AS Points,
+ CASE WHEN count(z)=1 THEN min(z.grid) END AS Grid,
+ CASE WHEN count(z)=1 THEN min(z.position) END AS Finish LIMIT 1"""),
     "driver_season": Template(("driver", "period"), "Championship points from final driver standings (driver_standings.csv), including Sprints. Wins and podiums count Grands Prix only. Null points indicate unavailable standings.", f"""
 MATCH (d:Driver {{driverId:$driver}})<-[:BY_DRIVER]-(z:Result)-[:FOR_RACE]->(r:Race)
 WHERE {PERIOD}
