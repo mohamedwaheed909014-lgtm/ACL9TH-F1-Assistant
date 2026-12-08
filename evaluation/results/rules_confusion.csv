@@ -1,13 +1,14 @@
-gold / predicted,driver_season,driver_circuit,team_points,reliability,head_to_head,race_podium,race_venue,grid_gains,fastest_stop,season_leader,prediction,out_of_scope,clarify
-driver_season,5,0,0,0,0,0,0,0,0,0,0,0,0
-driver_circuit,0,5,0,0,0,0,0,0,0,0,0,0,0
-team_points,0,0,5,0,0,0,0,0,0,0,0,0,0
-reliability,0,0,0,5,0,0,0,0,0,0,0,0,0
-head_to_head,0,0,0,0,5,0,0,0,0,0,0,0,0
-race_podium,0,0,0,0,0,5,0,0,0,0,0,0,0
-race_venue,0,0,0,0,0,0,5,0,0,0,0,0,0
-grid_gains,0,0,0,0,0,0,0,5,0,0,0,0,0
-fastest_stop,0,0,0,0,0,0,0,0,5,0,0,0,0
-season_leader,0,0,0,0,0,0,0,0,0,5,0,0,0
-prediction,0,0,0,0,0,0,0,0,0,0,5,0,0
-out_of_scope,0,0,0,0,0,0,0,0,0,0,0,5,0
+gold / predicted,driver_race_points,driver_season,driver_circuit,team_points,reliability,head_to_head,race_podium,race_venue,grid_gains,fastest_stop,season_leader,prediction,out_of_scope,clarify
+driver_race_points,5,0,0,0,0,0,0,0,0,0,0,0,0,0
+driver_season,0,5,0,0,0,0,0,0,0,0,0,0,0,0
+driver_circuit,0,0,5,0,0,0,0,0,0,0,0,0,0,0
+team_points,0,0,0,5,0,0,0,0,0,0,0,0,0,0
+reliability,0,0,0,0,5,0,0,0,0,0,0,0,0,0
+head_to_head,0,0,0,0,0,5,0,0,0,0,0,0,0,0
+race_podium,0,0,0,0,0,0,5,0,0,0,0,0,0,0
+race_venue,0,0,0,0,0,0,0,5,0,0,0,0,0,0
+grid_gains,0,0,0,0,0,0,0,0,5,0,0,0,0,0
+fastest_stop,0,0,0,0,0,0,0,0,0,5,0,0,0,0
+season_leader,0,0,0,0,0,0,0,0,0,0,5,0,0,0
+prediction,0,0,0,0,0,0,0,0,0,0,0,5,0,0
+out_of_scope,0,0,0,0,0,0,0,0,0,0,0,0,5,0

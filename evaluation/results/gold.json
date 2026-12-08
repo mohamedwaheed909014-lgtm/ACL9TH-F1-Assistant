@@ -8,7 +8,7 @@
         "driver": "Lando Norris",
         "year": 2021
       },
-      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "scope": "Championship points from final driver standings (driver_standings.csv), including Sprints. Wins and podiums count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Driver": "Lando Norris",
@@ -28,11 +28,11 @@
         "driver": "Charles Leclerc",
         "year": 2022
       },
-      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "scope": "Championship points from final driver standings (driver_standings.csv), including Sprints. Wins and podiums count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Driver": "Charles Leclerc",
-          "Points": 291.0,
+          "Points": 308.0,
           "Wins": 3,
           "Podiums": 11
         }
@@ -48,7 +48,7 @@
         "driver": "Fernando Alonso",
         "year": 2006
       },
-      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "scope": "Championship points from final driver standings (driver_standings.csv), including Sprints. Wins and podiums count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Driver": "Fernando Alonso",
@@ -69,7 +69,7 @@
         "start": 2018,
         "end": 2019
       },
-      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "scope": "Championship points from final driver standings (driver_standings.csv), including Sprints. Wins and podiums count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Driver": "Lewis Hamilton",
@@ -89,7 +89,7 @@
         "driver": "Jenson Button",
         "year": 2009
       },
-      "scope": "Grand Prix points, wins and podiums. Sprint results excluded.",
+      "scope": "Championship points from final driver standings (driver_standings.csv), including Sprints. Wins and podiums count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Driver": "Jenson Button",
@@ -217,11 +217,11 @@
         "team": "Red Bull",
         "year": 2021
       },
-      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "scope": "Championship points from final constructor standings (constructor_standings.csv), including Sprints. Wins count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Constructor": "Red Bull",
-          "Points": 578.5,
+          "Points": 585.5,
           "Wins": 11
         }
       ]
@@ -231,13 +231,13 @@
     "id": "team_points-2",
     "packet": {
       "intent": "team_points",
-      "question": "How many points for Ferrari across 2017–2018?",
+      "question": "Give Ferrari GP-only points across 2017-2018.",
       "entities": {
         "team": "Ferrari",
         "start": 2017,
         "end": 2018
       },
-      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "scope": "Grand Prix points and wins. Sprint points and championship adjustments excluded.",
       "rows": [
         {
           "Constructor": "Ferrari",
@@ -256,7 +256,7 @@
         "team": "Mercedes",
         "year": 2020
       },
-      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "scope": "Championship points from final constructor standings (constructor_standings.csv), including Sprints. Wins count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Constructor": "Mercedes",
@@ -270,12 +270,12 @@
     "id": "team_points-4",
     "packet": {
       "intent": "team_points",
-      "question": "Total the 1998 points for McLaren.",
+      "question": "Give McLaren points and wins in 1998.",
       "entities": {
         "team": "McLaren",
         "year": 1998
       },
-      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "scope": "Championship points from final constructor standings (constructor_standings.csv), including Sprints. Wins count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Constructor": "McLaren",
@@ -294,7 +294,7 @@
         "team": "Williams",
         "year": 1997
       },
-      "scope": "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.",
+      "scope": "Championship points from final constructor standings (constructor_standings.csv), including Sprints. Wins count Grands Prix only. Null points indicate unavailable standings.",
       "rows": [
         {
           "Constructor": "Williams",
@@ -329,7 +329,7 @@
     "id": "reliability-2",
     "packet": {
       "intent": "reliability",
-      "question": "How often did Ferrari finish during 2004?",
+      "question": "How many Ferrari entries were classified in 2004?",
       "entities": {
         "team": "Ferrari",
         "year": 2004
@@ -349,7 +349,7 @@
     "id": "reliability-3",
     "packet": {
       "intent": "reliability",
-      "question": "What was Renault's completion rate for 2006?",
+      "question": "How many Renault entries were assessed for reliability in 2006?",
       "entities": {
         "team": "Renault",
         "year": 2006
@@ -369,7 +369,7 @@
     "id": "reliability-4",
     "packet": {
       "intent": "reliability",
-      "question": "Was McLaren reliable across 2016 and 2017?",
+      "question": "Give both the classified count and the reliability for McLaren across 2016 and 2017.",
       "entities": {
         "team": "McLaren",
         "start": 2016,
@@ -433,7 +433,7 @@
     "id": "head_to_head-2",
     "packet": {
       "intent": "head_to_head",
-      "question": "Compare teammates Lewis Hamilton and Valtteri Bottas in 2019.",
+      "question": "How many shared races did teammates Lewis Hamilton and Valtteri Bottas have in 2019?",
       "entities": {
         "driver": "Lewis Hamilton",
         "other": "Valtteri Bottas",
@@ -456,7 +456,7 @@
     "id": "head_to_head-3",
     "packet": {
       "intent": "head_to_head",
-      "question": "Sebastian Vettel versus Mark Webber for Red Bull in 2010?",
+      "question": "How many times did Sebastian Vettel beat Mark Webber for Red Bull in 2010?",
       "entities": {
         "driver": "Sebastian Vettel",
         "other": "Mark Webber",
@@ -590,7 +590,7 @@
     "id": "race_podium-3",
     "packet": {
       "intent": "race_podium",
-      "question": "Who stood on the podium at the 2021 Italian Grand Prix?",
+      "question": "Who finished second on the podium at the 2021 Italian Grand Prix?",
       "entities": {
         "event": "Italian Grand Prix",
         "year": 2021
@@ -622,7 +622,7 @@
     "id": "race_podium-4",
     "packet": {
       "intent": "race_podium",
-      "question": "The 2008 British Grand Prix winner was who?",
+      "question": "Who took third on the podium at the 2008 British Grand Prix?",
       "entities": {
         "event": "British Grand Prix",
         "year": 2008
@@ -823,7 +823,7 @@
     "id": "grid_gains-2",
     "packet": {
       "intent": "grid_gains",
-      "question": "Which starter gained the most places at the 2023 Qatar GP?",
+      "question": "What was the grid position of the biggest gainer at the 2023 Qatar GP?",
       "entities": {
         "event": "Qatar Grand Prix",
         "year": 2023
@@ -845,7 +845,7 @@
     "id": "grid_gains-3",
     "packet": {
       "intent": "grid_gains",
-      "question": "Who moved up furthest in the 2019 German Grand Prix?",
+      "question": "In which position did the biggest gainer finish in the 2019 German Grand Prix?",
       "entities": {
         "event": "German Grand Prix",
         "year": 2019
@@ -932,7 +932,7 @@
     "id": "fastest_stop-2",
     "packet": {
       "intent": "fastest_stop",
-      "question": "Fastest visit to the pits at the 2024 Miami Grand Prix?",
+      "question": "On which lap was the fastest pit stop at the 2024 Miami Grand Prix?",
       "entities": {
         "event": "Miami Grand Prix",
         "year": 2024
@@ -974,7 +974,7 @@
     "id": "fastest_stop-4",
     "packet": {
       "intent": "fastest_stop",
-      "question": "Which pit stop took least time at Monza in 2019?",
+      "question": "Who made the fastest pit stop at Monza in 2019 and how long did it take?",
       "entities": {
         "event": "Italian Grand Prix",
         "year": 2019
@@ -1020,11 +1020,11 @@
       "entities": {
         "year": 2021
       },
-      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "scope": "Highest Grand Prix points total. Sprint points and championship adjustments excluded.",
       "rows": [
         {
           "Driver": "Max Verstappen",
-          "GP_points": 388.5
+          "Points": 388.5
         }
       ]
     }
@@ -1037,11 +1037,11 @@
       "entities": {
         "year": 1988
       },
-      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "scope": "Highest championship points in final driver standings (driver_standings.csv), including Sprints. Equal points share the lead.",
       "rows": [
         {
-          "Driver": "Alain Prost",
-          "GP_points": 105.0
+          "Driver": "Ayrton Senna",
+          "Points": 90.0
         }
       ]
     }
@@ -1050,15 +1050,15 @@
     "id": "season_leader-3",
     "packet": {
       "intent": "season_leader",
-      "question": "Who topped the 2016 points ranking?",
+      "question": "How many points did the leading scorer earn in 2016?",
       "entities": {
         "year": 2016
       },
-      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "scope": "Highest championship points in final driver standings (driver_standings.csv), including Sprints. Equal points share the lead.",
       "rows": [
         {
           "Driver": "Nico Rosberg",
-          "GP_points": 385.0
+          "Points": 385.0
         }
       ]
     }
@@ -1067,15 +1067,15 @@
     "id": "season_leader-4",
     "packet": {
       "intent": "season_leader",
-      "question": "Which driver earned the most points in 2023?",
+      "question": "Give the leading scorer and their total points in 2023.",
       "entities": {
         "year": 2023
       },
-      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "scope": "Highest championship points in final driver standings (driver_standings.csv), including Sprints. Equal points share the lead.",
       "rows": [
         {
           "Driver": "Max Verstappen",
-          "GP_points": 530.0
+          "Points": 575.0
         }
       ]
     }
@@ -1088,11 +1088,11 @@
       "entities": {
         "year": 2007
       },
-      "scope": "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.",
+      "scope": "Highest championship points in final driver standings (driver_standings.csv), including Sprints. Equal points share the lead.",
       "rows": [
         {
           "Driver": "Kimi Räikkönen",
-          "GP_points": 110.0
+          "Points": 110.0
         }
       ]
     }
@@ -1442,6 +1442,131 @@
       "rows": [],
       "decision": "I don’t have the knowledge to answer that question from this Formula 1 graph.",
       "scope": "Graph cannot answer this question."
+    }
+  },
+  {
+    "id": "driver_race_points-1",
+    "packet": {
+      "intent": "driver_race_points",
+      "question": "How many points did Lewis Hamilton score at the 2024 Abu Dhabi Grand Prix?",
+      "entities": {
+        "driver": "Lewis Hamilton",
+        "event": "Abu Dhabi Grand Prix",
+        "year": 2024,
+        "start": 2024,
+        "end": 2024
+      },
+      "scope": "Driver points for this Grand Prix only. Sprint points excluded.",
+      "rows": [
+        {
+          "Driver": "Lewis Hamilton",
+          "Race": "Abu Dhabi Grand Prix",
+          "Year": 2024,
+          "Points": 12.0,
+          "Grid": 16,
+          "Finish": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_race_points-2",
+    "packet": {
+      "intent": "driver_race_points",
+      "question": "What was the starting grid position of Lando Norris at the 2024 Miami GP?",
+      "entities": {
+        "driver": "Lando Norris",
+        "event": "Miami Grand Prix",
+        "year": 2024,
+        "start": 2024,
+        "end": 2024
+      },
+      "scope": "Driver points for this Grand Prix only. Sprint points excluded.",
+      "rows": [
+        {
+          "Driver": "Lando Norris",
+          "Race": "Miami Grand Prix",
+          "Year": 2024,
+          "Points": 25.0,
+          "Grid": 5,
+          "Finish": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_race_points-3",
+    "packet": {
+      "intent": "driver_race_points",
+      "question": "Where did Charles Leclerc finish at the 2022 Bahrain Grand Prix?",
+      "entities": {
+        "driver": "Charles Leclerc",
+        "event": "Bahrain Grand Prix",
+        "year": 2022,
+        "start": 2022,
+        "end": 2022
+      },
+      "scope": "Driver points for this Grand Prix only. Sprint points excluded.",
+      "rows": [
+        {
+          "Driver": "Charles Leclerc",
+          "Race": "Bahrain Grand Prix",
+          "Year": 2022,
+          "Points": 26.0,
+          "Grid": 1,
+          "Finish": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_race_points-4",
+    "packet": {
+      "intent": "driver_race_points",
+      "question": "Give Lewis Hamilton's finish and points at the 2019 British GP.",
+      "entities": {
+        "driver": "Lewis Hamilton",
+        "event": "British Grand Prix",
+        "year": 2019,
+        "start": 2019,
+        "end": 2019
+      },
+      "scope": "Driver points for this Grand Prix only. Sprint points excluded.",
+      "rows": [
+        {
+          "Driver": "Lewis Hamilton",
+          "Race": "British Grand Prix",
+          "Year": 2019,
+          "Points": 26.0,
+          "Grid": 2,
+          "Finish": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "driver_race_points-5",
+    "packet": {
+      "intent": "driver_race_points",
+      "question": "Give the grid position and finish for Max Verstappen at the 2023 Japanese GP.",
+      "entities": {
+        "driver": "Max Verstappen",
+        "event": "Japanese Grand Prix",
+        "year": 2023,
+        "start": 2023,
+        "end": 2023
+      },
+      "scope": "Driver points for this Grand Prix only. Sprint points excluded.",
+      "rows": [
+        {
+          "Driver": "Max Verstappen",
+          "Race": "Japanese Grand Prix",
+          "Year": 2023,
+          "Points": 26.0,
+          "Grid": 1,
+          "Finish": 1
+        }
+      ]
     }
   }
 ]

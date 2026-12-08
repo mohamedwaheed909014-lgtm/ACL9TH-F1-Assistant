@@ -78,7 +78,7 @@
   },
   {
     "id": "team_points-2",
-    "question": "How many points for Ferrari across 2017–2018?",
+    "question": "Give Ferrari GP-only points across 2017-2018.",
     "gold": "team_points",
     "rules": "team_points",
     "neural": "team_points"
@@ -92,7 +92,7 @@
   },
   {
     "id": "team_points-4",
-    "question": "Total the 1998 points for McLaren.",
+    "question": "Give McLaren points and wins in 1998.",
     "gold": "team_points",
     "rules": "team_points",
     "neural": "team_points"
@@ -113,24 +113,24 @@
   },
   {
     "id": "reliability-2",
-    "question": "How often did Ferrari finish during 2004?",
+    "question": "How many Ferrari entries were classified in 2004?",
     "gold": "reliability",
     "rules": "reliability",
     "neural": "team_points"
   },
   {
     "id": "reliability-3",
-    "question": "What was Renault's completion rate for 2006?",
+    "question": "How many Renault entries were assessed for reliability in 2006?",
     "gold": "reliability",
     "rules": "reliability",
     "neural": "clarify"
   },
   {
     "id": "reliability-4",
-    "question": "Was McLaren reliable across 2016 and 2017?",
+    "question": "Give both the classified count and the reliability for McLaren across 2016 and 2017.",
     "gold": "reliability",
     "rules": "reliability",
-    "neural": "prediction"
+    "neural": "clarify"
   },
   {
     "id": "reliability-5",
@@ -148,17 +148,17 @@
   },
   {
     "id": "head_to_head-2",
-    "question": "Compare teammates Lewis Hamilton and Valtteri Bottas in 2019.",
-    "gold": "head_to_head",
-    "rules": "head_to_head",
-    "neural": "head_to_head"
-  },
-  {
-    "id": "head_to_head-3",
-    "question": "Sebastian Vettel versus Mark Webber for Red Bull in 2010?",
+    "question": "How many shared races did teammates Lewis Hamilton and Valtteri Bottas have in 2019?",
     "gold": "head_to_head",
     "rules": "head_to_head",
     "neural": "clarify"
+  },
+  {
+    "id": "head_to_head-3",
+    "question": "How many times did Sebastian Vettel beat Mark Webber for Red Bull in 2010?",
+    "gold": "head_to_head",
+    "rules": "head_to_head",
+    "neural": "driver_season"
   },
   {
     "id": "head_to_head-4",
@@ -190,14 +190,14 @@
   },
   {
     "id": "race_podium-3",
-    "question": "Who stood on the podium at the 2021 Italian Grand Prix?",
+    "question": "Who finished second on the podium at the 2021 Italian Grand Prix?",
     "gold": "race_podium",
     "rules": "race_podium",
     "neural": "race_podium"
   },
   {
     "id": "race_podium-4",
-    "question": "The 2008 British Grand Prix winner was who?",
+    "question": "Who took third on the podium at the 2008 British Grand Prix?",
     "gold": "race_podium",
     "rules": "race_podium",
     "neural": "race_podium"
@@ -253,17 +253,17 @@
   },
   {
     "id": "grid_gains-2",
-    "question": "Which starter gained the most places at the 2023 Qatar GP?",
+    "question": "What was the grid position of the biggest gainer at the 2023 Qatar GP?",
     "gold": "grid_gains",
     "rules": "grid_gains",
     "neural": "grid_gains"
   },
   {
     "id": "grid_gains-3",
-    "question": "Who moved up furthest in the 2019 German Grand Prix?",
+    "question": "In which position did the biggest gainer finish in the 2019 German Grand Prix?",
     "gold": "grid_gains",
     "rules": "grid_gains",
-    "neural": "race_venue"
+    "neural": "clarify"
   },
   {
     "id": "grid_gains-4",
@@ -288,7 +288,7 @@
   },
   {
     "id": "fastest_stop-2",
-    "question": "Fastest visit to the pits at the 2024 Miami Grand Prix?",
+    "question": "On which lap was the fastest pit stop at the 2024 Miami Grand Prix?",
     "gold": "fastest_stop",
     "rules": "fastest_stop",
     "neural": "fastest_stop"
@@ -302,7 +302,7 @@
   },
   {
     "id": "fastest_stop-4",
-    "question": "Which pit stop took least time at Monza in 2019?",
+    "question": "Who made the fastest pit stop at Monza in 2019 and how long did it take?",
     "gold": "fastest_stop",
     "rules": "fastest_stop",
     "neural": "fastest_stop"
@@ -330,17 +330,17 @@
   },
   {
     "id": "season_leader-3",
-    "question": "Who topped the 2016 points ranking?",
+    "question": "How many points did the leading scorer earn in 2016?",
     "gold": "season_leader",
     "rules": "season_leader",
-    "neural": "season_leader"
+    "neural": "clarify"
   },
   {
     "id": "season_leader-4",
-    "question": "Which driver earned the most points in 2023?",
+    "question": "Give the leading scorer and their total points in 2023.",
     "gold": "season_leader",
     "rules": "season_leader",
-    "neural": "season_leader"
+    "neural": "clarify"
   },
   {
     "id": "season_leader-5",
@@ -418,5 +418,40 @@
     "gold": "out_of_scope",
     "rules": "out_of_scope",
     "neural": "out_of_scope"
+  },
+  {
+    "id": "driver_race_points-1",
+    "question": "How many points did Lewis Hamilton score at the 2024 Abu Dhabi Grand Prix?",
+    "gold": "driver_race_points",
+    "rules": "driver_race_points",
+    "neural": "clarify"
+  },
+  {
+    "id": "driver_race_points-2",
+    "question": "What was the starting grid position of Lando Norris at the 2024 Miami GP?",
+    "gold": "driver_race_points",
+    "rules": "driver_race_points",
+    "neural": "clarify"
+  },
+  {
+    "id": "driver_race_points-3",
+    "question": "Where did Charles Leclerc finish at the 2022 Bahrain Grand Prix?",
+    "gold": "driver_race_points",
+    "rules": "driver_race_points",
+    "neural": "clarify"
+  },
+  {
+    "id": "driver_race_points-4",
+    "question": "Give Lewis Hamilton's finish and points at the 2019 British GP.",
+    "gold": "driver_race_points",
+    "rules": "driver_race_points",
+    "neural": "clarify"
+  },
+  {
+    "id": "driver_race_points-5",
+    "question": "Give the grid position and finish for Max Verstappen at the 2023 Japanese GP.",
+    "gold": "driver_race_points",
+    "rules": "driver_race_points",
+    "neural": "grid_gains"
   }
 ]
