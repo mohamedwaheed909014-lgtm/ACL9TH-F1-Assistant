@@ -1,4 +1,5 @@
 """Run after loading an isolated Neo4j graph. Ollama is deliberately offline."""
+import json
 import os
 import socket
 import unittest
@@ -8,6 +9,42 @@ from neo4j import GraphDatabase
 from streamlit.testing.v1 import AppTest
 
 class InterfaceTest(unittest.TestCase):
+    def test_prompt_styles_share_evidence_and_keep_original_scores(self):
+        script = Path(__file__).resolve().parents[1] / "app.py"
+        rows = [{"Driver": "Lewis Hamilton", "Points": 223, "Wins": 2, "Podiums": 5}]
+        with (patch("f1.assistant.run_query", return_value=rows) as query,
+              patch("f1.llm.log_turn") as log, patch("f1.llm.urllib.request.urlopen") as request):
+            request.return_value.__enter__.return_value.read.side_effect = [
+                json.dumps({"message": {"content": words}, "prompt_eval_count": tokens, "eval_count": 12})
+                for words, tokens in [("Lewis Hamilton scored 999 points.", 100),
+                                      ("Lewis Hamilton scored 223 points with 2 wins and 5 podiums.", 145)]
+            ]
+            at = AppTest.from_file(str(script), default_timeout=60).run()
+            at.radio[0].set_value("Zero-shot vs few-shot").run()
+            at.selectbox(key="prompt_model").set_value("smollm2:360m").run()
+            at.chat_input[0].set_value("How many points did Lewis Hamilton score in 2024?").run()
+            self.assertFalse(at.exception)
+            query.assert_called_once()
+            sent = [json.loads(call.args[0].data) for call in request.call_args_list]
+            self.assertEqual([run["model"] for run in sent], ["smollm2:360m"] * 2)
+            zero, few = [run["messages"] for run in sent]
+            self.assertEqual(zero[1], few[1])
+            from f1.llm import GOLD_EXAMPLE
+            self.assertEqual(few[0]["content"], zero[0]["content"] + "\n" + GOLD_EXAMPLE)
+            self.assertEqual([r["style"] for r in log.call_args.args[2]["answers"]], ["zero", "few"])
+            self.assertEqual(at.table[0].value.loc["Unsupported names or numbers detected"].tolist(), ["Yes", "No"])
+            self.assertTrue(any(e.label == "Original model wording (unverified)" for e in at.expander))
+            at.radio[0].set_value("Two models").run()
+            self.assertEqual(len(at.table), 1)
+            self.assertEqual(request.call_count, 2)
+
+            at.radio[0].set_value("Zero-shot vs few-shot").run()
+            request.side_effect = OSError("offline")
+            at.chat_input[0].set_value("And in 2019?").run()
+            self.assertFalse(at.exception)
+            self.assertEqual(len(at.table), 1)
+            self.assertEqual(sum(c.value == "API connection error" for c in at.caption), 2)
+
     def test_new_chat_drops_follow_up_context(self):
         script = Path(__file__).resolve().parents[1] / "app.py"
         with patch("f1.llm.log_turn"), patch("f1.assistant.run_query", return_value=[]) as query:

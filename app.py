@@ -18,6 +18,7 @@ from f1.queries import Graph
 
 st.set_page_config(page_title="F1 Race Desk",page_icon="🏁",layout="wide")
 STATE=st.session_state
+PROMPT_LABELS = {"zero": "Zero-shot", "few": "Few-shot"}
 
 @st.cache_resource
 def graph_connection():
@@ -45,10 +46,13 @@ def new_chat():
                 "applied", "origin", "initial", "score"):
         STATE.pop(key, None)
 
-def answers(columns, replies):
+def answers(columns, replies, show_style=False):
     for column,reply in zip(columns,replies):
         with column:
-            st.markdown("**"+reply["model"]+"**")
+            title = reply["model"]
+            if show_style:
+                title = f"{PROMPT_LABELS[reply['style']]} · {title}"
+            st.markdown(f"**{title}**")
             if reply.get("error"):
                 st.caption("API connection error")
             elif reply.get("review")=="evidence wording":
@@ -57,6 +61,27 @@ def answers(columns, replies):
             if reply.get("raw_answer"):
                 with st.expander("Original model wording (unverified)"):
                     st.write(reply["raw_answer"])
+
+def prompt_comparison(replies):
+    if all(not reply.get("error") for reply in replies):
+        zero, few = [reply.get("raw_answer", reply["answer"]) for reply in replies]
+        st.caption("The original model replies were identical." if zero == few else
+                   "The original model replies differed. The checks below use the original wording.")
+        measures = {}
+        for reply in replies:
+            metrics = reply["metrics"]
+            measures[PROMPT_LABELS[reply["style"]]] = {
+                "All retrieved values mentioned": "Yes" if metrics["correctness"] else "No",
+                "Unsupported names or numbers detected": "No" if metrics["faithfulness"] else "Yes",
+                "Input tokens": str(reply["input_tokens"]) if reply["input_tokens"] is not None else "—",
+                "Output tokens": str(reply["output_tokens"]) if reply["output_tokens"] is not None else "—",
+                "Response time": f"{reply['latency_s']:.2f} s",
+            }
+        st.table(pd.DataFrame(measures))
+    with st.expander("Inspect system prompts"):
+        for column, reply in zip(st.columns(2), replies):
+            column.markdown(f"**{PROMPT_LABELS[reply['style']]}**")
+            column.text(reply["prompt"][0]["content"])
 
 def venue_trace(row):
     nodes=[{"id":"race-"+str(row["Race_ID"]),"label":"Race","name":f"{row['Year']} {row['Race']}"},
@@ -78,7 +103,10 @@ def render_turn(turn):
         st.write(turn["message"])
     with st.chat_message("assistant"):
         if turn.get("answers"):
-            answers(st.columns(2),turn["answers"])
+            compare_prompts = turn.get("comparison") == "prompt_styles"
+            answers(st.columns(2), turn["answers"], show_style=compare_prompts)
+            if compare_prompts:
+                prompt_comparison(turn["answers"])
         else:
             st.write(turn["answer"])
         if turn["kind"] in ("qa","empty"):
@@ -98,9 +126,14 @@ def render_turn(turn):
 def chat_view(catalog,graph):
     st.title("Race desk")
     st.caption("Ask about a Grand Prix, compare teammates, or predict a driver's podium chance.")
-    left,right=st.columns(2)
-    first=left.selectbox("First model",MODELS,key="model_one")
-    second=right.selectbox("Second model",[m for m in MODELS if m!=first],key="model_two")
+    comparison = st.radio("Compare", ["Two models", "Zero-shot vs few-shot"], horizontal=True)
+    if comparison == "Two models":
+        left, right = st.columns(2)
+        first = left.selectbox("First model", MODELS, key="model_one")
+        second = right.selectbox("Second model", [m for m in MODELS if m != first], key="model_two")
+    else:
+        model = st.selectbox("Model for both prompts", MODELS, key="prompt_model")
+        st.caption("Both prompts use the same question and retrieved results. Few-shot adds a worked example.")
     for turn in STATE.chat:
         render_turn(turn)
     question=st.chat_input("Ask about Formula 1")
@@ -111,7 +144,13 @@ def chat_view(catalog,graph):
     if turn["kind"]=="qa":
         packet={k:turn[k] for k in ["intent","entities","rows","scope"]}
         packet={"question":question,**packet}
-        turn["answers"]=[reviewed(r,packet,catalog) for r in pair([first,second],packet)]
+        if comparison == "Zero-shot vs few-shot":
+            turn["comparison"] = "prompt_styles"
+            with st.spinner("Running both prompts on the same results…"):
+                replies = [generate(model, packet, style) for style in ("zero", "few")]
+        else:
+            replies = pair([first, second], packet)
+        turn["answers"] = [reviewed(reply, packet, catalog) for reply in replies]
     if turn["intent"]=="prediction":
         previous=STATE.get("pending_question","") if STATE.get("pending_prediction") else ""
         combined=(previous+" "+question).strip()

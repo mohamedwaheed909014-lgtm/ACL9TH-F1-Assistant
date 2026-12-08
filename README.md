@@ -36,6 +36,9 @@ If you already have the course ZIP, use `python -m scripts.prepare_data --zip "p
 
 ## Try a complete session
 
+In Chat, **Compare → Two models** runs the same question through two different models.
+Choose **Zero-shot vs few-shot** to run one model twice on the same retrieved rows. The few-shot prompt adds a worked example. Each turn shows both answers, the exact system prompts and, when both calls succeed, the original replies' evidence checks, token counts and response times. The evaluation report compares the styles across the full test set.
+
 1. Ask **Who won the 2019 German Grand Prix?** The race podium comes from Neo4j. Expand the retrieval trace for its Cypher, parameters and original rows.
 2. Ask **Where was the 2019 German Grand Prix held?** The venue trace displays the race-to-circuit drawing, the node and edge tables, and the relationship statement.
 3. Ask **How many points did Lewis Hamilton score in 2019?** Then enter **And in 2020?**, followed by **What about Norris?** The sidebar exposes the cached driver and season.

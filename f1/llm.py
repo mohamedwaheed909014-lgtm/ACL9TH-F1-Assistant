@@ -54,7 +54,7 @@ def reading(packet):
 def generate(model,packet,style="few"):
     messages=prompt(packet,style)
     start=time.perf_counter()
-    base={"model":model,"prompt":messages,"input_tokens":None,"output_tokens":None}
+    base={"model":model,"style":style,"prompt":messages,"input_tokens":None,"output_tokens":None}
     try:
         payload={"model":model,"stream":False,"messages":messages,
                  "options":{"temperature":0,"seed":42,"num_predict":175,"num_ctx":4096}}
