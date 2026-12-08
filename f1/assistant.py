@@ -19,7 +19,6 @@ def route(question, state, catalog, graph=None, classifier=rules):
     if "event" in fresh and "circuit" not in fresh:
         base.pop("circuit", None)
     joined = {**base, **fresh}
-    names = catalog.display(joined)
     recognized = classifier(question, {**dict.fromkeys(ambiguous,True), **fresh})
     # Pronouns carry the identity into an explicitly named new statistic.
     if re.search(r"\b(he|his|they|their|that team|that circuit)\b", s) and not re.search(OOS,s):
@@ -42,6 +41,17 @@ def route(question, state, catalog, graph=None, classifier=rules):
     ellipsis = bool(fresh or ambiguous) and not residue.strip()
     if pending and ellipsis:
         recognized = pending
+    if recognized in ("driver_season", "driver_circuit", "driver_race_points"):
+        # A venue supplied as a clarification narrows the original points question.
+        points = state.get("driver_points", False) if ellipsis else bool(re.search(r"\bpoints?\b", s))
+        venue_given = any(key in fresh or key in ambiguous for key in ("event", "circuit"))
+        refers_to_race = re.search(r"\b(there|(?:that|this) (?:race|circuit|track|grand prix))\b", s)
+        if points and (venue_given or refers_to_race):
+            recognized = "driver_race_points"
+        elif recognized == "driver_season":
+            joined.pop("event", None)
+            joined.pop("circuit", None)
+        state["driver_points"] = points
     if recognized=="clarify":
         if classifier is rules and not ellipsis and re.match(r"(who|when|what|how|where|why|which|does|can|is|tell)\b",s):
             return {"kind":"refusal","intent":"out_of_scope","entities":{},"answer":REFUSAL}

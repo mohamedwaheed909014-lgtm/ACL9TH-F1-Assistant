@@ -14,6 +14,9 @@ class Template:
 PERIOD = "r.year >= $start AND r.year <= $end"
 NAME = "d.forename + ' ' + d.surname"
 TEMPLATES = {
+    "driver_race_points": Template(("driver", "event", "year"), "Driver points for this Grand Prix only. Sprint points excluded.", f"""
+MATCH (d:Driver {{driverId:$driver}})<-[:BY_DRIVER]-(z:Result)-[:FOR_RACE]->(r:Race {{raceId:$race_id}})
+RETURN {NAME} AS Driver, r.name AS Race, r.year AS Year, sum(z.points) AS Points LIMIT 1"""),
     "driver_season": Template(("driver", "period"), "Grand Prix points, wins and podiums. Sprint results excluded.", f"""
 MATCH (d:Driver {{driverId:$driver}})<-[:BY_DRIVER]-(z:Result)-[:FOR_RACE]->(r:Race)
 WHERE {PERIOD}

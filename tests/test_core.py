@@ -70,6 +70,28 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual(result["intent"],"driver_season")
         self.assertEqual(result["params"],{"start":2019,"end":2019,"driver":1})
 
+    def test_points_at_a_grand_prix(self):
+        with patch("f1.assistant.run_query", return_value=[]):
+            for questions in [
+                ["How many points did Lewis Hamilton score at the 2024 Abu Dhabi Grand Prix?"],
+                ["How many points did Lewis Hamilton score?", "2024 abu dhabi grand prix"],
+                ["How many points did Lewis Hamilton score at Yas Marina?", "2024"],
+                ["How many points did Schumacher score at the 2024 Abu Dhabi Grand Prix?", "Lewis Hamilton"],
+            ]:
+                state = {}
+                with self.subTest(questions=questions):
+                    for question in questions:
+                        result = route(question, state, self.catalog)
+                    self.assertEqual(result["template"], "driver_race_points")
+                    self.assertEqual(result["params"], {"driver": 1, "race_id": 1144})
+                    self.assertIn("raceId:$race_id", result["cypher"])
+            season = route("How many points did he score in 2024?", state, self.catalog)
+            self.assertEqual(season["template"], "driver_season")
+            self.assertEqual(season["params"], {"driver": 1, "start": 2024, "end": 2024})
+            self.assertNotIn("event", season["entities"])
+            other_year = route("And in 2023?", state, self.catalog)
+            self.assertEqual(other_year["template"], "driver_season")
+
     def test_period_names_and_ambiguous_opponent(self):
         slots,ambiguities=self.catalog.extract("Compare Lewis Hamilton vs Schumacher between 2019–2020")
         self.assertEqual((slots["start"],slots["end"]),(2019,2020))
