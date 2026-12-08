@@ -12,6 +12,40 @@ ROOT=Path("evaluation/results")
 def get(path):
     return json.loads(Path(path).read_text(encoding="utf8"))
 
+def review_sheet(path, ratings):
+    identity = ("case", "model", "question", "answer")
+    fields = ("rater_1_fluency", "rater_2_fluency", "rater_1_causal", "rater_2_causal", "notes")
+    saved = {}
+    if path.exists():
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            for old in csv.DictReader(stream):
+                if any(old.get(field) for field in fields):
+                    saved[tuple(old[k] for k in identity)] = old
+    for row in ratings:
+        old = saved.pop(tuple(row[k] for k in identity), None)
+        if old:
+            row.update({field: old.get(field, "") for field in fields})
+    with path.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=(*identity, *fields), extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(ratings)
+        writer.writerows(saved.values())
+    lines = ["", "| Reviewer | Current answers fully rated | Mean fluency / 5 | Flagged causal |",
+             "|---|---:|---:|---:|"]
+    for idx in (1, 2):
+        complete = []
+        for row in ratings:
+            fluency = row[f"rater_{idx}_fluency"].strip()
+            causal = row[f"rater_{idx}_causal"].strip().lower()
+            if fluency in ("1", "2", "3", "4", "5") and causal in ("yes", "no", "y", "n", "1", "0"):
+                complete.append((int(fluency), causal in ("yes", "y", "1")))
+        avg = f"{mean(f for f, _ in complete):.2f}" if complete else "Pending"
+        flags = str(sum(c for _, c in complete)) if complete else "Pending"
+        lines.append(f"| Rater {idx} | {len(complete)} / {len(ratings)} | {avg} | {flags} |")
+    if saved:
+        lines += ["", f"The worksheet retains {len(saved)} reviewed entries from earlier runs. The table counts only current answers."]
+    return lines
+
 def report():
     preds=get(ROOT/"intent_predictions.json")
     checks=get(ROOT/"routing.json")
@@ -74,7 +108,7 @@ def report():
             if bad:
                 errors.append((label,model,bad["id"],bad["answer"].replace("\n"," ")[:220]))
         for r in raw:
-            if r["style"]=="few" and r["intent"] in TEMPLATES and int(r["id"].split("-")[-1])<=4:
+            if not r["error"] and r["style"]=="few" and r["intent"] in TEMPLATES and int(r["id"].split("-")[-1])<=4:
                 ratings.append({"case":r["id"],"model":model,"question":gold_map[r["id"]]["question"],
                                 "answer":r["answer"],"rater_1_fluency":"","rater_2_fluency":"",
                                 "rater_1_causal":"","rater_2_causal":"","notes":""})
@@ -107,22 +141,12 @@ def report():
     lines+=["","An early routing pass mistook McLaren and Williams for driver surnames in team points questions. The resolver now prioritizes the matching constructor for that bare term while preserving full driver names such as Bruce McLaren. A race name also resolves a circuit-city collision such as Las Vegas when the edition is explicit.","",
             "The snapshot ends in 2024. Championship totals use final standings from the CSV snapshot as Cypher parameters, including Sprints. Explicit GP-only queries use race result points. City-only questions can need clarification when several tracks share a city. Historical rows with unavailable inputs display training defaults. What-if edits keep the actual finish as a historical reference. No probabilistic result certifies an individual race outcome.","",
             "## Two-rater qualitative review","",
-            "The worksheet covers four questions per evaluated graph family for all three models, including the additional individual-race results family. Each reviewer assigns fluency independently: 1 unreadable, 2 hard to follow, 3 understandable with awkward phrasing, 4 clear with minor issues, 5 fluent and precise. Flag causal language if a response treats model reliance or an association as a real-world cause. Leave disputes visible in the notes. Human ratings are pending until the two reviewers enter them.","",
+            "The worksheet selects the first four cases in each graph family for each model and includes successful few-shot answers. Rate fluency independently from 1 (unreadable), through 2 (hard to follow), 3 (understandable with awkward phrasing), 4 (clear with minor issues), to 5 (fluent and precise). Enter yes or no for causal language. Flag a response if it treats model reliance or an association as a real-world cause. Leave disagreements visible in the notes.","",
             "[Printable worksheet](evaluation/results/qualitative.csv) · [Full gold rows](evaluation/results/gold.json) · [Routing detail](evaluation/results/routing.json)"]
+    random.Random(42).shuffle(ratings)
+    lines+=review_sheet(ROOT/"qualitative.csv",ratings)
     lines+=requested_fact_section(gold_map,recordings)
     lines+=["","The original routing run exposed a year-range parser bug in the Ferrari 2017–2018 question. All 50 independently annotated queries executed successfully. Preserving Unicode dash boundaries fixed the entity extraction error. A [live Neo4j regression run](https://github.com/Magdy2004/ACL9TH-F1-Assistant/actions/runs/47117978918) then passed all 50 fact questions and 12 dialogue turns. The same run exercised chat, both offline-model fallbacks, prediction prefill, the SHAP plot, historical finish and invalid-input handling through Streamlit.",""]
-    random.Random(42).shuffle(ratings)
-    sheet=ROOT/"qualitative.csv"
-    has_human_scores=False
-    if sheet.exists():
-        with sheet.open(encoding="utf-8-sig",newline="") as stream:
-            has_human_scores=any(any(row.get(k) for k in ("rater_1_fluency","rater_2_fluency","rater_1_causal","rater_2_causal","notes"))
-                                 for row in csv.DictReader(stream))
-    if not has_human_scores:
-        with sheet.open("w",encoding="utf-8-sig",newline="") as stream:
-            w=csv.DictWriter(stream,fieldnames=ratings[0].keys())
-            w.writeheader()
-            w.writerows(ratings)
     Path("REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf8")
     for row in ratings:
         print(row["case"],row["model"],row["question"],row["answer"])
