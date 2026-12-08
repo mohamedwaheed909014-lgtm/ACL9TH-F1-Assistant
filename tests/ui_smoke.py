@@ -8,6 +8,35 @@ from neo4j import GraphDatabase
 from streamlit.testing.v1 import AppTest
 
 class InterfaceTest(unittest.TestCase):
+    def test_new_chat_drops_follow_up_context(self):
+        script = Path(__file__).resolve().parents[1] / "app.py"
+        with patch("f1.llm.log_turn"), patch("f1.assistant.run_query", return_value=[]) as query:
+            at = AppTest.from_file(str(script), default_timeout=60).run()
+            at.chat_input[0].set_value("How many points did Lewis Hamilton score?").run()
+            at.chat_input[0].set_value("2019").run()
+            self.assertEqual(query.call_args.args[2], {"driver": 1, "start": 2019, "end": 2019})
+            previous_id = at.session_state["sid"]
+
+            next(b for b in at.sidebar.button if b.label == "New chat").click().run()
+            self.assertFalse(at.exception)
+            self.assertFalse(at.chat_message)
+            self.assertEqual(at.session_state["dialog"], {})
+            self.assertNotEqual(previous_id, at.session_state["sid"])
+            at.chat_input[0].set_value("And in 2020?").run()
+            self.assertEqual(query.call_count, 1)
+            self.assertEqual(len(at.session_state["chat"]), 1)
+
+            at.chat_input[0].set_value("Predict Norris at the 2024 Miami Grand Prix, grid 5").run()
+            self.assertEqual(at.text_input(key="v_grid").value, "5")
+            next(b for b in at.sidebar.button if b.label == "New chat").click().run()
+            self.assertEqual(at.session_state["view"], "Chat")
+            next(b for b in at.sidebar.button if b.label == "Prediction").click().run()
+            self.assertFalse(at.exception)
+            self.assertIsNone(at.session_state["chosen_driver"])
+            self.assertIsNone(at.session_state["chosen_race"])
+            self.assertEqual(at.session_state["pred_question"], "")
+            self.assertEqual(at.session_state["origin"]["grid"], "Training median")
+
     def test_dns_failure_in_chat_and_prediction(self):
         script=Path(__file__).resolve().parents[1]/"app.py"
         original_lookup=socket.getaddrinfo

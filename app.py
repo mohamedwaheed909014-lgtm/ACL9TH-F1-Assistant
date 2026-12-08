@@ -34,6 +34,17 @@ def history():
 def switch(view):
     STATE.view=view
 
+def new_chat():
+    STATE.sid = str(uuid.uuid4())
+    STATE.view = "Chat"
+    STATE.chat = []
+    STATE.dialog = {}
+    # A prediction opened from chat also belongs to the conversation.
+    for key in ("pending_question", "pending_prediction", "prefill_request",
+                "pred_question", "pred_slots", "chosen_driver", "chosen_race",
+                "applied", "origin", "initial", "score"):
+        STATE.pop(key, None)
+
 def answers(columns, replies):
     for column,reply in zip(columns,replies):
         with column:
@@ -225,10 +236,7 @@ def prediction_view(catalog,model,graph):
 
 def main():
     if "sid" not in STATE:
-        STATE.sid=str(uuid.uuid4())
-        STATE.view="Chat"
-        STATE.chat=[]
-        STATE.dialog={}
+        new_chat()
     try:
         catalog,model=resources()
     except FileNotFoundError as exc:
@@ -241,6 +249,8 @@ def main():
     st.sidebar.title("F1 Race Desk")
     st.sidebar.button("Chat",on_click=switch,args=("Chat",),use_container_width=True)
     st.sidebar.button("Prediction",on_click=switch,args=("Prediction",),use_container_width=True)
+    st.sidebar.button("New chat", on_click=new_chat, use_container_width=True,
+                      help="Clear the conversation and start your next question with an empty session cache.")
     st.sidebar.subheader("Session cache")
     st.sidebar.json({"intent":STATE.dialog.get("intent"),**catalog.display(STATE.dialog.get("slots",{}))})
     if graph is None:
