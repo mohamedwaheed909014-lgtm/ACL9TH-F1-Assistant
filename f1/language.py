@@ -23,6 +23,8 @@ def norm(text):
     return " ".join(re.findall(r"[a-z0-9]+",plain))
 
 OOS = r"\b(weather|rain|salary|salaries|paid|football|soccer|recipe|cook|movie|politic\w*|president|stock|betting|tyres?|tires?|compound|temperature|girlfriend|engine power|telemetry|guitar|basketball|livery|paint|net worth|tennis|bitcoin)\b"
+SPRINT_QUALIFIER = r"\b(?:including|include|counting|with|excluding|exclude|without)\s+(?:the\s+)?sprints?(?:\s+points?)?\b"
+GP_ONLY = r"\b(?:(?:grands? prix|gps?)(?: races?)? (?:points?|only)|(?:excluding|exclude|without) (?:the )?sprints?|race points only)\b"
 RULES = [
  ("out_of_scope",OOS),
  ("prediction",r"\b(predict\w*|forecast\w*|probabilit\w*|odds|likely|likelihood|chance\w*|will .*(podium|top (three|3))|could .*podium)\b"),
@@ -36,8 +38,8 @@ RULES = [
 ]
 
 def rules(text, slots):
-    s=norm(text)
-    if re.search(r"\b(indycar|indy 500|nascar|formula e|motogp|lottery|fastest lap|sprint points|world cup)\b",s):
+    s=re.sub(SPRINT_QUALIFIER, " ", norm(text))
+    if re.search(r"\b(indycar|indy 500|nascar|formula e|motogp|lottery|fastest lap|sprints?|world cup)\b",s):
         return "out_of_scope"
     if re.search(r"\b(pit ?stops?|pits)\b",s) and re.search(r"\b(how many|number of|average|mean|longest|slowest|most stops)\b",s):
         return "out_of_scope"

@@ -10,7 +10,7 @@ from f1.features import feature_table
 from f1.llm import reading
 from f1.podium import Podium
 from f1.prediction_flow import explicit_features, explanation_packet, prefill
-from f1.queries import Graph,TEMPLATES,run_query
+from f1.queries import Graph,TEMPLATES,bind_season_points,run_query
 
 OUT=Path("evaluation/results")
 CASES=Path("evaluation/cases.json")
@@ -35,9 +35,10 @@ def main():
                 editions=catalog.event(slots)
                 assert len(editions)==1,(item,editions)
                 params["race_id"]=editions[0][3]
+            scope = bind_season_points(label, params, catalog, item.get("gp_only", False))
             rows=run_query(graph,label,params)
             assert rows,(item["id"],"unexpected empty gold")
-            packet={"intent":label,"question":q,"entities":catalog.display(slots),"scope":TEMPLATES[label].scope,"rows":rows}
+            packet={"intent":label,"question":q,"entities":catalog.display(slots),"scope":scope,"rows":rows}
             state={}
             actual=route(q,state,catalog,graph)
             checks.append({"case":item["id"],"message":q,"expected":label,"actual":actual["intent"],

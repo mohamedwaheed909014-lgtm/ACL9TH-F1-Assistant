@@ -14,7 +14,8 @@ class InterfaceTest(unittest.TestCase):
             at = AppTest.from_file(str(script), default_timeout=60).run()
             at.chat_input[0].set_value("How many points did Lewis Hamilton score?").run()
             at.chat_input[0].set_value("2019").run()
-            self.assertEqual(query.call_args.args[2], {"driver": 1, "start": 2019, "end": 2019})
+            self.assertEqual(query.call_args.args[2], {"driver": 1, "start": 2019, "end": 2019,
+                                                       "standings": {"2019": 413}})
             previous_id = at.session_state["sid"]
 
             next(b for b in at.sidebar.button if b.label == "New chat").click().run()

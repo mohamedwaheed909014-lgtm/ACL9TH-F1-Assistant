@@ -11,8 +11,9 @@ from datetime import datetime, timezone
 
 MODELS=("qwen2.5:0.5b","smollm2:360m","gemma3:270m")
 LOCK=Lock()
-GOLD_EXAMPLE = ('Example context: [{"Driver":"Example Driver","Points":18.5,"Wins":1}]. '
-                'Example answer: Example Driver scored 18.5 Grand Prix points and took 1 win. Sprint points are excluded.')
+GOLD_EXAMPLE = ('Example context: {"rows":[{"Driver":"Example Driver","Points":18.5,"Wins":1}],'
+                '"scope":"Championship points including Sprints. Grand Prix wins."}. '
+                'Example answer: Example Driver scored 18.5 championship points including Sprints and won 1 Grand Prix.')
 XAI_EXAMPLE = ('Example only: a grid contribution of +4.2 percentage points means that '
                'the model raised this estimate by about 4.2 points relative to its baseline.')
 

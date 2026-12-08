@@ -13,14 +13,43 @@ class Template:
 
 PERIOD = "r.year >= $start AND r.year <= $end"
 NAME = "d.forename + ' ' + d.surname"
+SEASON_POINTS = """CASE WHEN $standings IS NULL THEN sum(z.points)
+ ELSE reduce(total = 0.0, year IN collect(DISTINCT r.year) | total + $standings[toString(year)]) END"""
+GP_ONLY_SCOPES = {
+    "driver_season": "Grand Prix points, wins and podiums. Sprint results excluded.",
+    "team_points": "Grand Prix points and wins. Sprint points and championship adjustments excluded.",
+    "season_leader": "Highest Grand Prix points total. Sprint points and championship adjustments excluded.",
+}
+
+
+def bind_season_points(intent, params, catalog, gp_only):
+    """Bind final standings once per season. A null binding requests GP results only."""
+    if intent not in GP_ONLY_SCOPES:
+        return TEMPLATES[intent].scope
+    if gp_only:
+        params["standings"] = None
+        return GP_ONLY_SCOPES[intent]
+    if intent == "season_leader":
+        field = catalog.final_points["driver"].get(params["year"], {})
+        params["standings"] = {str(driver): points for driver, points in field.items()}
+    else:
+        entity = "team" if intent == "team_points" else "driver"
+        entrant = params[entity]
+        params["standings"] = {
+            str(year): field[entrant] for year, field in catalog.final_points[entity].items()
+            if params["start"] <= year <= params["end"] and entrant in field
+        }
+    return TEMPLATES[intent].scope
+
+
 TEMPLATES = {
     "driver_race_points": Template(("driver", "event", "year"), "Driver points for this Grand Prix only. Sprint points excluded.", f"""
 MATCH (d:Driver {{driverId:$driver}})<-[:BY_DRIVER]-(z:Result)-[:FOR_RACE]->(r:Race {{raceId:$race_id}})
 RETURN {NAME} AS Driver, r.name AS Race, r.year AS Year, sum(z.points) AS Points LIMIT 1"""),
-    "driver_season": Template(("driver", "period"), "Grand Prix points, wins and podiums. Sprint results excluded.", f"""
+    "driver_season": Template(("driver", "period"), "Championship points from final driver standings (driver_standings.csv), including Sprints. Wins and podiums count Grands Prix only. Null points indicate unavailable standings.", f"""
 MATCH (d:Driver {{driverId:$driver}})<-[:BY_DRIVER]-(z:Result)-[:FOR_RACE]->(r:Race)
 WHERE {PERIOD}
-RETURN {NAME} AS Driver, sum(z.points) AS Points,
+RETURN {NAME} AS Driver, {SEASON_POINTS} AS Points,
  count(DISTINCT CASE WHEN z.position=1 THEN r END) AS Wins,
  count(DISTINCT CASE WHEN z.position IN [1,2,3] THEN r END) AS Podiums LIMIT 1"""),
     "driver_circuit": Template(("driver", "circuit"), "Grand Prix entries at this circuit in the selected period.", f"""
@@ -29,10 +58,10 @@ WHERE {PERIOD} AND ($before IS NULL OR r.date < date($before))
 RETURN {NAME} AS Driver, c.circuit_name AS Circuit, count(DISTINCT r) AS Race_entries,
  count(DISTINCT CASE WHEN z.position=1 THEN r END) AS Wins,
  count(DISTINCT CASE WHEN z.position IN [1,2,3] THEN r END) AS Podiums LIMIT 1"""),
-    "team_points": Template(("team","period"), "Grand Prix results for this constructor. Excludes sprint points and championship adjustments.", f"""
+    "team_points": Template(("team","period"), "Championship points from final constructor standings (constructor_standings.csv), including Sprints. Wins count Grands Prix only. Null points indicate unavailable standings.", f"""
 MATCH (t:Constructor {{constructorId:$team}})<-[:FOR_CONSTRUCTOR]-(z:Result)-[:FOR_RACE]->(r:Race)
 WHERE {PERIOD}
-RETURN t.constructor_name AS Constructor, sum(z.points) AS Points,
+RETURN t.constructor_name AS Constructor, {SEASON_POINTS} AS Points,
  count(DISTINCT CASE WHEN z.position=1 THEN r END) AS Wins LIMIT 1"""),
     "reliability": Template(("team","period"), "Share of Grand Prix entries with status Finished or a +laps status.", f"""
 MATCH (t:Constructor {{constructorId:$team}})<-[:FOR_CONSTRUCTOR]-(z:Result)-[:FOR_RACE]->(r:Race),
@@ -74,12 +103,14 @@ WITH r,min(p.milliseconds) AS best
 MATCH (r)<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver) WHERE p.milliseconds=best
 RETURN r.name AS Race,r.year AS Year,d.forename+' '+d.surname AS Driver,p.lap AS Lap,best AS Milliseconds
 ORDER BY Driver,Lap LIMIT 10"""),
-    "season_leader": Template(("year",), "Highest sum of Grand Prix points in one season. Sprints, dropped scores and title adjustments excluded.", """
+    "season_leader": Template(("year",), "Highest championship points in final driver standings (driver_standings.csv), including Sprints. Equal points share the lead.", """
 MATCH (s:Season {year:$year})<-[:IN_SEASON]-(r:Race)<-[:FOR_RACE]-(z:Result)-[:BY_DRIVER]->(d:Driver)
-WITH d,sum(z.points) AS points
+WITH d,sum(z.points) AS gp_points
+WITH d, CASE WHEN $standings IS NULL THEN gp_points ELSE $standings[toString(d.driverId)] END AS points
+WHERE points IS NOT NULL
 WITH max(points) AS best,collect({driver:d.forename+' '+d.surname,points:points}) AS field
 UNWIND field AS row WITH best,row WHERE row.points=best
-RETURN row.driver AS Driver,best AS GP_points ORDER BY Driver LIMIT 10"""),
+RETURN row.driver AS Driver,best AS Points ORDER BY Driver LIMIT 10"""),
 }
 
 

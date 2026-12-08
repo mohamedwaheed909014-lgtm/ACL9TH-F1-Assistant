@@ -419,6 +419,7 @@
   },
   {
     "id": "season_leader-1",
+    "gp_only": true,
     "intent": "season_leader",
     "question": "Who led Grand Prix points in 2021?",
     "gold": {

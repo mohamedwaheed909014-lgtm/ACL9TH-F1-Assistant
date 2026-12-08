@@ -68,7 +68,7 @@ class RegressionTests(unittest.TestCase):
             route("wins for Lewis Hamilton at Silverstone before 2020",state,self.catalog)
             result=route("How many points did he score in 2019?",state,self.catalog)
         self.assertEqual(result["intent"],"driver_season")
-        self.assertEqual(result["params"],{"start":2019,"end":2019,"driver":1})
+        self.assertEqual(result["params"],{"start":2019,"end":2019,"driver":1,"standings":{"2019":413}})
 
     def test_points_at_a_grand_prix(self):
         with patch("f1.assistant.run_query", return_value=[]):
@@ -87,10 +87,27 @@ class RegressionTests(unittest.TestCase):
                     self.assertIn("raceId:$race_id", result["cypher"])
             season = route("How many points did he score in 2024?", state, self.catalog)
             self.assertEqual(season["template"], "driver_season")
-            self.assertEqual(season["params"], {"driver": 1, "start": 2024, "end": 2024})
+            self.assertEqual(season["params"], {"driver": 1, "start": 2024, "end": 2024, "standings":{"2024":223}})
             self.assertNotIn("event", season["entities"])
             other_year = route("And in 2023?", state, self.catalog)
             self.assertEqual(other_year["template"], "driver_season")
+
+    def test_season_points_scope_and_followups(self):
+        state = {}
+        with patch("f1.assistant.run_query", return_value=[]):
+            def ask(question):
+                return route(question, state, self.catalog)
+
+            self.assertEqual(ask("How many points did Lewis Hamilton score including sprint points?")["kind"], "clarify")
+            self.assertEqual(ask("2024")["params"]["standings"], {"2024": 223})
+            self.assertIsNone(ask("How many points did he score without Sprints in 2024?")["params"]["standings"])
+            self.assertIsNone(ask("And in 2023?")["params"]["standings"])
+            self.assertEqual(ask("Lewis Hamilton's points across 2023 and 2024?")["params"]["standings"],
+                             {"2023": 234, "2024": 223})
+            self.assertEqual(ask("What did Mercedes score in 2024 including Sprints?")["params"]["standings"],
+                             {"2024": 468})
+            self.assertEqual(ask("Who scored the most points in 2024?")["params"]["standings"]["830"], 437)
+            self.assertIsNone(ask("Who led Grand Prix points in 2024?")["params"]["standings"])
 
     def test_period_names_and_ambiguous_opponent(self):
         slots,ambiguities=self.catalog.extract("Compare Lewis Hamilton vs Schumacher between 2019–2020")

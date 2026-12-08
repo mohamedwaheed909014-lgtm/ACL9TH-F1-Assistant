@@ -73,6 +73,14 @@ def reviewed(reply, packet, catalog):
         else:
             relevant=[v for row in rows for k,v in row.items() if isinstance(v,(float,int)) and k!="Year"]
             grounded=any(Decimal(str(v)) in numeric for v in relevant)
+        if label in {"driver_season", "team_points", "season_leader"} and re.search(r"\b(point[s]?|scor\w*)\b", norm(packet["question"])):
+            totals = {Decimal(str(row["Points"])) for row in rows if row.get("Points") is not None}
+            if totals:
+                grounded = grounded and bool(totals & numeric)
+        if "including Sprints" in packet["scope"] and re.search(
+            r"\b(exclud\w*|without)\s+(?:\w+\s+){0,2}sprints?\b|\bsprint (?:points|results) (?:are )?excluded\b", text
+        ):
+            grounded = False
         rejected=metrics.get("faithfulness",1)<1 or not grounded
     if rejected:
         return {**reply,"raw_answer":reply["answer"],"answer":reading(packet),"review":"evidence wording","metrics":metrics}

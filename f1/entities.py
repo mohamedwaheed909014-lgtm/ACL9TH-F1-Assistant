@@ -30,10 +30,23 @@ class Catalog:
             self.alias["team"][alias].update(self.alias["team"].get(base,set()))
         for c in rows("circuits"):
             add("circuit",int(c["circuitId"]),c["name"],c["location"],c["circuitRef"].replace("_"," "))
+        final_round = {}
         for r in rows("races"):
             name=r["name"]
             add("event",name,name,re.sub(" Grand Prix$","",name))
             self.races.append((int(r["year"]),name,int(r["circuitId"]),int(r["raceId"]),r["date"]))
+            year = int(r["year"])
+            final_round[year] = max(final_round.get(year, (0, 0)), (int(r["round"]), int(r["raceId"])))
+        final_year = {race_id: year for year, (_, race_id) in final_round.items()}
+        self.final_points = {}
+        for entity, column, filename in (("driver", "driverId", "driver_standings"),
+                                         ("team", "constructorId", "constructor_standings")):
+            by_year = defaultdict(dict)
+            for row in rows(filename):
+                year = final_year.get(int(row["raceId"]))
+                if year is not None:
+                    by_year[year][int(row[column])] = float(row["points"])
+            self.final_points[entity] = by_year
         for kind,aliases in self.alias.items():
             self.alias[kind]={a:sorted(ids) for a,ids in aliases.items() if ids}
         self.patterns={k:re.compile(r"\b(?:"+ "|".join(map(re.escape,sorted(v,key=len,reverse=True)))+r")\b") for k,v in self.alias.items()}

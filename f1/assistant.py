@@ -1,7 +1,7 @@
 """Session routing, clarifications and bounded graph retrieval."""
 import re
-from .language import norm, rules, OOS
-from .queries import GraphAddressError, TEMPLATES, run_query
+from .language import norm, rules, OOS, GP_ONLY
+from .queries import GraphAddressError, TEMPLATES, GP_ONLY_SCOPES, bind_season_points, run_query
 
 REFUSAL = "I don’t have the knowledge to answer that question from this Formula 1 graph."
 EMPTY = "The knowledge graph has no data for that question."
@@ -62,6 +62,8 @@ def route(question, state, catalog, graph=None, classifier=rules):
         joined.pop("team",None)
     if recognized=="head_to_head" and recognized!=pending and "other" not in fresh:
         joined.pop("other",None)
+    if recognized in GP_ONLY_SCOPES and not ellipsis:
+        state["gp_only"] = bool(re.search(GP_ONLY, s))
     # Unknown or ambiguous entities never silently fall through to an older ID.
     relevant = set(TEMPLATES[recognized].slots) if recognized in TEMPLATES else {"driver","circuit","event","team"}
     if "event" in relevant:
@@ -93,8 +95,9 @@ def route(question, state, catalog, graph=None, classifier=rules):
         if len(matches)>1:
             return {**turn,"kind":"clarify","answer":"Which Grand Prix at this circuit? "+", ".join(m[1] for m in matches)+"."}
         params["race_id"]=matches[0][3] if matches else -1
+    scope = bind_season_points(recognized, params, catalog, state.get("gp_only", False))
     params={k:params[k] for k in set(re.findall(r"\$(\w+)",template.query))}
-    trace={**turn,"template":recognized,"cypher":template.query.strip(),"params":params,"scope":template.scope}
+    trace={**turn,"template":recognized,"cypher":template.query.strip(),"params":params,"scope":scope}
     try:
         rows=run_query(graph,recognized,params)
     except GraphAddressError as exc:
