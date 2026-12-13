@@ -1,0 +1,804 @@
+1
+00:00:00,600 --> 00:00:01,091
+Welcome.
+
+2
+00:00:01,091 --> 00:00:05,390
+This video explains the whole of Milestone 3: the Formula 1 race desk.
+
+3
+00:00:05,390 --> 00:00:21,603
+We will cover what the app does, how a question becomes an answer, how intents and entities are recognised, how small language models write grounded answers, how the podium prediction works, and finally how everything was evaluated, with all the important numbers.
+
+4
+00:00:23,103 --> 00:00:24,529
+The app has two jobs.
+
+5
+00:00:24,529 --> 00:00:29,419
+First, it answers historical Formula 1 questions, covering 1950 to 2024.
+
+6
+00:00:29,419 --> 00:00:37,296
+The facts always come from a Neo4j knowledge graph, and small language models only turn those facts into a sentence.
+
+7
+00:00:37,296 --> 00:00:47,279
+Second, it predicts whether one driver will finish on the podium, meaning the top three, in one race, using information available after qualifying.
+
+8
+00:00:47,279 --> 00:00:50,539
+That prediction is explained feature by feature.
+
+9
+00:00:52,039 --> 00:00:53,629
+Here is the full pipeline.
+
+10
+00:00:53,629 --> 00:00:55,036
+A fan types a question.
+
+11
+00:00:55,036 --> 00:01:03,477
+The assistant first works out the intent, meaning what kind of question it is, and the entities, meaning which driver, team, race or year.
+
+12
+00:01:03,477 --> 00:01:08,860
+Then it picks one fixed database query, fills in the entities, and runs it on the graph.
+
+13
+00:01:08,860 --> 00:01:11,001
+The returned rows are the evidence.
+
+14
+00:01:11,001 --> 00:01:17,974
+A language model writes an answer from that evidence, and a checker makes sure the answer did not invent anything.
+
+15
+00:01:17,974 --> 00:01:26,293
+If the intent is a prediction, the app instead opens a form of pre-race features, runs a frozen neural network, and explains the result.
+
+16
+00:01:26,293 --> 00:01:33,205
+Unsupported topics are refused before any search, and missing or ambiguous details trigger a clarifying question.
+
+17
+00:01:34,705 --> 00:01:38,833
+The data lives in the knowledge graph built in Milestone 2.
+
+18
+00:01:38,833 --> 00:01:42,052
+It has 51,113 nodes and 163,510 relationships.
+
+19
+00:01:42,052 --> 00:01:45,270
+A Race connects to its Circuit and its Season.
+
+20
+00:01:45,270 --> 00:01:54,156
+A Result links a race, a driver, a constructor and a finishing status, and stores points, grid position and finishing position.
+
+21
+00:01:54,156 --> 00:01:57,375
+Qualifying and pit stop nodes add more detail.
+
+22
+00:01:57,375 --> 00:02:04,442
+Championship totals come from the final round of the standings tables, so they include sprint points.
+
+23
+00:02:04,442 --> 00:02:09,270
+Every node has a stable ID, and names and aliases help users find it.
+
+24
+00:02:10,770 --> 00:02:14,251
+The assistant can answer eleven families of questions.
+
+25
+00:02:14,251 --> 00:02:17,217
+Each family is one fixed, parameterised query.
+
+26
+00:02:17,217 --> 00:02:22,503
+The user only supplies values, like a driver or a year; the app chooses the query.
+
+27
+00:02:22,503 --> 00:02:27,016
+That makes it safe: a user can never write their own database command.
+
+28
+00:02:27,016 --> 00:02:42,617
+The families are: driver season totals, a driver's points at one race, a driver's record at a circuit, team points, team reliability, teammate head-to-head, race podium, race venue, biggest grid gains, fastest pit stop, and the season leader.
+
+29
+00:02:44,117 --> 00:02:45,894
+One subtle point is scope.
+
+30
+00:02:45,894 --> 00:02:54,433
+For Lewis Hamilton in 2024, the championship total is 223 points, taken from the final standings, which include sprint races.
+
+31
+00:02:54,433 --> 00:03:00,581
+If you ask specifically for Grand Prix points, the answer is 207, the sum of race results.
+
+32
+00:03:00,581 --> 00:03:03,860
+The difference of 16 is his sprint contribution.
+
+33
+00:03:03,860 --> 00:03:07,002
+And at a single race, Abu Dhabi, he scored 12.
+
+34
+00:03:07,002 --> 00:03:13,150
+So every answer carries a scope, telling the fan exactly which kind of points was counted.
+
+35
+00:03:14,650 --> 00:03:17,279
+Now section one A: intent classification.
+
+36
+00:03:17,279 --> 00:03:19,845
+An intent is the category of a question.
+
+37
+00:03:19,845 --> 00:03:22,987
+The entities are the specific things it mentions.
+
+38
+00:03:22,987 --> 00:03:27,861
+The intent chooses which query to run, and the entities fill in its details.
+
+39
+00:03:27,861 --> 00:03:38,251
+There are thirteen intent labels: the eleven graph families, plus prediction, which opens the prediction form, plus out of scope, which produces a polite refusal.
+
+40
+00:03:38,251 --> 00:03:47,166
+Out of scope covers topics like weather, salaries, tyre strategy, other sports and series, tickets, fastest laps and sprint-only questions.
+
+41
+00:03:48,666 --> 00:03:50,810
+There are two intent classifiers.
+
+42
+00:03:50,810 --> 00:03:54,450
+The first, the one the app actually uses, is rule based.
+
+43
+00:03:54,450 --> 00:04:00,689
+It cleans the text: lowercase, accents removed, so Pérez becomes perez, and punctuation removed.
+
+44
+00:04:00,689 --> 00:04:04,328
+It checks for unsupported topics first and refuses them.
+
+45
+00:04:04,328 --> 00:04:09,137
+Then it tries keyword patterns in a fixed order, and the first match wins.
+
+46
+00:04:09,137 --> 00:04:23,175
+For example, predict or chance means prediction, pit stop means fastest stop, gained or climbed means grid gains, teammate or ahead means head-to-head, where or hosted means race venue, and who won means race podium.
+
+47
+00:04:23,175 --> 00:04:28,374
+The order matters, because a question can contain words from several categories.
+
+48
+00:04:29,874 --> 00:04:39,525
+If no keyword pattern matches, but there is a stat word like points, wins, podiums or score, the rules look at which kinds of entities were found, in this order.
+
+49
+00:04:39,525 --> 00:04:43,661
+Points plus a driver plus a race means a driver's points at one race.
+
+50
+00:04:43,661 --> 00:04:47,497
+A driver plus a circuit means the driver's record at that track.
+
+51
+00:04:47,497 --> 00:04:49,835
+A team and no driver means team points.
+
+52
+00:04:49,835 --> 00:04:53,012
+Anything else defaults to the driver's season totals.
+
+53
+00:04:53,012 --> 00:04:57,568
+And if there is no stat word at all, the assistant asks the fan to rephrase.
+
+54
+00:04:57,568 --> 00:05:03,022
+This is why the rules are so accurate: they use both the wording and the types of entities.
+
+55
+00:05:04,522 --> 00:05:08,460
+The second classifier is neural, and is used for comparison.
+
+56
+00:05:08,460 --> 00:05:17,516
+It uses a sentence embedding model called all-MiniLM-L6-v2, which turns a sentence into a list of 384 numbers that represents its meaning.
+
+57
+00:05:17,516 --> 00:05:20,470
+Each label has three to five example phrases.
+
+58
+00:05:20,470 --> 00:05:28,410
+The question is compared with every example using cosine similarity, and each label's score is its best matching example.
+
+59
+00:05:28,410 --> 00:05:33,398
+The highest scoring label wins, but only if it passes two confidence checks.
+
+60
+00:05:34,898 --> 00:05:36,709
+What is cosine similarity?
+
+61
+00:05:36,709 --> 00:05:40,888
+It measures whether two vectors point in the same direction.
+
+62
+00:05:40,888 --> 00:05:45,973
+The formula is the dot product divided by the product of the two lengths.
+
+63
+00:05:45,973 --> 00:05:49,386
+One means the same meaning; zero means unrelated.
+
+64
+00:05:49,386 --> 00:05:54,959
+Take a toy example with three meaning features: winning, pit stops and location.
+
+65
+00:05:54,959 --> 00:06:00,044
+The question, who won the race, is compared with the race podium example.
+
+66
+00:06:00,044 --> 00:06:06,870
+The dot product is 0.78, the lengths multiply to 0.792, so the cosine is about 0.98: very similar.
+
+67
+00:06:06,870 --> 00:06:11,050
+Compared with the pit stop example, the cosine is only 0.34.
+
+68
+00:06:11,050 --> 00:06:18,921
+Cosine ignores length and looks only at direction, so long and short sentences with the same meaning still match.
+
+69
+00:06:18,921 --> 00:06:23,170
+The real model does the same thing, just with 384 dimensions.
+
+70
+00:06:24,670 --> 00:06:32,010
+The two checks are: the best score must be at least 0.34, and it must beat the second best by at least 0.045.
+
+71
+00:06:32,010 --> 00:06:38,610
+If either fails, the classifier abstains, meaning it asks the fan to rephrase instead of guessing.
+
+72
+00:06:38,610 --> 00:06:43,324
+Who won the German Grand Prix passes both and is classified correctly.
+
+73
+00:06:43,324 --> 00:06:48,644
+The Norris points question scores only 0.31, below the minimum, so it abstains.
+
+74
+00:06:48,644 --> 00:06:53,830
+The Monaco question is almost a tie, with a gap of 0.02, so it also abstains.
+
+75
+00:06:53,830 --> 00:07:02,585
+And the Miami question passes both checks, but is wrongly labelled as race venue, because Miami Grand Prix sounds like a location.
+
+76
+00:07:02,585 --> 00:07:09,521
+Raising the thresholds gives more abstentions and fewer wrong guesses; lowering them does the opposite.
+
+77
+00:07:11,021 --> 00:07:19,103
+To measure both classifiers, the team built a labelled test set of 65 held-out questions: five for each of the thirteen labels.
+
+78
+00:07:19,103 --> 00:07:26,994
+Each question has a gold intent and hand annotated gold entities, so intent and entity extraction can be checked separately.
+
+79
+00:07:26,994 --> 00:07:34,567
+The wording is deliberately varied, with spellings like redbull, Monte-Carlo, or year ranges like across 2018 and 2019.
+
+80
+00:07:34,567 --> 00:07:37,812
+The set is balanced, so every label counts equally.
+
+81
+00:07:39,312 --> 00:07:40,152
+The results.
+
+82
+00:07:40,152 --> 00:07:43,651
+The rules got all 65 questions right: 100 percent.
+
+83
+00:07:43,651 --> 00:07:47,359
+The neural classifier got 33 out of 65: 50.8 percent.
+
+84
+00:07:47,359 --> 00:07:54,426
+Of its 32 errors, 27 were abstentions, where it asked to rephrase, and only 5 were real wrong labels.
+
+85
+00:07:54,426 --> 00:08:00,094
+So the neural model is cautious rather than reckless, but it is much less useful.
+
+86
+00:08:00,094 --> 00:08:07,021
+The rules are deployed because they are accurate, need no model download and are fully explainable.
+
+87
+00:08:08,521 --> 00:08:10,723
+How do you read a confusion matrix?
+
+88
+00:08:10,723 --> 00:08:14,939
+Each row is the true label, and each column is the predicted label.
+
+89
+00:08:14,939 --> 00:08:19,972
+The diagonal counts correct answers, and anything off the diagonal is a mistake.
+
+90
+00:08:19,972 --> 00:08:23,684
+The extra column on the right, clarify, counts abstentions.
+
+91
+00:08:23,684 --> 00:08:29,409
+For the rules, every row has 5 on the diagonal and zeros everywhere else: a perfect result.
+
+92
+00:08:30,909 --> 00:08:39,154
+For the neural classifier, green cells are correct, yellow cells are abstentions in the clarify column, and red cells are wrong labels.
+
+93
+00:08:39,154 --> 00:08:47,888
+It was perfect on race podium, fastest stop and out of scope, and got 4 out of 5 on race venue, because those questions have distinctive words.
+
+94
+00:08:47,888 --> 00:08:58,210
+It was worst on driver race points, with zero out of five, and on driver season and reliability, with one out of five, because those need entity types, not just meaning.
+
+95
+00:08:58,210 --> 00:09:04,806
+Example errors: a reliability question became team points, and a head-to-head question became driver season.
+
+96
+00:09:06,306 --> 00:09:08,679
+Now section one B: entity extraction.
+
+97
+00:09:08,679 --> 00:09:13,169
+Entities are recognised using an alias dictionary built from the data.
+
+98
+00:09:13,169 --> 00:09:16,183
+Every known name variant points to a stable ID.
+
+99
+00:09:16,183 --> 00:09:19,134
+A driver can be found by full name or surname.
+
+100
+00:09:19,134 --> 00:09:25,548
+A team by its name, its name without spaces, or extra aliases like Mercedes AMG or Scuderia Ferrari.
+
+101
+00:09:25,548 --> 00:09:29,909
+A circuit by its name or city, and a race by its full or short name.
+
+102
+00:09:29,909 --> 00:09:34,591
+Longer names are matched first, so Max Verstappen is matched as one name.
+
+103
+00:09:34,591 --> 00:09:42,096
+If two drivers are mentioned, the first becomes the driver and the second the other driver, which head-to-head needs.
+
+104
+00:09:43,596 --> 00:09:56,636
+Years are understood as a single year, or a range: before 2020 means up to 2019, since 2015 means 2015 onwards, and phrases like 2014 to 2021 or across 2018 and 2019 become ranges.
+
+105
+00:09:56,636 --> 00:09:58,882
+There are also name collisions.
+
+106
+00:09:58,882 --> 00:10:03,302
+McLaren and Williams are both team names and driver surnames.
+
+107
+00:10:03,302 --> 00:10:10,691
+On their own they are treated as teams, while a full name like Bruce McLaren still counts as a driver.
+
+108
+00:10:10,691 --> 00:10:17,429
+Las Vegas is both a city and a race name; when a race is named, the circuit doubt is dropped.
+
+109
+00:10:18,929 --> 00:10:21,429
+Each query family needs certain details.
+
+110
+00:10:21,429 --> 00:10:31,618
+If one is missing, for example a year, the assistant asks a targeted question, such as which season or year range should I use, and remembers the pending question.
+
+111
+00:10:31,618 --> 00:10:34,806
+When the fan replies 2022, the answer is completed.
+
+112
+00:10:34,806 --> 00:10:36,056
+Follow-ups work too.
+
+113
+00:10:36,056 --> 00:10:42,620
+The assistant remembers the last intent and entities, so and in 2020 keeps Hamilton but changes the year.
+
+114
+00:10:42,620 --> 00:10:46,370
+What about Norris keeps the question but changes the driver.
+
+115
+00:10:46,370 --> 00:10:52,809
+Pronouns like he or his bring back the previous driver, and they or their bring back the previous team.
+
+116
+00:10:54,309 --> 00:10:58,212
+An entity is ambiguous when one name matches several real things.
+
+117
+00:10:58,212 --> 00:11:00,734
+Schumacher matches Michael, Ralf and Mick.
+
+118
+00:11:00,734 --> 00:11:02,415
+The assistant never guesses.
+
+119
+00:11:02,415 --> 00:11:05,057
+It lists the choices, and the fan picks one.
+
+120
+00:11:05,057 --> 00:11:12,563
+It also never silently falls back to an older entity from the conversation, because that could answer about the wrong person.
+
+121
+00:11:12,563 --> 00:11:20,369
+The same idea applies when a circuit hosted two Grands Prix in the same year: the assistant asks which Grand Prix at this circuit.
+
+122
+00:11:21,869 --> 00:11:24,871
+Two different no-answer cases are kept separate.
+
+123
+00:11:24,871 --> 00:11:29,124
+A refusal means the topic is not supported at all, like the weather.
+
+124
+00:11:29,124 --> 00:11:30,937
+It happens before any search.
+
+125
+00:11:30,937 --> 00:11:35,815
+An empty result means the question is valid, but the graph has no rows for it.
+
+126
+00:11:35,815 --> 00:11:41,568
+For example, there was no German Grand Prix in 2020, and there is no pit stop data for 1990.
+
+127
+00:11:41,568 --> 00:11:46,571
+The assistant gives a distinct no-data message, so the fan knows the difference.
+
+128
+00:11:48,071 --> 00:11:51,229
+Entity extraction was evaluated independently.
+
+129
+00:11:51,229 --> 00:11:54,799
+Each test question has hand annotated gold entities.
+
+130
+00:11:54,799 --> 00:11:59,948
+The correct query was run with those gold entities to freeze the gold rows.
+
+131
+00:11:59,948 --> 00:12:03,724
+Then the full assistant was run, and its rows compared.
+
+132
+00:12:03,724 --> 00:12:09,217
+Any failure is labelled by stage: intent, entity and query, or dialogue context.
+
+133
+00:12:09,217 --> 00:12:17,386
+Multi-turn dialogues tested follow-ups, a mid-chat refusal, the Schumacher ambiguity, a missing year and empty results.
+
+134
+00:12:17,386 --> 00:12:22,467
+The result: 67 out of 67 checks passed, with zero failures at every stage.
+
+135
+00:12:22,467 --> 00:12:33,451
+Along the way the evaluation caught two bugs, now fixed: McLaren and Williams being read as drivers, and a dash in Ferrari 2017 to 2018 breaking the year range.
+
+136
+00:12:34,951 --> 00:12:36,689
+Next, the language models.
+
+137
+00:12:36,689 --> 00:12:46,109
+Three small local models run through Ollama: Qwen 2.5 with half a billion parameters, SmolLM2 with 360 million, and Gemma 3 with 270 million.
+
+138
+00:12:46,109 --> 00:12:50,653
+They never search the database; they only receive the evidence rows.
+
+139
+00:12:50,653 --> 00:12:52,857
+The app has two comparison modes.
+
+140
+00:12:52,857 --> 00:12:57,000
+Two models shows two models side by side on the same evidence.
+
+141
+00:12:57,000 --> 00:13:03,481
+Zero-shot versus few-shot runs one model twice; the few-shot prompt only adds one worked example.
+
+142
+00:13:03,481 --> 00:13:12,500
+A verifier checks every answer, and if it invents a number or a Formula 1 name, the app shows a direct reading of the evidence instead.
+
+143
+00:13:14,000 --> 00:13:15,444
+Four measures were used.
+
+144
+00:13:15,444 --> 00:13:22,902
+Correctness is strict: the answer must contain all returned names and numbers, so a short winner-only answer can score zero.
+
+145
+00:13:22,902 --> 00:13:28,916
+Faithfulness checks that the answer adds no numbers or Formula 1 names that are not in the evidence.
+
+146
+00:13:28,916 --> 00:13:32,465
+Refusal checks that the model follows the refusal decision.
+
+147
+00:13:32,465 --> 00:13:39,863
+And XAI fidelity checks whether a prediction explanation mentions the strongest features with the right direction and size.
+
+148
+00:13:39,863 --> 00:13:42,870
+Response time and token counts were also recorded.
+
+149
+00:13:44,370 --> 00:13:45,764
+Here are the results.
+
+150
+00:13:45,764 --> 00:13:47,489
+All model calls succeeded.
+
+151
+00:13:47,489 --> 00:13:53,792
+Faithfulness is high everywhere, between 94 and 100 percent, so the models rarely invent facts.
+
+152
+00:13:53,792 --> 00:13:59,763
+Strict correctness is low, below ten percent, because answers often leave out some fields.
+
+153
+00:13:59,763 --> 00:14:05,535
+SmolLM2 was best overall, with perfect refusal and the best few-shot explanation score.
+
+154
+00:14:05,535 --> 00:14:10,246
+Gemma 3 was fastest but weakest, often just restating its instructions.
+
+155
+00:14:10,246 --> 00:14:18,274
+Few-shot prompting helped a little in some places and hurt in others; for Qwen, it lowered refusal from 60 to 20 percent.
+
+156
+00:14:19,774 --> 00:14:23,927
+For each model, the weakest zero-shot metric was correctness.
+
+157
+00:14:23,927 --> 00:14:38,019
+Applying the production verifier, which swaps a bad answer for a direct reading of the evidence, raised it a lot: Qwen from 5.5 to 29 percent, SmolLM2 from 7 to 58 percent, and Gemma from zero to 98 percent.
+
+158
+00:14:38,019 --> 00:14:46,053
+Because strict correctness is harsh, a second check asked: did the answer contain the specific fact the fan asked for?
+
+159
+00:14:46,053 --> 00:14:51,499
+By that measure Qwen reached about 80 percent, SmolLM2 about 44, and Gemma zero.
+
+160
+00:14:52,999 --> 00:14:54,515
+Now the podium prediction.
+
+161
+00:14:54,515 --> 00:15:00,986
+The model scores one driver in one race, using only information available after qualifying and before the race.
+
+162
+00:15:00,986 --> 00:15:03,435
+A podium means finishing in the top three.
+
+163
+00:15:03,435 --> 00:15:06,466
+It does not pick a race winner from the whole field.
+
+164
+00:15:06,466 --> 00:15:23,898
+It uses ten inputs: grid and qualifying position, the gap to the fastest Q1 time, the driver's and the team's past podium rates and championship points shares, how often front-row starters reach the podium at this circuit, and how much better or worse the driver and team usually do at this circuit.
+
+165
+00:15:23,898 --> 00:15:29,961
+All history is calculated only from earlier races, so there is no leakage from the race being predicted.
+
+166
+00:15:31,461 --> 00:15:41,847
+The model is a small neural network: ten inputs, two hidden layers of 32 and 16 ReLU units, and a sigmoid output giving a probability.
+
+167
+00:15:41,847 --> 00:15:45,180
+A probability of 0.37 or more means podium.
+
+168
+00:15:45,180 --> 00:15:51,923
+It was trained on 1980 to 2019, validated on 2020 and 2021, and tested on 2022 to 2024.
+
+169
+00:15:51,923 --> 00:16:01,146
+The Milestone 1 notebook had results but no saved weights, so the model was reproduced offline with the same procedure.
+
+170
+00:16:01,146 --> 00:16:12,307
+The reproduction matches the notebook: average precision of 0.756 on validation and 0.698 on test, and the same two Leclerc example predictions.
+
+171
+00:16:13,807 --> 00:16:16,531
+Each prediction is explained with SHAP.
+
+172
+00:16:16,531 --> 00:16:26,032
+SHAP splits the probability into contributions from each input, measured in percentage points against a background of 100 training rows.
+
+173
+00:16:26,032 --> 00:16:32,459
+For Leclerc in Bahrain 2022, the model gives 71.5 percent, and grid position adds 34 points.
+
+174
+00:16:32,459 --> 00:16:42,658
+For Norris at Miami 2024 from grid five, it gives only 15.7 percent, no podium, but Norris actually won: an honest example of a missed prediction.
+
+175
+00:16:42,658 --> 00:16:48,107
+These contributions describe what the model relies on, not real racing causes.
+
+176
+00:16:48,107 --> 00:16:55,163
+The form also validates every input: a grid position of 2.5 is rejected and the old score is cleared.
+
+177
+00:16:56,663 --> 00:17:04,457
+The evaluation keeps four things separate: classification, database retrieval, model wording and prediction explanations.
+
+178
+00:17:04,457 --> 00:17:09,675
+Step one prepares frozen gold evidence and records both classifiers' predictions.
+
+179
+00:17:09,675 --> 00:17:14,184
+Step two runs every model on the same evidence, once per prompt style.
+
+180
+00:17:14,184 --> 00:17:19,467
+Step three builds the report, with metrics, confusion matrices and error examples.
+
+181
+00:17:19,467 --> 00:17:21,141
+Step four is human review.
+
+182
+00:17:21,141 --> 00:17:26,102
+Automated tests also run against a disposable Neo4j database on every change.
+
+183
+00:17:27,602 --> 00:17:39,989
+Two human raters independently score fluency from one, unreadable, to five, fluent and precise, and flag any answer that treats the model's reliance on a feature as a real-world cause.
+
+184
+00:17:39,989 --> 00:17:44,970
+Each rater has 132 answers; these ratings are still pending in the report.
+
+185
+00:17:44,970 --> 00:17:53,654
+The error analysis found models leaving out rows, possible hallucinations, and Gemma 3 sometimes just restating its instructions.
+
+186
+00:17:53,654 --> 00:18:02,810
+For example, Lando Norris's points tally in 2021 was 160 is correct, but it misses the wins and podiums, so strict correctness fails it.
+
+187
+00:18:04,310 --> 00:18:06,219
+There are honest limitations.
+
+188
+00:18:06,219 --> 00:18:07,668
+The data ends in 2024.
+
+189
+00:18:07,668 --> 00:18:17,346
+The test set is small, five per label, so unseen phrasings may need rephrasing, and the 100 percent rule accuracy should be read with that in mind.
+
+190
+00:18:17,346 --> 00:18:19,782
+City-only questions can be ambiguous.
+
+191
+00:18:19,782 --> 00:18:23,601
+The neural classifier would need more examples to compete.
+
+192
+00:18:23,601 --> 00:18:26,564
+Word-based scoring can miss good paraphrases.
+
+193
+00:18:26,564 --> 00:18:32,292
+And a probability is an estimate: it never certifies what will happen in a single race.
+
+194
+00:18:33,792 --> 00:18:34,492
+To sum up.
+
+195
+00:18:34,492 --> 00:18:37,433
+The assistant recognises thirteen intents.
+
+196
+00:18:37,433 --> 00:18:42,823
+The deployed rules scored 100 percent and the neural comparison 50.8 percent.
+
+197
+00:18:42,823 --> 00:18:50,944
+Entities are matched through aliases, and missing or ambiguous details trigger a clarifying question, never a guess.
+
+198
+00:18:50,944 --> 00:18:53,184
+All 67 end-to-end checks passed.
+
+199
+00:18:53,184 --> 00:19:05,085
+Facts come from a graph of 51,113 nodes through eleven fixed query families, small language models only phrase the evidence, and a verifier guards against invented facts.
+
+200
+00:19:05,085 --> 00:19:11,596
+Podium predictions use a threshold of 0.37 and are explained with SHAP, without overclaiming.
+
+201
+00:19:11,596 --> 00:19:12,996
+Thanks for watching.
+
